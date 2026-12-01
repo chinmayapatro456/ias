@@ -1,13 +1,19 @@
 /* ==========================================================================
    Current Affairs Quiz — Chinmaya Patro UPSC Study Desk
-   Drishti IAS Monthly Editorial Quiz (May–October 2026) as data/ca-quiz-data.js:
-   one paper per month, or a random drill across every month.
+   Two Drishti IAS current-affairs banks in one page (data/ca-quiz-data.js):
+
+     editorial  Monthly Editorial Quiz, May–October 2026 — six papers, 943 Qs
+     mcq        Current Affairs MCQ, May–October 2026 — eleven part-papers, 931 Qs
+                each question tagged with the subject heading the paper prints
+
+   Modes: one paper at a time (in the paper's own order), a topic drill on one
+   subject, or a random drill across the whole bank.
 
    Marking follows UPSC Prelims GS Paper I: +2 for a correct answer, −0.66 for a
-   wrong one, 0 for a skip. Nothing is timed — you sit a month at your own pace
-   and the clock only counts up so the review can show the time you took.
-
-   Explanations are not part of the dataset: a question carries its key only.
+   wrong one, 0 for a skip. Nothing is timed — the clock only counts up so the
+   review can show how long a paper took. Explanations are not in the dataset:
+   a question carries its key only, and the one question with no key in the
+   source (October MCQ Part I, Q15) is shown but never scored.
 
    Storage (its own key; no existing key is touched): 'cp_ca_quiz_state'.
    ========================================================================== */
@@ -15,21 +21,26 @@
 (function () {
   'use strict';
 
-  var DATA = window.CA_QUIZ_DATA || { months: [], questions: [] };
+  var DATA = window.CA_QUIZ_DATA || { months: [], papers: [], topics: [], questions: [] };
   var MARK = 2;
   var NEG = 0.66;
   var STORAGE_KEY = 'cp_ca_quiz_state';
 
   var MONTH_LABEL = {};
-  var MONTH_SHORT = {};
+  var PAPER_LABEL = {};
+  var PAPER_TITLE = {};
   (DATA.months || []).forEach(function (m) {
     MONTH_LABEL[m.key] = m.label;
-    MONTH_SHORT[m.key] = m.short;
+  });
+  (DATA.papers || []).forEach(function (p) {
+    PAPER_LABEL[p.key] = p.monthLabel + ' · ' + p.title;
+    PAPER_TITLE[p.key] = p.title;
   });
 
   var state = {
-    mode: 'month',
-    month: null,
+    mode: 'paper',
+    paper: null,
+    topic: null,
     count: 20,
     negative: true,
     instant: false
@@ -123,7 +134,7 @@
 
   /* -------------------------------------------------------------- storage */
   function emptyState() {
-    return { attempts: [], bookmarks: [], wrongIds: [], monthStats: {} };
+    return { attempts: [], bookmarks: [], wrongIds: [], monthStats: {}, topicStats: {} };
   }
 
   function readState() {
@@ -147,46 +158,71 @@
   }
 
   /* ------------------------------------------------------------- selection */
-  function byMonth(key) {
+  function byPaper(key) {
     return DATA.questions.filter(function (q) {
-      return q.month === key;
+      return q.paper === key;
+    });
+  }
+
+  function byTopic(topic) {
+    return DATA.questions.filter(function (q) {
+      return q.topic === topic;
     });
   }
 
   function currentPool() {
-    if (state.mode === 'month') return byMonth(state.month);
-    if (state.count === 'all') return shuffle(DATA.questions);
-    return shuffle(DATA.questions).slice(0, Number(state.count) || 20);
+    if (state.mode === 'paper') return byPaper(state.paper);
+    var pool = state.mode === 'topic' ? byTopic(state.topic) : DATA.questions;
+    if (state.count === 'all') return shuffle(pool);
+    return shuffle(pool).slice(0, Number(state.count) || 20);
   }
 
   /* ----------------------------------------------------------------- lobby */
   function populateSelects() {
-    var monthSel = $('ca-month');
-    if (monthSel) {
-      monthSel.innerHTML = DATA.months
-        .map(function (m) {
+    var paperSel = $('ca-paper');
+    if (paperSel) {
+      /* Flat list, newest month first: the closed select has to say which month
+         it is on, and an <optgroup> label disappears once the list closes. */
+      paperSel.innerHTML = DATA.papers
+        .map(function (p) {
           return (
-            '<option value="' + m.key + '">' + escapeHtml(m.label) +
-            ' · ' + m.count + ' Qs</option>'
+            '<option value="' + p.key + '">' + escapeHtml(p.monthLabel) + ' · ' +
+            escapeHtml(p.title) + ' · ' + p.count + ' Qs</option>'
           );
         })
         .join('');
-      state.month = monthSel.value || (DATA.months[0] && DATA.months[0].key);
+      state.paper = paperSel.value || (DATA.papers[0] && DATA.papers[0].key);
+    }
+
+    var topicSel = $('ca-topic');
+    if (topicSel) {
+      topicSel.innerHTML = DATA.topics
+        .map(function (t) {
+          var n = byTopic(t).length;
+          return '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + ' · ' + n + '</option>';
+        })
+        .join('');
+      state.topic = topicSel.value || DATA.topics[0];
     }
   }
 
   function syncModeFields() {
-    var isMonth = state.mode === 'month';
-    var monthField = document.querySelector('[data-field="month"]');
+    var isPaper = state.mode === 'paper';
+    var isTopic = state.mode === 'topic';
+    var paperField = document.querySelector('[data-field="paper"]');
+    var topicField = document.querySelector('[data-field="topic"]');
     var countField = document.querySelector('[data-field="count"]');
-    if (monthField) monthField.hidden = !isMonth;
-    if (countField) countField.hidden = isMonth;
+    if (paperField) paperField.hidden = !isPaper;
+    if (topicField) topicField.hidden = !isTopic;
+    if (countField) countField.hidden = isPaper;
 
     var desc = $('ca-mode-desc');
     if (desc) {
-      desc.textContent = isMonth
-        ? 'One month’s editorial quiz in the paper’s own order — every question it printed, with no clock running against you.'
-        : 'A random draw from all six months, no clock. Use it to keep older editorials in play.';
+      desc.textContent = isPaper
+        ? 'One paper in the order it was printed — every question it carried, with no clock running against you.'
+        : isTopic
+        ? 'One subject at a time, drawn at random from every month. Use these to fix a weak section.'
+        : 'A random draw from the whole bank — both series, all six months, no clock.';
     }
 
     var count = currentPool().length;
@@ -198,32 +234,47 @@
     if (startBtn) startBtn.disabled = count === 0;
   }
 
+  function accuracyRows(stats, labelFn, limit) {
+    var entries = Object.keys(stats || {}).map(function (k) {
+      var s = stats[k];
+      var pct = s.attempted ? Math.round((s.correct / s.attempted) * 100) : 0;
+      return { key: k, correct: s.correct || 0, attempted: s.attempted || 0, pct: pct };
+    });
+    entries.sort(function (a, b) {
+      return b.attempted - a.attempted;
+    });
+    return entries.slice(0, limit).map(function (e) {
+      return (
+        '<div class="accuracy-row">' +
+        '<span>' + escapeHtml(labelFn(e.key)) + '</span>' +
+        '<span class="tag">' + e.correct + '/' + e.attempted + ' (' + e.pct + '%)</span>' +
+        '</div>'
+      );
+    });
+  }
+
   function renderLobbyWidgets() {
     var st = readState();
 
-    var accEl = $('ca-month-accuracy');
+    var accEl = $('ca-accuracy');
     if (accEl) {
-      var entries = Object.keys(st.monthStats || {}).map(function (k) {
-        var s = st.monthStats[k];
-        var pct = s.attempted ? Math.round((s.correct / s.attempted) * 100) : 0;
-        return { key: k, correct: s.correct || 0, attempted: s.attempted || 0, pct: pct };
-      });
-      entries.sort(function (a, b) {
-        return b.attempted - a.attempted;
-      });
-      accEl.innerHTML = entries.length
-        ? entries
-            .slice(0, 6)
-            .map(function (e) {
-              return (
-                '<div class="accuracy-row">' +
-                '<span>' + escapeHtml(MONTH_LABEL[e.key] || e.key) + '</span>' +
-                '<span class="tag">' + e.correct + '/' + e.attempted + ' (' + e.pct + '%)</span>' +
-                '</div>'
-              );
-            })
-            .join('')
-        : '<p class="muted">Finish a quiz to see month-wise accuracy here.</p>';
+      var months = accuracyRows(st.monthStats, function (k) {
+        return MONTH_LABEL[k] || k;
+      }, 6);
+      var topics = accuracyRows(st.topicStats, function (k) {
+        return k;
+      }, 6);
+      if (!months.length && !topics.length) {
+        accEl.innerHTML = '<p class="muted">Finish a quiz to see month and subject accuracy here.</p>';
+      } else {
+        accEl.innerHTML =
+          (months.length
+            ? '<p class="accuracy-head">By month</p>' + months.join('')
+            : '') +
+          (topics.length
+            ? '<p class="accuracy-head">By subject</p>' + topics.join('')
+            : '');
+      }
     }
 
     var attEl = $('ca-attempts');
@@ -261,8 +312,10 @@
   function updateHeaderBadges() {
     var total = $('ca-total-badge');
     if (total) total.textContent = DATA.questions.length.toLocaleString('en-IN') + ' questions';
-    var months = $('ca-month-badge');
-    if (months) months.textContent = DATA.months.length + ' months';
+    var papers = $('ca-paper-badge');
+    if (papers) papers.textContent = DATA.papers.length + ' papers';
+    var topics = $('ca-topic-badge');
+    if (topics) topics.textContent = DATA.topics.length + ' subjects';
   }
 
   /* ------------------------------------------------------------ quiz view */
@@ -341,7 +394,18 @@
     if (metaEl) {
       metaEl.innerHTML =
         '<span class="tag tag--accent">' + escapeHtml(MONTH_LABEL[q.month] || q.month) + '</span>' +
-        '<span class="tag tag--sky">Q' + q.qno + '</span>';
+        '<span class="tag tag--sky">' + escapeHtml(PAPER_TITLE[q.paper] || '') + '</span>' +
+        (q.topic ? '<span class="tag tag--sage">' + escapeHtml(q.topic) + '</span>' : '') +
+        '<span class="tag">Q' + q.qno + '</span>' +
+        (q.answer ? '' : '<span class="tag tag--warning">No key · unscored</span>');
+    }
+
+    var noteEl = $('ca-unscored-note');
+    if (noteEl) {
+      noteEl.hidden = Boolean(q.answer);
+      noteEl.textContent = q.answer
+        ? ''
+        : 'The source prints no key for this question, so it is shown for practice and never scored.';
     }
 
     var stemEl = $('ca-q-stem');
@@ -355,7 +419,7 @@
           var key = 'abcd'[i];
           var cls = 'option-btn';
           if (chosen === key) cls += ' is-selected';
-          if (session.instant && chosen) {
+          if (session.instant && chosen && q.answer) {
             if (key === q.answer) cls += ' is-correct';
             else if (key === chosen) cls += ' is-wrong';
           }
@@ -374,7 +438,10 @@
     if (fbEl) {
       if (session.instant && chosen) {
         fbEl.hidden = false;
-        if (chosen === q.answer) {
+        if (!q.answer) {
+          fbEl.className = 'q-feedback';
+          fbEl.textContent = 'No key for this one — it is not scored.';
+        } else if (chosen === q.answer) {
           fbEl.className = 'q-feedback is-correct';
           fbEl.textContent = 'Correct — key ' + q.answer.toUpperCase() + '.';
         } else {
@@ -463,15 +530,28 @@
     var correct = 0;
     var wrong = 0;
     var skipped = 0;
+    var unscored = 0;
     var monthMap = {};
+    var topicMap = {};
     var reviewItems = [];
     var wrongIds = [];
 
     session.questions.forEach(function (q) {
       var userAns = session.answers[q.id] || null;
       var mk = q.month || 'general';
+      var tk = q.topic || '';
       if (!monthMap[mk]) monthMap[mk] = { correct: 0, wrong: 0, total: 0 };
       monthMap[mk].total += 1;
+      if (tk) {
+        if (!topicMap[tk]) topicMap[tk] = { correct: 0, wrong: 0, total: 0 };
+        topicMap[tk].total += 1;
+      }
+
+      if (!q.answer) {
+        unscored += 1;
+        reviewItems.push({ q: q, userAns: userAns, outcome: 'unscored' });
+        return;
+      }
 
       if (!userAns) {
         skipped += 1;
@@ -482,17 +562,23 @@
       if (userAns === q.answer) {
         correct += 1;
         monthMap[mk].correct += 1;
+        if (tk) topicMap[tk].correct += 1;
         reviewItems.push({ q: q, userAns: userAns, outcome: 'correct' });
       } else {
         wrong += 1;
         monthMap[mk].wrong += 1;
+        if (tk) topicMap[tk].wrong += 1;
         wrongIds.push(q.id);
         reviewItems.push({ q: q, userAns: userAns, outcome: 'wrong' });
       }
     });
 
     var scorable = correct + wrong;
-    var maxScore = round2(session.questions.length * MARK);
+    var maxScore = round2(
+      session.questions.filter(function (q) {
+        return Boolean(q.answer);
+      }).length * MARK
+    );
     var score = round2(correct * MARK - (session.negative ? wrong * NEG : 0));
     var pct = maxScore ? round2((score / maxScore) * 100) : 0;
     var accuracy = scorable ? Math.round((correct / scorable) * 100) : 0;
@@ -505,10 +591,12 @@
       correct: correct,
       wrong: wrong,
       skipped: skipped,
+      unscored: unscored,
       accuracy: accuracy,
       elapsedSec: session.elapsedSec,
       avgSec: session.questions.length ? Math.round(session.elapsedSec / session.questions.length) : 0,
       monthMap: monthMap,
+      topicMap: topicMap,
       reviewItems: reviewItems
     };
 
@@ -529,6 +617,13 @@
         attempted: (prev.attempted || 0) + monthMap[k].correct + monthMap[k].wrong
       };
     });
+    Object.keys(topicMap).forEach(function (k) {
+      var prev = st.topicStats[k] || { correct: 0, attempted: 0 };
+      st.topicStats[k] = {
+        correct: (prev.correct || 0) + topicMap[k].correct,
+        attempted: (prev.attempted || 0) + topicMap[k].correct + topicMap[k].wrong
+      };
+    });
 
     var mergedWrong = (st.wrongIds || []).filter(function (id) {
       return wrongIds.indexOf(id) === -1;
@@ -546,6 +641,33 @@
     renderResults();
     showView('view-results');
     renderLobbyWidgets();
+  }
+
+  function barRows(map, labelFn, reduceMotion) {
+    var keys = Object.keys(map).filter(function (k) {
+      return map[k].total > 0;
+    });
+    keys.sort(function (a, b) {
+      return map[b].total - map[a].total;
+    });
+    return keys
+      .map(function (k) {
+        var d = map[k];
+        var scored = d.correct + d.wrong;
+        var pct = scored ? Math.round((d.correct / scored) * 100) : 0;
+        return (
+          '<div class="subject-bar-row">' +
+          '<div class="subject-bar-head">' +
+          '<strong>' + escapeHtml(labelFn(k)) + '</strong>' +
+          '<span class="muted">' + d.correct + '/' + scored + ' (' + pct + '%)</span>' +
+          '</div>' +
+          '<div class="subject-bar-track">' +
+          '<div class="subject-bar-fill' + (reduceMotion ? '' : ' is-entering') + '" style="width:' + pct + '%"></div>' +
+          '</div>' +
+          '</div>'
+        );
+      })
+      .join('');
   }
 
   function renderResults() {
@@ -616,38 +738,31 @@
         '</article>';
     }
 
+    var section = $('ca-breakdown');
     var chartEl = $('ca-month-chart');
     if (chartEl) {
       var reduceMotion =
         window.StudyMotion && typeof window.StudyMotion.prefersReducedMotion === 'function'
           ? window.StudyMotion.prefersReducedMotion()
           : false;
-      var keys = Object.keys(r.monthMap).filter(function (k) {
-        return r.monthMap[k].total > 0;
-      });
-      keys.sort(function (a, b) {
-        return a < b ? 1 : a > b ? -1 : 0;
-      });
-      chartEl.innerHTML = keys.length
-        ? keys
-            .map(function (k) {
-              var d = r.monthMap[k];
-              var scored = d.correct + d.wrong;
-              var pct = scored ? Math.round((d.correct / scored) * 100) : 0;
-              return (
-                '<div class="subject-bar-row">' +
-                '<div class="subject-bar-head">' +
-                '<strong>' + escapeHtml(MONTH_LABEL[k] || k) + '</strong>' +
-                '<span class="muted">' + d.correct + '/' + scored + ' (' + pct + '%)</span>' +
-                '</div>' +
-                '<div class="subject-bar-track">' +
-                '<div class="subject-bar-fill' + (reduceMotion ? '' : ' is-entering') + '" style="width:' + pct + '%"></div>' +
-                '</div>' +
-                '</div>'
-              );
-            })
-            .join('')
-        : '<p class="muted">No month breakdown for this session.</p>';
+      /* Subject bars when the session came from the MCQ bank, which is the one
+         that carries subject headings; a month bar is meaningless on a paper. */
+      var useTopics = Object.keys(r.topicMap).length > 0;
+      var html = useTopics
+        ? barRows(r.topicMap, function (k) {
+            return k;
+          }, reduceMotion)
+        : barRows(r.monthMap, function (k) {
+            return MONTH_LABEL[k] || k;
+          }, reduceMotion);
+
+      var heading = $('ca-breakdown-heading');
+      if (heading) heading.textContent = useTopics ? 'Subject-wise breakdown' : 'Month-wise breakdown';
+      /* A single bar (one paper's month, or a one-subject drill) says nothing
+         the KPI row has not already said, so the card steps out of the way. */
+      var rows = chartEl.querySelectorAll('.subject-bar-row').length;
+      if (section) section.hidden = rows < 2;
+      chartEl.innerHTML = html;
 
       if (!reduceMotion) {
         requestAnimationFrame(function () {
@@ -669,6 +784,7 @@
     var items = lastReport.reviewItems.filter(function (item) {
       if (reviewFilter === 'wrong') return item.outcome === 'wrong';
       if (reviewFilter === 'skipped') return item.outcome === 'skipped';
+      if (reviewFilter === 'unscored') return item.outcome === 'unscored';
       return true;
     });
 
@@ -685,13 +801,15 @@
             ? '<span class="tag tag--success">Correct</span>'
             : item.outcome === 'wrong'
             ? '<span class="tag tag--danger">Wrong</span>'
+            : item.outcome === 'unscored'
+            ? '<span class="tag tag--warning">Unscored</span>'
             : '<span class="tag">Skipped (0)</span>';
 
         var optsHtml = q.options
           .map(function (text, i) {
             var key = 'abcd'[i];
             var cls = 'review-opt';
-            if (key === q.answer) cls += ' is-right-key';
+            if (q.answer && key === q.answer) cls += ' is-right-key';
             else if (key === item.userAns && item.outcome === 'wrong') cls += ' is-user-wrong';
             return '<li class="' + cls + '"><strong>' + key.toUpperCase() + '.</strong> ' + optionHtml(text) + '</li>';
           })
@@ -701,11 +819,14 @@
           '<article class="card review-card is-' + item.outcome + '">' +
           '<div class="q-meta-row">' + badge +
           '<span class="tag tag--accent">' + escapeHtml(MONTH_LABEL[q.month] || q.month) + '</span>' +
-          '<span class="tag tag--sky">Q' + q.qno + '</span>' +
+          '<span class="tag tag--sky">' + escapeHtml(PAPER_TITLE[q.paper] || '') + '</span>' +
+          (q.topic ? '<span class="tag tag--sage">' + escapeHtml(q.topic) + '</span>' : '') +
+          '<span class="tag">Q' + q.qno + '</span>' +
           '</div>' +
           '<div class="q-stem review-stem" style="margin-top:0.75rem">' + stemHtml(q.stem) + '</div>' +
           '<ul class="review-options">' + optsHtml + '</ul>' +
-          '<p class="review-explanation"><strong>Key:</strong> ' + q.answer.toUpperCase() + '</p>' +
+          '<p class="review-explanation"><strong>Key:</strong> ' +
+          (q.answer ? q.answer.toUpperCase() : 'not printed in the source') + '</p>' +
           '</article>'
         );
       })
@@ -731,7 +852,8 @@
 
     document.querySelectorAll('#ca-mode-tabs [data-mode]').forEach(function (tab) {
       tab.addEventListener('click', function () {
-        state.mode = tab.getAttribute('data-mode') === 'drill' ? 'drill' : 'month';
+        var m = tab.getAttribute('data-mode');
+        state.mode = m === 'topic' ? 'topic' : m === 'random' ? 'random' : 'paper';
         document.querySelectorAll('#ca-mode-tabs [data-mode]').forEach(function (t) {
           t.setAttribute('aria-selected', String(t === tab));
         });
@@ -739,10 +861,18 @@
       });
     });
 
-    var monthSel = $('ca-month');
-    if (monthSel) {
-      monthSel.addEventListener('change', function () {
-        state.month = monthSel.value;
+    var paperSel = $('ca-paper');
+    if (paperSel) {
+      paperSel.addEventListener('change', function () {
+        state.paper = paperSel.value;
+        syncModeFields();
+      });
+    }
+
+    var topicSel = $('ca-topic');
+    if (topicSel) {
+      topicSel.addEventListener('change', function () {
+        state.topic = topicSel.value;
         syncModeFields();
       });
     }
@@ -775,10 +905,14 @@
     if (startBtn) {
       startBtn.addEventListener('click', function () {
         var pool = currentPool();
-        var label =
-          state.mode === 'month'
-            ? (MONTH_LABEL[state.month] || state.month) + ' · editorial quiz'
-            : 'Random drill · ' + pool.length + ' Qs';
+        var label;
+        if (state.mode === 'paper') {
+          label = PAPER_LABEL[state.paper] || state.paper;
+        } else if (state.mode === 'topic') {
+          label = state.topic + ' · ' + pool.length + ' Qs';
+        } else {
+          label = 'Random drill · ' + pool.length + ' Qs';
+        }
         startQuiz(pool, label);
       });
     }

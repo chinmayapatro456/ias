@@ -8,6 +8,43 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## CA Quiz — the Current Affairs MCQ bank joins the page (1 Dec 2026)
+
+Scope: `data/ca-quiz-data.js`, `assets/js/ca-quiz.js`, `ca-quiz/index.html`,
+`assets/css/csat.css` (one label style). No storage-key or scoring change; the
+cache stamp stays at `20261201a`.
+
+- **A second bank.** The page shipped with the Monthly Editorial Quiz (six
+  papers, 943 questions). It now also carries the Current Affairs MCQ
+  consolidation — eleven part-papers, 931 questions — for 1,874 questions
+  across seventeen papers, all May–October 2026.
+- **Papers, not months, are the unit.** The paper select is a flat list
+  ("October 2026 · Current affairs MCQ, Part I · 77 Qs") because a month now
+  holds more than one paper.
+- **Three modes.** Full paper (a paper in its printed order), Subject drill
+  (one of the thirteen subjects the MCQ papers print as headings, drawn at
+  random across months) and Random drill (the whole bank).
+- **Keys, and where they come from.** The editorial papers use their printed
+  key table, cross-checked against their explanation section (943/943 agree).
+  The MCQ papers use the explanation sections, whose "Answer:" line matches
+  their own concluding sentence in every paper; the printed table is used only
+  where an explanation is missing. June Part I's key table disagrees with its
+  explanations on 41 of 85 questions and is not used — question 2 there is the
+  Jan Samarth item, whose explanation reads "1 and 3 correct ... option B is
+  correct", and option B is "1 and 3 only".
+- **One question has no key.** October MCQ Part I, Q15 is printed in neither
+  the table nor the explanations. It is kept, badged "No key · unscored", and
+  never counts toward a score.
+- **Parsing the second PDF.** Ten option-label styles (`(A)`, `A.`, `C)`,
+  `( A )`), match-list questions whose A–D lines are list items rather than
+  options, and two matrix layouts (sixteen bare digits, and letter-plus-four-
+  codes) all had to be handled; the eleven papers now run 1..N with no gaps and
+  every question has four options.
+- **Breakdown by subject** on results when the session came from the MCQ bank;
+  a one-row breakdown card now hides itself.
+
+---
+
 ## CA Quiz — a seventh page, built from the editorial quiz PDF (1 Dec 2026)
 
 Scope: `ca-quiz/index.html` (new), `assets/js/ca-quiz.js` (new),
