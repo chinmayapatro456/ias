@@ -187,7 +187,8 @@
         .map(function (p) {
           return (
             '<option value="' + p.key + '">' + escapeHtml(p.monthLabel) + ' · ' +
-            escapeHtml(p.title) + ' · ' + p.count + ' Qs</option>'
+            escapeHtml(p.title) + ' · ' + p.count + ' Qs' +
+            (p.withKey === 0 ? ' · answers pending' : '') + '</option>'
           );
         })
         .join('');
@@ -574,6 +575,11 @@
     });
 
     var scorable = correct + wrong;
+    /* A paper whose source prints no key cannot be scored: everything in it is
+       unscored, so the results view says so instead of showing 0 / 0. */
+    var pending = session.questions.every(function (q) {
+      return !q.answer;
+    });
     var maxScore = round2(
       session.questions.filter(function (q) {
         return Boolean(q.answer);
@@ -597,10 +603,26 @@
       avgSec: session.questions.length ? Math.round(session.elapsedSec / session.questions.length) : 0,
       monthMap: monthMap,
       topicMap: topicMap,
-      reviewItems: reviewItems
+      reviewItems: reviewItems,
+      answered: Object.keys(session.answers).length,
+      total: session.questions.length,
+      pending: pending
     };
 
     var st = readState();
+    if (pending) {
+      saveState(st);
+      reviewFilter = 'all';
+      document.querySelectorAll('[data-review]').forEach(function (chip) {
+        var on = chip.getAttribute('data-review') === 'all';
+        chip.classList.toggle('is-active', on);
+        chip.setAttribute('aria-pressed', String(on));
+      });
+      renderResults();
+      showView('view-results');
+      renderLobbyWidgets();
+      return;
+    }
     st.attempts = [
       {
         date: new Date().toISOString(),
@@ -678,7 +700,17 @@
     if (titleEl) titleEl.textContent = r.label;
 
     var scoreEl = $('ca-score');
-    if (scoreEl) {
+    if (scoreEl && r.pending) {
+      scoreEl.innerHTML =
+        '<div class="score-copy">' +
+        '<p class="eyebrow">Answers pending</p>' +
+        '<p class="score-figure"><strong>' + r.answered + '</strong> / ' +
+        r.total + ' answered</p>' +
+        '<p class="score-sub">This paper\u2019s source prints the questions without a key, so ' +
+        'nothing is scored yet. Your answers are kept on this page until you leave it; ' +
+        'once the keys are added the same paper will score normally.</p>' +
+        '</div>';
+    } else if (scoreEl) {
       var reduce =
         window.StudyMotion && typeof window.StudyMotion.prefersReducedMotion === 'function'
           ? window.StudyMotion.prefersReducedMotion()
@@ -714,7 +746,29 @@
     }
 
     var kpisEl = $('ca-kpis');
-    if (kpisEl) {
+    if (kpisEl && r.pending) {
+      kpisEl.innerHTML =
+        '<article class="card kpi-card">' +
+        '<span class="kpi-label">Answered</span>' +
+        '<span class="kpi-value">' + r.answered + '</span>' +
+        '<span class="kpi-sub">Of ' + r.total + ' questions</span>' +
+        '</article>' +
+        '<article class="card kpi-card">' +
+        '<span class="kpi-label">Left blank</span>' +
+        '<span class="kpi-value">' + (r.total - r.answered) + '</span>' +
+        '<span class="kpi-sub">Not answered</span>' +
+        '</article>' +
+        '<article class="card kpi-card">' +
+        '<span class="kpi-label">Time / question</span>' +
+        '<span class="kpi-value">' + r.avgSec + 's</span>' +
+        '<span class="kpi-sub">Total time ' + formatDuration(r.elapsedSec) + '</span>' +
+        '</article>' +
+        '<article class="card kpi-card">' +
+        '<span class="kpi-label">Scored</span>' +
+        '<span class="kpi-value">0</span>' +
+        '<span class="kpi-sub">No key in the source yet</span>' +
+        '</article>';
+    } else if (kpisEl) {
       kpisEl.innerHTML =
         '<article class="card kpi-card">' +
         '<span class="kpi-label">Score</span>' +
@@ -761,7 +815,7 @@
       /* A single bar (one paper's month, or a one-subject drill) says nothing
          the KPI row has not already said, so the card steps out of the way. */
       var rows = chartEl.querySelectorAll('.subject-bar-row').length;
-      if (section) section.hidden = rows < 2;
+      if (section) section.hidden = r.pending || rows < 2;
       chartEl.innerHTML = html;
 
       if (!reduceMotion) {
@@ -826,7 +880,8 @@
           '<div class="q-stem review-stem" style="margin-top:0.75rem">' + stemHtml(q.stem) + '</div>' +
           '<ul class="review-options">' + optsHtml + '</ul>' +
           '<p class="review-explanation"><strong>Key:</strong> ' +
-          (q.answer ? q.answer.toUpperCase() : 'not printed in the source') + '</p>' +
+          (q.answer ? q.answer.toUpperCase()
+                    : (lastReport.pending ? 'answers pending' : 'not printed in the source')) + '</p>' +
           '</article>'
         );
       })

@@ -8,6 +8,35 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## CA Quiz — the INSIGHTS quiz joins as a questions-only bank (1 Dec 2026)
+
+Scope: `data/ca-quiz-data.js`, `assets/js/ca-quiz.js`, `ca-quiz/index.html`.
+No storage-key or scoring change; the cache stamp stays at `20261201a`.
+
+- **A fourth bank, with no keys.** INSIGHTS IAS "Current Affairs Quiz Questions",
+  May to October 2026 (286 pages) — six monthly papers, 1,532 questions. That
+  compilation prints questions only, so every question in it carries an empty
+  answer and the paper runs unscored. The page now holds 4,684 questions across
+  28 papers.
+- **A paper that cannot be scored now says so.** A session whose questions all
+  lack a key renders an "Answers pending" summary — how many of how many were
+  answered, time taken — instead of a 0 / 0 score ring, hides the subject
+  breakdown, defaults the review filter to All, and prints "Key: answers
+  pending". Such sessions are not written to the attempts history or the
+  wrong-answer list.
+- **The paper select flags them** — "October 2026 · INSIGHTS quiz · 270 Qs ·
+  answers pending".
+- **Parsing the fourth PDF.** Section headings in the body ("3. Geography", some
+  wrapped over two lines) rather than the contents page numbers, which do not
+  match the printed folios in this merge; question numbers use "1)" and restart
+  at every subject, so a restart with no heading advances the subject pointer
+  and leaves those questions untagged rather than mislabelled (20 questions in
+  September).
+- **Adding the keys later** is a data-file edit only: fill `answer` on the
+  affected questions and set the paper's `withKey` count; nothing else changes.
+
+---
+
 ## CA Quiz — the Daily MCQs compilation joins the page (1 Dec 2026)
 
 Scope: `data/ca-quiz-data.js`, `ca-quiz/index.html`, `README.md`. No JS, CSS,
