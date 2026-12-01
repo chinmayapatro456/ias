@@ -11,7 +11,7 @@ A static, distraction-free personal study workspace for UPSC Civil Services prep
 - **Geography Optional PYQs (`optional-pyqs/`)** — 1986–2026 Paper I, Paper II, and Mapping questions with paper tabs, topic chips, year slider, "unattempted only" filter, and an animated SVG topic-frequency chart.
 - **Prelims Practice (`prelims-practice/`)** — 1995–2026 Prelims bank (3,976 questions) with topic quizzes, year-wise full-paper timed simulations (2-hour countdown, 100 or 150 questions), custom drills, wrong/bookmarked revision, toggleable `+2 / −0.66` UPSC scoring, keyboard shortcuts (`A`–`D`, `N`, `P`), subject-wise breakdown, and JSON export/import backup.
 - **CSAT Practice (`csat-practice/`)** — Paper II bank (1,230 questions, 2011–2026, charts included) as full-length year-wise papers on a two-hour countdown or topic-wise sectional tests, with the paper's own marking (`+2.5` correct, `−0.83` wrong, 33% to qualify), instant-feedback mode, a question palette, wrong/bookmarked revision, and explanations from the source.
-- **CA Quiz (`ca-quiz/`)** — Four current-affairs banks in one page: Drishti IAS's six Monthly Editorial Quiz papers and eleven Current Affairs MCQ part-papers, NextIAS's five Daily MCQs compilations, and six INSIGHTS IAS quizzes, May–October 2026 — 4,684 questions across 28 papers, tagged by subject. Sit a paper in its printed order, drill one subject, or draw at random, with `+2 / −0.66` marking on a switch, instant-feedback mode, a question palette, wrong/bookmarked revision and month- and subject-wise accuracy. Each question carries the answer key its source prints; the explanations are not reproduced. The six INSIGHTS papers ship questions only (their source prints no key) and run unscored until keys are added.
+- **CA Quiz (`ca-quiz/`)** — Four current-affairs banks in one page: Drishti IAS's six Monthly Editorial Quiz papers and eleven Current Affairs MCQ part-papers, NextIAS's five Daily MCQs compilations, and six INSIGHTS IAS quizzes, May–October 2026 — 4,720 questions across 28 papers, tagged by subject. Sit a paper in its printed order, drill one subject, or draw at random, with `+2 / −0.66` marking on a switch, instant-feedback mode, a question palette, wrong/bookmarked revision and month- and subject-wise accuracy. Each question carries the answer key its source prints; the explanations are not reproduced.
 
 ## Updating Data Later
 
@@ -25,7 +25,7 @@ All content lives in `/data/` as plain browser globals—you never need to edit 
 | `data/prelims-data.js` | `window.PRELIMS_DATA` | Prelims MCQ bank, 1995–2026 (3,976 questions; `incomplete` hidden; `no_key` & `source_marks_cancelled` unscored) |
 | `data/about-data.js` | `window.ABOUT_DATA` | Cut-off series (2015–2025), category cut-offs, year-wise vacancies and the CSE 2025 service split for the About page |
 | `data/csat-data.js` | `window.CSAT_DATA` | CSAT Paper II bank, 2011–2026 (1,230 questions, figures in `assets/img/csat/`; no-key items unscored) |
-| `data/ca-quiz-data.js` | `window.CA_QUIZ_DATA` | Current-affairs banks — Monthly Editorial Quiz, Current Affairs MCQ, Daily MCQs and INSIGHTS quiz, May–October 2026 (28 papers, 4,684 questions, answer keys only, no explanations; the INSIGHTS papers have no keys yet) |
+| `data/ca-quiz-data.js` | `window.CA_QUIZ_DATA` | Current-affairs banks — Monthly Editorial Quiz, Current Affairs MCQ, Daily MCQs and INSIGHTS quiz, May–October 2026 (28 papers, 4,720 questions, answer keys only, no explanations) |
 
 ## Local Preview
 

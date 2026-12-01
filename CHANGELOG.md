@@ -8,6 +8,34 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## CA Quiz — the INSIGHTS answer keys land, and the bank is complete (1 Dec 2026)
+
+Scope: `data/ca-quiz-data.js`, `ca-quiz/index.html`, `README.md`. No JS, CSS,
+storage-key or scoring change; the cache stamp stays at `20261201a`.
+
+- **Keys for the INSIGHTS papers.** The companion "Complete Answer Keys" PDF
+  (37 pages, 76 subject tables, 1,568 entries) is now merged in: every one of
+  the six INSIGHTS papers scores normally, and the page holds 4,720 questions
+  across 28 papers, all but two with a key.
+- **Two questions were being dropped.** Adding the keys exposed the gap: the
+  INSIGHTS booklet prints some option labels without brackets ("a) Only one"),
+  which the parser had been ignoring, so those questions swallowed the next one.
+  With that fixed the six papers come out at exactly 261 / 260 / 259 / 258 /
+  260 / 270 — the counts the answer-key PDF declares, section by section.
+- **Reading a two-up answer table.** Each subject table runs down the left half
+  and then the right, and a wrapped topic ("Soybean Varieties NRC 268 and 270")
+  puts a stray number on its own line. The keys are therefore read by cell
+  position — number and answer matched on the same row — not line order. Every
+  section matched its declared count and every question's printed number matched
+  its key entry, including July's two duplicate numbers (18/18* in Science and
+  Technology, 2/2* in Maps / Places).
+- **Subject labels now come from the key PDF's own section names**, which also
+  removes the twenty September questions that had no label.
+- The "Answers pending" view added in the previous entry stays in the page for
+  any future questions-only bank; nothing uses it today.
+
+---
+
 ## CA Quiz — the INSIGHTS quiz joins as a questions-only bank (1 Dec 2026)
 
 Scope: `data/ca-quiz-data.js`, `assets/js/ca-quiz.js`, `ca-quiz/index.html`.
