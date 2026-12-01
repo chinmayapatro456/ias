@@ -8,6 +8,33 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## CA Quiz — the Daily MCQs compilation joins the page (1 Dec 2026)
+
+Scope: `data/ca-quiz-data.js`, `ca-quiz/index.html`, `README.md`. No JS, CSS,
+storage-key or scoring change; the cache stamp stays at `20261201a`.
+
+- **A third bank.** NextIAS "Daily MCQs Compilation with Explanations", May to
+  September 2026 (689-page PDF) — five monthly papers, 1,278 questions, grouped
+  in the source by subject. The page now carries 3,152 questions across 22
+  papers: 6 editorial, 11 Current Affairs MCQ part-papers, 5 Daily MCQs.
+- **One paper per month** for the daily bank, with the source's subject heading
+  travelling on each question, and a running question number (the source
+  restarts numbering in every subject).
+- **Subject labels are normalised across series** so a single drill covers all
+  three: Indian Polity & Constitution → Polity & Governance, Defense/ Internal
+  Security → Defence & Security, Government Schemes/ Initiatives → Government
+  Schemes. Fifteen subjects in all.
+- **Keys** are the letter printed under each question number at the head of its
+  explanation. Two sections needed care: June Environment drops question 6 in
+  the paper and key 5 in the explanations, so the two lists are paired by
+  position there (verified against the explanation text — key 6 explains the
+  ground-level-ozone question); July Economy has no key at all for Q24, which is
+  kept unscored, alongside October MCQ Part I Q15.
+- **Parsing the third PDF** meant handling question numbers printed as "9..",
+  two options on one line, and options whose text starts on the next line.
+
+---
+
 ## CA Quiz — the Current Affairs MCQ bank joins the page (1 Dec 2026)
 
 Scope: `data/ca-quiz-data.js`, `assets/js/ca-quiz.js`, `ca-quiz/index.html`,
