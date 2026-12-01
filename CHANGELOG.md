@@ -8,6 +8,40 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## CA Quiz — a seventh page, built from the editorial quiz PDF (1 Dec 2026)
+
+Scope: `ca-quiz/index.html` (new), `assets/js/ca-quiz.js` (new),
+`data/ca-quiz-data.js` (new), `assets/css/base.css` (nav breakpoint),
+`404.html`, `README.md`, the nav and footer of every page, cache stamp bumped
+to `20261201a`. No existing data file, storage key or scoring change.
+
+- **The page.** `ca-quiz/` follows the Prelims/CSAT practice pattern exactly —
+  mode tabs, setup card, question palette, flag/bookmark, instant feedback,
+  score ring, KPI row, breakdown bars and a wrong/skipped review — with the
+  markings set to Prelims GS Paper I (`+2` / `−0.66` / `0`, switchable off) and
+  no countdown: a month is sat at your own pace and the clock only counts up.
+- **The data.** All 943 questions in the uploaded 370-page "Monthly Editorial
+  Quiz Consolidation, October 2026" (Drishti IAS) — October 156, September 157,
+  August 156, July 162, June 156, May 156 — parsed page by page in the paper's
+  own order. Each paper's printed answer-key table supplies the key, and the
+  key was cross-checked against that paper's "Practice Explanation" section:
+  the two agree on all 943 items.
+- **No explanations.** Only the key travels with a question, as asked. The
+  review card shows "Key: B" and stops there.
+- **Match-List questions.** Five items print their options as a code matrix
+  rather than as text; they are stored as `2 1 3 4` and rendered by
+  `prelims-format.js` as lettered code columns (a–2, b–1, c–3, d–4).
+- **Stem layout reuses Prelims Practice.** `assets/js/prelims-format.js` is
+  loaded unchanged, so a flat stem becomes a lead line, a numbered statement
+  list and a muted code footer instead of one paragraph.
+- **Storage.** Its own key, `cp_ca_quiz_state` (attempts, bookmarks, wrong ids,
+  month accuracy). No other key is read or written.
+- **Nav.** CA Quiz joined the primary nav, the mobile drawer, the footer and the
+  404 page; the desktop link strip now needs room for eight items, so it starts
+  at 1000px instead of 860px and the drawer carries the links below that.
+
+---
+
 ## Prelims Practice — questions laid out the way the paper printed them (27 Nov 2026)
 
 Scope: `assets/js/prelims-format.js` (new), `assets/js/prelims.js`,
