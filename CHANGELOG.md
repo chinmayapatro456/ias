@@ -8,6 +8,26 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## About — the post preferences go on the page (5 Dec 2026)
+
+Scope: `about/index.html`, `assets/css/about.css`, `README.md`. No data-file,
+JS, storage-key or scoring change; the cache stamp moves to `20261205a` in all
+ten HTML files.
+
+- **The generic "Where a rank can land you" prose is replaced** by the actual
+  list: all twenty-three services in the order filed in DAF-II, numbered 1–23,
+  with the three All India Services set in the primary ink. The DAF-II
+  allocation note stays under it.
+- **A numbered list needs its own styling.** `.pref-list` is a `counter`-based
+  ordered list — hairline rule between rows, monospace rank in muted ink, no
+  markers — so a 23-row list reads as a ranking rather than a paragraph.
+- **The row now gives the list the wider column** (`.split--choices`,
+  1fr / 1.45fr above 960px); at the old 1.55fr / 1fr split the service names
+  wrapped to three lines each and the card ran twice the height of its
+  neighbour. Below 960px the cards still stack.
+
+---
+
 ## CA Quiz — the INSIGHTS answer keys land, and the bank is complete (1 Dec 2026)
 
 Scope: `data/ca-quiz-data.js`, `ca-quiz/index.html`, `README.md`. No JS, CSS,

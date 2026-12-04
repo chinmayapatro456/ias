@@ -884,6 +884,57 @@ body.page-about {
   font-weight: 600;
 }
 
+/* The preference list is long, so this row gives it the wider column
+   ========================================================================== */
+
+@media (min-width: 960px) {
+  .split--choices {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  }
+}
+
+/* Post preference order
+   ========================================================================== */
+
+.pref-list {
+  counter-reset: pref;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0;
+}
+
+.pref-list li {
+  counter-increment: pref;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0.55rem;
+  padding: 0.32rem 0;
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.pref-list li:first-child {
+  border-top: 0;
+}
+
+.pref-list li::before {
+  content: counter(pref);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.65;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.pref-list li.is-ais {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
 /* Cycle timeline
    ========================================================================== */
 
