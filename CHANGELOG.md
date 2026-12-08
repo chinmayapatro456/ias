@@ -8,6 +8,21 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Page headers — the butter swipe reaches every section (8 Dec 2026)
+
+Scope: `prelims-practice/index.html`, `mains-pyqs/index.html`,
+`optional-pyqs/index.html`, `assets/css/base.css` (comment only). Cache stamp
+moves to `20261208d`.
+
+- **Three headers were still plain.** Syllabus, CSAT, CA Quiz and About had the
+  editorial accent — the second word set in italic with the butter swipe behind
+  its lower half — but Prelims Practice, Mains PYQs and Optional PYQs had a
+  single-colour h1. They now carry the same treatment: *Practice*, *PYQs*,
+  *PYQs*. One accented word per heading, never two, and the rule in `base.css`
+  is rewritten to say so now that it is site-wide.
+
+---
+
 ## CSAT data — the 2026 paper is complete (8 Dec 2026)
 
 Scope: `data/csat-data.js`. No JS, CSS or page change; the cache stamp stays at
