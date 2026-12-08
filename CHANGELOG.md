@@ -8,6 +8,33 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## CSAT data — the 2026 paper is complete (8 Dec 2026)
+
+Scope: `data/csat-data.js`. No JS, CSS or page change; the cache stamp stays at
+`20261208c`.
+
+- **The 2026 CSAT paper now has all 80 questions.** Eight were missing — the
+  weights question, the cube-cuts question, the two-bicycles speed question, the
+  ZERO→ADSN coding question, the tile-covering question, the barriers-to-
+  communication match, the two-chemicals dilution question and the `a`/`b`
+  pattern question. All are added with stem, four options, key and, where the
+  answer is short to show, an explanation.
+- **Source.** The uploaded Vision IAS answer-key edition of the 2026 CSAT paper;
+  every stem and option was read from it, not re-typed from memory. None of the
+  eight needs a chart, so no figure had to be clipped.
+- **Four existing 2026 keys disagree with that edition** and were left alone
+  rather than changed silently: paper Q44 (bank key b, source c), Q64 (bank c,
+  source d), Q66 (bank a, source d) and Q76 (bank d, source a).
+- **No JSON file exists for CSAT.** The public 2012–2025 dataset that supplied
+  the GS Paper I text carries GS Paper I only, so CSAT still rests on the
+  Unacademy compilation. Counted per paper, that compilation holds 79–80
+  questions for most years, 77 for 2022 and 78 for 2023 — ten short of the
+  fifteen full papers in all, and those are the figure- and Data-Interpretation
+  items the text-only extraction could not carry. They are the ones that need a
+  clipped image rather than a sentence.
+
+---
+
 ## Prelims data — the empty statements are filled in (8 Dec 2026)
 
 Scope: `data/prelims-data.js`. No JS, CSS or page change; the cache stamp stays
