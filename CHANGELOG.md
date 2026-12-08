@@ -8,6 +8,29 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Question palette — a grid under the question on Android (8 Dec 2026)
+
+Scope: `assets/css/prelims.css`, `prelims-practice/index.html`,
+`assets/css/csat.css` (comment only). No JS, data-file, storage-key or scoring
+change; the cache stamp moves to `20261208a` in all ten HTML files.
+
+- **The palette is no longer a sideways strip.** Below 920px the cells ran in
+  one row behind a horizontal scroll, so only the first few question numbers
+  were visible and the rest sat off-screen with no hint that they existed.
+  `.palette-grid` is now `display: grid` — five cells a row on a phone, more
+  once the card passes 600px — so all 20 numbers are on screen at once.
+- **It moved below the question.** `.palette-panel` had `order: -1` and was
+  pinned under the nav, pushing the question itself down the page. It now sits
+  in DOM order after the question card, as an ordinary card, and
+  `.quiz-layout` stretches its column so the palette spans the full width.
+- **Long papers stay bounded.** The grid caps at `min(42dvh, 420px)` and
+  scrolls inside the card, so a 100-question paper adds a compact block rather
+  than a hundred rows of numbers.
+- **Desktop is untouched.** Above 920px the palette is still the sticky
+  sidebar, five cells wide, exactly as before.
+
+---
+
 ## About — the post preferences go on the page (5 Dec 2026)
 
 Scope: `about/index.html`, `assets/css/about.css`, `README.md`. No data-file,

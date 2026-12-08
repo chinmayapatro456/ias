@@ -10,7 +10,7 @@
 
 /* Reading passage / data-sufficiency instructions above the question stem.
    Long passages scroll inside their own box so the stem and the options stay
-   on screen — the same reasoning as the palette strip on a phone. */
+   on screen — the same reasoning as the palette card's capped grid on a phone. */
 .q-passage {
   max-height: 34vh;
   overflow-y: auto;

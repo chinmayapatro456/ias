@@ -960,7 +960,8 @@
   border-color: var(--danger-border);
   color: var(--danger-ink);
 }
-/* Question palette — sticky sidebar on desktop, sticky scrolling strip on Android
+/* Question palette — sticky sidebar on desktop, a wrapping grid card under the
+   question on Android/phone widths
    ========================================================================== */
 
 @media (min-width: 920px) {
@@ -976,18 +977,17 @@
   .quiz-layout {
     display: flex;
     flex-direction: column;
+    /* The column keeps the full width, so the palette card below spans the
+       question card rather than shrinking to its own content. */
+    align-items: stretch;
   }
 
-  /* Palette first, stuck under the header while the question scrolls */
+  /* Below the question, in DOM order, as an ordinary card — no longer pinned
+     above the question and no longer scrolled sideways. */
   .palette-panel {
-    order: -1;
-    position: sticky;
-    top: var(--nav-height);
-    z-index: var(--z-sticky);
+    width: 100%;
     padding: var(--space-3) var(--space-4);
     background: var(--sheet-bg);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     border-radius: var(--radius-md);
   }
 
@@ -999,30 +999,36 @@
     font-size: 0.95rem;
   }
 
-  /* Horizontal strip: one row, 44x44px targets, scrolls sideways */
+  /* A wrapping grid: as many 44px cells per row as the card can hold (five on
+     a 360px phone), rows stack downward and the whole set stays visible. A
+     long paper caps the card height and scrolls inside it instead of turning
+     the page into one tall column of numbers. */
   .palette-grid {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 6px;
-    max-height: none;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 4px 4px 8px;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-
-  .palette-grid::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    /* Five cells a row on a phone — the same five-up block as the desktop
+       sidebar, so 20 questions read as four tidy rows. Wider screens (600px
+       and up) let the count grow instead of stretching the cells. */
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    max-height: min(42dvh, 420px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px;
+    scrollbar-width: thin;
   }
 
   .palette-btn {
-    flex: 0 0 auto;
-    width: 44px;
+    width: 100%;
     height: 44px;
-    min-width: 44px;
+    min-width: 0;
     min-height: 44px;
-    scroll-snap-align: center;
+  }
+
+  @media (min-width: 600px) {
+    .palette-grid {
+      grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    }
   }
 
   .palette-legend {
