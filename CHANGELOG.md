@@ -8,6 +8,32 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Prelims data — the empty statements are filled in (8 Dec 2026)
+
+Scope: `data/prelims-data.js`. No JS, CSS or page change; the cache stamp stays
+at `20261208c`.
+
+- **36 questions were arriving with their statements missing** — the source PDF
+  lost every numbered statement and every pair table, so 2024 ×24, 2018 ×7 and
+  2025 ×4 questions read "Consider the following pairs : 1. 2. 3." Those are
+  now complete, with the pairs and statements written back in the bank's own
+  format (`1. Brazil : Indri`), and their `incomplete` flag cleared, so 35 more
+  questions are practicable: 3,975 of 3,976, up from 3,940.
+- **One more was damaged without being flagged.** 2018-067 had "1. units. 2."
+  where its two statements should be; it is filled too.
+- **Nothing else moved.** Every answer key, option list and question number is
+  untouched, and no new question was added — the bank still holds 3,976
+  records, so nothing is duplicated. Text was checked against the published
+  papers question by question, not re-typed from memory.
+- **One question in the range still disagrees between sources.** 2024-042 (the
+  NBFC/Liquidity Adjustment Facility question) is keyed (c) here; some keys say
+  (d). Left as it was rather than changed silently.
+- **Two pre-existing duplicates were spotted** and left alone pending a
+  decision: 2015-039 repeats 2014-025 (Buddha's kingdoms) and 2019-090 repeats
+  2021-011 (money multiplier).
+
+---
+
 ## Custom Quiz — a Last 15 years shortcut (8 Dec 2026)
 
 Scope: `prelims-practice/index.html`, `assets/js/prelims.js`. No data-file,
