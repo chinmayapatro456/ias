@@ -8,6 +8,27 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Policy Blog — a hand-off page to the policy site (8 Dec 2026)
+
+Scope: `policy-blog/index.html` (new), the nav, mobile drawer and footer of all
+eight content pages, `assets/css/base.css` (one breakpoint), `README.md`. No JS
+beyond the redirect, no data-file, storage-key or scoring change; the cache
+stamp moves to `20261208b` in all eleven HTML files.
+
+- **A ninth nav entry.** "Policy Blog" now closes the primary nav, the mobile
+  drawer and the footer on every page, pointing at `policy-blog/`.
+- **The page is a hand-off, not a second blog.** It redirects to
+  <https://chinmayapatro456.github.io/policy/> — `meta refresh` first so it
+  works with JavaScript off, `location.replace()` second so the desk stays out
+  of the back-button history, and a canonical tag so the search engines credit
+  the real site. If a browser blocks the redirect, the page keeps a manual
+  button and a link back to the desk, in the same 404-card styling.
+- **The desktop strip now starts at 1120px, not 1000px.** Nine items no longer
+  fit the old width; below 1120px the drawer carries the same links at 44px
+  targets, as before.
+
+---
+
 ## Question palette — a grid under the question on Android (8 Dec 2026)
 
 Scope: `assets/css/prelims.css`, `prelims-practice/index.html`,

@@ -655,11 +655,11 @@ body {
   background: var(--bg-sand);
 }
 
-/* The desktop link strip needs room for eight items, so it starts at 1000px
+/* The desktop link strip needs room for nine items, so it starts at 1120px
    rather than 768px — below that the drawer carries the same links and every
-   target stays 44px. (Raised when CSAT Practice joined the nav, and again for
-   CA Quiz.) */
-@media (min-width: 1000px) {
+   target stays 44px. (Raised when CSAT Practice joined the nav, again for
+   CA Quiz, and again for Policy Blog.) */
+@media (min-width: 1120px) {
   .nav-links {
     display: flex;
   }

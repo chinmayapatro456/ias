@@ -13,6 +13,8 @@ A static, distraction-free personal study workspace for UPSC Civil Services prep
 - **CSAT Practice (`csat-practice/`)** — Paper II bank (1,230 questions, 2011–2026, charts included) as full-length year-wise papers on a two-hour countdown or topic-wise sectional tests, with the paper's own marking (`+2.5` correct, `−0.83` wrong, 33% to qualify), instant-feedback mode, a question palette, wrong/bookmarked revision, and explanations from the source.
 - **CA Quiz (`ca-quiz/`)** — Four current-affairs banks in one page: Drishti IAS's six Monthly Editorial Quiz papers and eleven Current Affairs MCQ part-papers, NextIAS's five Daily MCQs compilations, and six INSIGHTS IAS quizzes, May–October 2026 — 4,720 questions across 28 papers, tagged by subject. Sit a paper in its printed order, drill one subject, or draw at random, with `+2 / −0.66` marking on a switch, instant-feedback mode, a question palette, wrong/bookmarked revision and month- and subject-wise accuracy. Each question carries the answer key its source prints; the explanations are not reproduced.
 
+- **Policy Blog (`policy-blog/`)** — The study desk’s only outbound section. Tapping it in the nav, the mobile drawer or the footer opens a small hand-off page that redirects to my separate policy writing site at <https://chinmayapatro456.github.io/policy/>. The page carries a manual button and a way back, so it still works when a browser blocks the automatic redirect.
+
 ## Updating Data Later
 
 All content lives in `/data/` as plain browser globals—you never need to edit HTML, CSS, or page JS to add new questions or years:

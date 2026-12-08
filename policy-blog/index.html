@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta name="theme-color" content="#16130F" media="(prefers-color-scheme: dark)">
+  <title>Policy Blog — Chinmaya Patro</title>
+  <meta name="description" content="Writing on public policy and diplomacy, kept on its own site. This page takes you there.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://chinmayapatro456.github.io/policy/">
+
+  <!-- The blog is its own site. This page exists only so the study desk's nav
+       has a Policy Blog entry: it hands the browser straight over. Meta refresh
+       fires even with JavaScript off; the script below just makes it quicker
+       and leaves no history entry to come back to. -->
+  <meta http-equiv="refresh" content="0; url=https://chinmayapatro456.github.io/policy/">
+  <script>
+    (function () {
+      var target = 'https://chinmayapatro456.github.io/policy/';
+      try { window.location.replace(target); } catch (e) { window.location.href = target; }
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <script>
+    /* Apply the saved theme before first paint, exactly as the other pages do,
+       so the one visible frame matches the rest of the desk. */
+    try {
+      if (localStorage.getItem('cp_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        var m = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < m.length; i++) m[i].setAttribute('content', '#16130F');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261208b">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261208b">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261208b">
+  <link rel="stylesheet" href="../assets/css/print.css?v=20261208b" media="print">
+</head>
+<body class="page-home">
+  <main class="not-found">
+    <section class="not-found-card" aria-labelledby="pb-title">
+      <span class="not-found-code">Policy Blog · opening</span>
+      <h1 id="pb-title">Taking you to the Policy Blog</h1>
+      <p>
+        My policy writing lives on its own site, not on the study desk. Your browser
+        should hand you over in a moment — if it doesn’t, use the button below.
+      </p>
+      <div class="not-found-actions">
+        <a class="nf-btn nf-btn--primary" href="https://chinmayapatro456.github.io/policy/" rel="noopener">Open the Policy Blog</a>
+        <a class="nf-btn nf-btn--secondary" href="../index.html">Back to the study desk</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nf-footer site-footer--band">
+    Chinmaya Patro · UPSC Study Desk — <strong>Not affiliated with UPSC</strong>.
+  </footer>
+</body>
+</html>
