@@ -8,6 +8,19 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Custom Quiz — a Last 15 years shortcut (8 Dec 2026)
+
+Scope: `prelims-practice/index.html`, `assets/js/prelims.js`. No data-file,
+storage-key or scoring change; the cache stamp moves to `20261208c` in all
+eleven HTML files.
+
+- **"Last 15 years" sits beside "Last 5 years"** in the Custom Quiz year
+  shortcuts. Both now run through one branch: the pool's years are newest
+  first, so the shortcut ticks `slice(0, n)` — 5 or 15 — and the summary line
+  reads "15 of 32 years" with the match count updating at the same time.
+
+---
+
 ## Policy Blog — a hand-off page to the policy site (8 Dec 2026)
 
 Scope: `policy-blog/index.html` (new), the nav, mobile drawer and footer of all

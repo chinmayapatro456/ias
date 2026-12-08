@@ -989,7 +989,7 @@
       if (el) el.addEventListener('change', updateMatchCount);
     });
 
-    /* Custom Quiz year checkboxes + the All / Last 5 / Clear shortcuts */
+    /* Custom Quiz year checkboxes + the All / Last 5 / Last 15 / Clear shortcuts */
     var yearChecksBox = document.getElementById('pre-year-checks');
     if (yearChecksBox) {
       yearChecksBox.addEventListener('change', function (e) {
@@ -1012,8 +1012,11 @@
           setAllYears(true);
         } else if (action === 'none') {
           setAllYears(false);
-        } else if (action === 'recent') {
-          selectedYears = new Set(poolYears().slice(0, 5));
+        } else if (action === 'recent' || action === 'recent15') {
+          /* Newest first, so slice(0, n) is the last n exam years that have
+             questions in the current pool. */
+          var span = action === 'recent15' ? 15 : 5;
+          selectedYears = new Set(poolYears().slice(0, span));
           renderYearChecks();
           updateMatchCount();
         }
