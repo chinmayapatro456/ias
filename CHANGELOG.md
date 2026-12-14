@@ -8,6 +8,32 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Filter bar — the hide reaches every width, and always clears the screen
+(15 Dec 2026)
+
+Scope: `assets/css/base.css` (the hidden rule loses its media query),
+`assets/js/motion.js` (`initAutoHideFilterbar` rewritten), `CHANGELOG.md`. No
+HTML, data-file, storage-key or scoring change; the cache stamp moves to
+`20261215c` in all twelve HTML files.
+
+- **Why it still looked permanent.** The first version was wrapped in
+  `@media (max-width: 767px)` and only fired once the bar sat within 2px of the
+  nav's bottom edge. A phone held sideways (780px), a tablet (768px) or any
+  browser in "desktop site" mode is wider than that breakpoint, so the bar
+  never moved at all — and on a narrow phone the 2px test is at the mercy of
+  fractional device pixels.
+- **The width limit is gone.** The bar tucks away and returns on the same
+  gesture at every width, phone, tablet and desktop. Nothing else about the
+  desktop page changes; the bar is simply no longer permanent.
+- **The distance is measured, not assumed.** `motion.js` now sets
+  `--filterbar-hide` to the bar's own top edge plus its height plus 12px each
+  time it hides, so it clears the viewport whether it is pinned exactly under
+  the nav, a few pixels below it, wrapped to three rows on a phone or one row
+  on a desktop. The pinned test is relaxed from 2px to 8px.
+- **12px of travel hides it instead of 24px**, so the gesture feels immediate.
+- **Resizing or rotating now shows the bar outright** rather than waiting for
+  the next scroll, and the next scroll decides again.
+
 ## Phone — the sticky filter bar gets out of the way (15 Dec 2026)
 
 Scope: `assets/css/base.css` (the `.filterbar` transition and one phone-only
@@ -23,8 +49,9 @@ stamp moves to `20261215b` in all twelve HTML files.
 - **It now tucks itself away on the way down and comes back on the way up.**
   `motion.js` adds `.filterbar--hidden` after 24px of downward travel once the
   bar is actually pinned under the nav, and removes it on the first upward
-  scroll, which is the gesture a reader uses to reach the filters. Phones only
-  (`max-width: 767px`); on desktop the bar behaves exactly as before.
+  scroll, which is the gesture a reader uses to reach the filters. (First
+  shipped phones-only, `max-width: 767px`; see the entry above — that was too
+  narrow and is gone.)
 - **Transform only, so nothing reflows.** The bar slides up by its own height
   plus the nav and stays sticky, so the list never jumps and the scroll
   position is untouched. `pointer-events: none` while it is away.
