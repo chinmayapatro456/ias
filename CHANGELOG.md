@@ -8,6 +8,25 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Map — a hand-off page to the atlas (15 Dec 2026)
+
+Scope: `map/index.html` (new), the nav, mobile drawer and footer of all eight
+content pages, `assets/css/base.css` (one breakpoint), `README.md`. No JS beyond
+the redirect, no data-file, storage-key or scoring change; the cache stamp moves
+to `20261215a` in all twelve HTML files.
+
+- **A tenth nav entry.** "Map" now closes the primary nav, the mobile drawer and
+  the footer on every page, pointing at `map/`.
+- **The page is a hand-off, not a second atlas.** It redirects to
+  <https://chinmayapatro456.github.io/map/> — `meta refresh` first so it works
+  with JavaScript off, `location.replace()` second so the desk stays out of the
+  back-button history, and a canonical tag so the search engines credit the
+  real site. If a browser blocks the redirect, the page keeps a manual button
+  and a link back to the desk, in the same 404-card styling as Policy Blog.
+- **The desktop strip now starts at 1240px, not 1120px.** Ten items no longer
+  fit the old width; below 1240px the drawer carries the same links at 44px
+  targets, as before.
+
 ## Page headers — the butter swipe reaches every section (8 Dec 2026)
 
 Scope: `prelims-practice/index.html`, `mains-pyqs/index.html`,
