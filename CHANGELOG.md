@@ -8,6 +8,57 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Prelims Practice — every question checked for spacing, and the deciding words set in bold (15 Dec 2026)
+
+Scope: `data/prelims-data.js` (38 records), `assets/js/prelims-format.js`,
+`assets/css/prelims.css`, `CHANGELOG.md`, and the cache stamp in all twelve
+HTML files, now `20261215g`. No question, option, key, flag, subject, topic or
+page number changed; no stem word was added or removed; scoring and storage
+keys are untouched.
+
+- **The audit.** All 3,976 stems and 15,904 options were read by script for
+  spacing and layout faults: padded brackets, a stray semicolon, a space
+  before a comma, runs of spaces, missing space after a full stop, unbalanced
+  quotes, and any question number left at the head of a stem. Two further
+  passes checked the rendered layout — statement markers that fail to split
+  into a list, a code footer left inside the paragraph, empty table cells —
+  and the structure of each record: four options keyed A–D, a key that names
+  one of them, sequential statement numbers.
+- **38 records corrected.** 32 stems from 1995 still carried their paper
+  number in the text ("83. Arakan Yoma is …") and printed it twice on the
+  page; it is now stripped where it matches the record's `qno`. Six
+  statements were padded inside their brackets — "( Historical place )",
+  "List – I ( Author )" — and now close up. One stem read "code given below
+  ;", one had a space before a comma in "… , Bn", and 1999-137 opened a
+  quotation with a curly quote and closed it with a straight one
+  ("“WPSLIMFHA’" → "‘WPSLIMFHA’"); all four now read as the paper did.
+- **The printed style is kept.** A space before ":" and "?" — "Consider the
+  following statements :", "is/are correctly matched ?" — is how UPSC sets its
+  papers, so all 1,277 of them in stems (914 stems) and all 112 in options (108
+  options), plus the 675 spaces before "?", were left exactly as they are.
+  Nothing was re-punctuated into house style.
+- **Emphasis on the deciding words.** `prelims-format.js` now sets "not",
+  "only", "except", "correctly matched" (and "not correctly matched",
+  "incorrectly matched") and "Select the answer" in heavier type — 4,058
+  spans across 655 stems and 3,288 options. The match is whole-word and
+  hyphen-aware, so "cannot", "nothing" and "non-notified" stay plain, and the
+  words keep the ink of the line they sit in: a footer's "Select the answer"
+  stays muted grey rather than turning black.
+- **Text is still never rewritten by the formatter.** Every stem and option
+  was re-rendered before and after with the tags stripped: the two runs agree
+  on all 19,880 strings, so no word moved, and every `<strong>` is balanced
+  and un-nested. The same module is loaded unchanged by CA Quiz, so its stems
+  pick up the emphasis too.
+- **Checked in the browser.** Prelims Practice boots with no console error,
+  a stem still splits into its lead line, statement list, ask line and code
+  footer, and `.q-em` computes to weight 700 in Newsreader (Inter in the code
+  footer).
+- **Two faults left alone, because they need the source paper, not a fix:**
+  2002-084 prints the same option text for B and C ("A-1 B-3 C-4 D-2"), and
+  1995-094 refers to a map that the text-only bank cannot carry.
+
+---
+
 ## Mains PYQs — re-grouped on the GS I–III topic headings (15 Dec 2026)
 
 Scope: `data/mains-data.js` (GS I, GS II and GS III questions only),

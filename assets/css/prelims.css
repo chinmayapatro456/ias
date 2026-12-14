@@ -431,6 +431,14 @@
   color: var(--ink-primary);
 }
 
+/* The instruction words that decide the answer ("not", "only", "except",
+   "correctly matched", "select the answer") are set heavier, in the same ink
+   as the line they sit in — so a footer's "Select the answer" stays muted. */
+.q-em {
+  font-weight: 700;
+  color: inherit;
+}
+
 .q-foot {
   margin: 0.8rem 0 0;
   font-family: var(--font-sans);

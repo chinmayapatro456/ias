@@ -14,6 +14,8 @@
        lines
      - the ask line and the code footer set apart from the statements
      - "3 1 2 4" style answer codes as lettered columns
+     - the instruction words that decide the answer ("not", "only", "except",
+       "correctly matched", "select the answer") in heavier type
 
    It only reads the text; the data file is untouched.
    ========================================================================== */
@@ -42,6 +44,22 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  /* Instruction words ----------------------------------------------------
+     The words that decide the answer are set in heavier type, the way the
+     paper bolds its lead-ins: "not", "only", "except", "correctly matched"
+     (and its negatives) and "select the answer". Longest alternative first,
+     so "not correctly matched" is taken whole; the leading character is
+     captured rather than looked behind, which keeps the regex readable by
+     every browser the site supports. A hyphen or a letter either side of a
+     match means it is part of a longer word, so "cannot", "nothing" and
+     "non-notified" stay plain. */
+  var EMPH_RE =
+    /(^|[^\w-])(select the answer|not correctly matched|incorrectly matched|correctly matched|except|not|only)(?![\w-])/gi;
+
+  function emph(str) {
+    return esc(str).replace(EMPH_RE, '$1<strong class="q-em">$2</strong>');
   }
 
   /* One flat line: the source PDF lost its newlines, so collapse runs of
@@ -232,21 +250,21 @@
           return (
             '<p class="q-line">' +
             (p.label ? '<span class="q-line-label">' + esc(p.label) + '</span> ' : '') +
-            esc(p.text) +
+            emph(p.text) +
             '</p>'
           );
         })
         .join('');
     }
-    return '<p class="q-para">' + esc(text) + '</p>';
+    return '<p class="q-para">' + emph(text) + '</p>';
   }
 
   function textBlockHtml(text) {
     var t = splitTail(text);
     var out = '';
     if (t.head) out += paragraphsHtml(t.head);
-    if (t.ask) out += '<p class="q-ask">' + esc(t.ask) + '</p>';
-    if (t.footer) out += '<p class="q-foot">' + esc(t.footer) + '</p>';
+    if (t.ask) out += '<p class="q-ask">' + emph(t.ask) + '</p>';
+    if (t.footer) out += '<p class="q-foot">' + emph(t.footer) + '</p>';
     return out;
   }
 
@@ -257,7 +275,7 @@
         .map(function (it) {
           return (
             '<li><span class="q-marker">' + esc(markerText(it)) + '</span>' +
-            '<span class="q-item-text">' + esc(it.text) + '</span></li>'
+            '<span class="q-item-text">' + emph(it.text) + '</span></li>'
           );
         })
         .join('') +
@@ -292,7 +310,7 @@
               var marker = i === 0 && row.marker
                 ? '<span class="q-marker">' + esc(row.marker) + '</span> '
                 : '';
-              return '<td>' + marker + esc(cell) + '</td>';
+              return '<td>' + marker + emph(cell) + '</td>';
             })
             .join('');
           if (row.serial) cells = '<td class="q-cell-num">' + esc(row.serial) + '</td>' + cells;
@@ -305,7 +323,7 @@
   }
 
   function codeRowHtml(code) {
-    return '<p class="q-foot q-code">' + esc(code) + '</p>';
+    return '<p class="q-foot q-code">' + emph(code) + '</p>';
   }
 
   /* "Consider the following pairs : Plant : Description" + items ---------- */
@@ -333,7 +351,7 @@
       intro = parts.slice(0, -2).join(' : ') + ' :';
     }
 
-    var html = intro ? '<p class="q-para">' + esc(intro) + '</p>' : '';
+    var html = intro ? '<p class="q-para">' + emph(intro) + '</p>' : '';
     html += tableHtml(headers, rows, { className: 'q-table--pairs' });
     return html;
   }
@@ -423,7 +441,7 @@
       });
     }
 
-    var html = intro ? '<p class="q-para">' + esc(intro) + '</p>' : '';
+    var html = intro ? '<p class="q-para">' + emph(intro) + '</p>' : '';
     html += tableHtml([a.header, b.header], rows, { className: 'q-table--match' });
     if (code) html += codeRowHtml(code);
     return html;
@@ -531,10 +549,10 @@
     var tail = splitTail(lastRow.cells[cols - 1]);
     if (tail.ask || tail.footer) lastRow.cells[cols - 1] = tail.head;
 
-    var html = intro ? '<p class="q-para">' + esc(intro) + '</p>' : '';
+    var html = intro ? '<p class="q-para">' + emph(intro) + '</p>' : '';
     html += tableHtml(headers, rows, { className: 'q-table--rows' });
-    if (tail.ask) html += '<p class="q-ask">' + esc(tail.ask) + '</p>';
-    if (tail.footer) html += '<p class="q-foot">' + esc(tail.footer) + '</p>';
+    if (tail.ask) html += '<p class="q-ask">' + emph(tail.ask) + '</p>';
+    if (tail.footer) html += '<p class="q-foot">' + emph(tail.footer) + '</p>';
     return html;
   }
 
@@ -581,10 +599,10 @@
         out += listHtml(items);
       }
 
-      if (before.ask) out += '<p class="q-ask">' + esc(before.ask) + '</p>';
-      if (before.footer) out += '<p class="q-foot">' + esc(before.footer) + '</p>';
-      if (tail.ask) out += '<p class="q-ask">' + esc(tail.ask) + '</p>';
-      if (tail.footer) out += '<p class="q-foot">' + esc(tail.footer) + '</p>';
+      if (before.ask) out += '<p class="q-ask">' + emph(before.ask) + '</p>';
+      if (before.footer) out += '<p class="q-foot">' + emph(before.footer) + '</p>';
+      if (tail.ask) out += '<p class="q-ask">' + emph(tail.ask) + '</p>';
+      if (tail.footer) out += '<p class="q-foot">' + emph(tail.footer) + '</p>';
 
       cursor = runEnd;
     }
@@ -631,7 +649,7 @@
         '</span>'
       );
     }
-    return esc(t);
+    return emph(t);
   }
 
   window.PrelimsFormat = { stem: stem, option: option };
