@@ -251,17 +251,17 @@
     });
   }
 
-  /* 6. The sticky filter bar tucks itself away while the reader scrolls down,
-     and comes straight back on the first upward scroll.
-     It is pinned under a 68px nav for the whole page, so whatever it covers
-     stays covered: 161px of it on a narrow phone, 66px on a desktop. This only
-     moves it off-screen (transform, in base.css) — the layout never changes,
-     so nothing reflows and the list does not jump.
-     It runs at every width: a phone held sideways, a tablet, or a browser in
-     "desktop site" mode is wider than the phone breakpoint and must behave the
-     same way. The distance to travel is measured from the bar's own position
-     each time, so it clears the screen whatever the viewport, the density or
-     the number of rows the bar has wrapped to.
+  /* 6. Desktop only: the sticky filter bar tucks itself away while the reader
+     scrolls down, and comes straight back on the first upward scroll.
+     Pinned under a 68px nav it is 66px tall, so whatever it covers stays
+     covered. This only moves it off-screen (transform, in base.css) — the
+     layout never changes, so nothing reflows and the list does not jump.
+     The distance to travel is measured from the bar's own position each time,
+     so it clears the screen whatever the density or the number of rows the bar
+     has wrapped to.
+     Below the nav's breakpoint the bar is not sticky at all (base.css): it
+     scrolls away with the page, so there is nothing to hide and this does
+     nothing. The sticky check is read live, so a resize either way is handled.
      It is never hidden while the filter panel is open or while focus is inside
      it — the reader is using it then. */
   function initAutoHideFilterbar() {
@@ -303,6 +303,13 @@
       travelled += delta;
 
       if (y <= 8 || travelled < HIDE_AFTER) return;
+
+      /* Not sticky (phone, tablet, drawer-nav widths): the bar already scrolls
+         away with the page. Make sure nothing stale is left on it. */
+      if (window.getComputedStyle(bars[0]).position !== 'sticky') {
+        showAll();
+        return;
+      }
 
       var nav = document.querySelector('.site-nav');
       var navBottom = nav ? nav.getBoundingClientRect().bottom : 0;

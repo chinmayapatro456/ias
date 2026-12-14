@@ -1652,13 +1652,32 @@ body {
   box-shadow: var(--shadow-xs);
 }
 
-/* The bar tucks itself away while the reader scrolls down, at every width:
-   pinned under the 68px nav it is 161px tall on a narrow phone and 66px on a
-   desktop, and whatever it covers stays covered. assets/js/motion.js adds
-   .filterbar--hidden after a short downward scroll and sets --filterbar-hide
-   from the bar's own top edge plus its height, so it clears the screen however
-   many rows it has wrapped to and wherever the nav ends. Transform only — the
-   layout never moves, and nothing reflows. */
+/* Phone, tablet — anything narrow enough for the drawer nav: the bar is not
+   sticky at all. It sits at the top of the list like any other block and
+   scrolls away with the page, so nothing is ever pinned over the questions;
+   the filters are one scroll back up. The breakpoint matches the nav's own
+   (1240px), so "not desktop" and "not sticky" are the same thing and a phone
+   held sideways is covered too. Desktop keeps the sticky bar and the
+   hide-on-scroll below. */
+@media (max-width: 1239px) {
+  .filterbar {
+    position: static;
+  }
+
+  /* Nothing can pin it, so the stuck hairline and shadow are never earned. */
+  .filterbar.is-stuck {
+    border-bottom-color: var(--border-subtle);
+    box-shadow: none;
+  }
+}
+
+/* Desktop: the bar is sticky and 66px tall, so it tucks itself away while the
+   reader scrolls down and comes back on the first upward scroll.
+   assets/js/motion.js adds .filterbar--hidden after a short downward scroll and
+   sets --filterbar-hide from the bar's own top edge plus its height, so it
+   always clears the screen. Transform only — the layout never moves, and
+   nothing reflows. Below the breakpoint the bar is not sticky, so this class is
+   never applied there. */
 .filterbar.filterbar--hidden {
   transform: translateY(calc(-1 * var(--filterbar-hide, 100%)));
   pointer-events: none;

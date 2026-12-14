@@ -8,6 +8,30 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Filter bar — not sticky at all below the nav breakpoint (15 Dec 2026)
+
+Scope: `assets/css/base.css` (one phone/tablet block, and the desktop-only
+comment on the hidden rule), `assets/js/motion.js` (`initAutoHideFilterbar`
+skips a bar that is not sticky), `CHANGELOG.md`. No HTML, data-file,
+storage-key or scoring change; the cache stamp moves to `20261215e` in all
+twelve HTML files.
+
+- **The bar is no longer pinned on a phone.** Below the nav's own breakpoint
+  (1240px) `.filterbar` is `position: static`: it sits at the top of the list
+  like any other block and scrolls away with the page. Nothing can cover a
+  question, and the filters are one scroll back up. A phone held sideways, a
+  tablet and "desktop site" mode are all covered, because the breakpoint is the
+  nav's, not a separate guess at what a phone is.
+- **The stuck hairline and shadow go with it.** They were earned by an
+  IntersectionObserver sentinel that fires as soon as the bar leaves the
+  viewport, which on a static bar means the top of the page — so they are
+  switched off in the same block.
+- **Desktop keeps the hide-on-scroll.** Above 1240px the bar is still sticky
+  and still tucks away on a downward scroll, returns on an upward one. The
+  script now reads `getComputedStyle(bar).position` and does nothing when the
+  bar is not sticky, so the two behaviours cannot fight, and a resize across
+  the breakpoint is handled either way.
+
 ## Page names shortened — Mains, Optional, Prelims, CSAT, CA, Policy (15 Dec 2026)
 
 Scope: the six section names, in every place a page is named — desktop nav, mobile
@@ -48,7 +72,8 @@ HTML, data-file, storage-key or scoring change; the cache stamp moves to
   fractional device pixels.
 - **The width limit is gone.** The bar tucks away and returns on the same
   gesture at every width, phone, tablet and desktop. Nothing else about the
-  desktop page changes; the bar is simply no longer permanent.
+  desktop page changes; the bar is simply no longer permanent. (Superseded on
+  narrow screens by the entry above: there the bar is not sticky at all.)
 - **The distance is measured, not assumed.** `motion.js` now sets
   `--filterbar-hide` to the bar's own top edge plus its height plus 12px each
   time it hides, so it clears the viewport whether it is pinned exactly under
