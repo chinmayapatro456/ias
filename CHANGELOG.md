@@ -8,6 +8,30 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Page names shortened — Mains, Optional, Prelims, CSAT, CA, Policy (15 Dec 2026)
+
+Scope: the six section names, in every place a page is named — desktop nav, mobile
+drawer, footer lists, hero links, `<title>` / `og:` / `twitter:` titles, the page
+`<h1>`, the Home "Desk Inventory" stat label and its two browse links, the 404 page,
+`manifest.json` and `README.md`. Folder names, URLs, canonical links, `localStorage`
+keys, data files, scoring and every "Not affiliated with UPSC" line are untouched.
+The cache stamp moves to `20261215d` in all twelve HTML files.
+
+- **Mains PYQs → Mains**, **Optional PYQs → Optional**, **Prelims Practice → Prelims**,
+  **CSAT Practice → CSAT**, **CA Quiz → CA**, **Policy Blog → Policy**.
+- **The `<h1>` keeps its accent.** Each section heading was a two-word title with the
+  second word in `.accent`; the single remaining word now carries that span, so the
+  heading colour is unchanged — `<h1><span class="accent">Mains</span></h1>`.
+- **Wording that leaned on the old name was reworded, not truncated.** "Browse Mains
+  PYQs" became "Browse Mains", "Taking you to the Policy Blog" became "Taking you to
+  Policy", and the CA page's clear-progress button and its two JavaScript messages
+  now say "CA" instead of "CA Quiz".
+- **URLs still say `mains-pyqs/`, `ca-quiz/` and so on**, so existing links, bookmarks,
+  the service-worker scope and the canonical URLs keep working. Only the labels moved.
+- **Code comments in `assets/js/` keep the old names** where they describe a file
+  ("Mains PYQs Explorer", "Prelims Practice Engine"); they are developer notes, not
+  user-visible text.
+
 ## Filter bar — the hide reaches every width, and always clears the screen
 (15 Dec 2026)
 

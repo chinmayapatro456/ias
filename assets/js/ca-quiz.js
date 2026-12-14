@@ -894,7 +894,7 @@
       var card = document.querySelector('.setup-card');
       if (card) {
         card.innerHTML =
-          '<div class="empty-state"><h3>CA Quiz dataset not loaded</h3>' +
+          '<div class="empty-state"><h3>CA dataset not loaded</h3>' +
           '<p>Add <code>data/ca-quiz-data.js</code> and reload this page.</p></div>';
       }
       return;
@@ -1079,10 +1079,10 @@
     var clearProgress = $('ca-clear');
     if (clearProgress) {
       clearProgress.addEventListener('click', function () {
-        if (!window.confirm('Clear all CA Quiz attempts, bookmarks and wrong-answer history on this browser?')) return;
+        if (!window.confirm('Clear all CA attempts, bookmarks and wrong-answer history on this browser?')) return;
         saveState(emptyState());
         renderLobbyWidgets();
-        toast('CA Quiz progress cleared.');
+        toast('CA progress cleared.');
       });
     }
 
