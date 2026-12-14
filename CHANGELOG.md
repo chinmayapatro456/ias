@@ -8,6 +8,43 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Mains PYQs — re-grouped on the GS I–III topic headings (15 Dec 2026)
+
+Scope: `data/mains-data.js` (GS I, GS II and GS III questions only),
+`assets/js/mains.js` (one line in `populateTopicDropdown`), `CHANGELOG.md`.
+No HTML, CSS, storage-key, scoring or GS IV / Essay change; the cache stamp
+moves to `20261215f` in all twelve HTML files.
+
+- **The 18 Drishti-style buckets are replaced by the 51 syllabus headings** of
+  `upsc_mains_gs1_gs2_gs3_topic_wise_pyqs.md` — 20 for GS I, 18 for GS II, 13
+  for GS III — so a topic group is now one syllabus line ("13. Resources")
+  rather than a whole subject ("Geography"). GS IV (Ethics, both papers) and
+  the Essay paper keep their old grouping, untouched.
+- **2013–2025 came across by matching each question to the compilation**
+  (779 matched on question text, allowing for the typos and the (a)/(b)
+  splits that differ between the two sources); the 19 questions the
+  compilation does not carry were placed by reading them — SCO, NATO and the
+  diaspora under regional/global groupings, IMO under international
+  institutions, AFSPA and the 2014 internal-security set under Internal
+  Security.
+- **2026 is inference**: the compilation stops at 2025, so each of the 60
+  GS I–III questions of 2026 was read and placed on the same headings
+  (agentic AI → Science and Technology, Kunming–Montreal → Environment,
+  Speaker and anti-defection → Parliament, Governor's assent → Federal
+  Structure, and so on).
+- **Five 2024 questions the bank never had are added** — aurora australis and
+  borealis (GS I), and buffer stocks, irrigation, land reform and IPR on life
+  materials (GS III). The 2024 GS III paper was 16 questions against 20.
+  They carry `origin: "insights"` and the compilation's page as `sourceUrl`.
+- **The topic dropdown is no longer alphabetised.** The headings are numbered,
+  and string order puts "10." before "2."; the list now follows the syllabus
+  order the questions arrive in. Group blocks on the page follow the same
+  order, year-descending inside each group.
+- Totals: 1,165 → 1,170 questions; `PYQ_METADATA.perTopic` and `.topics` are
+  rebuilt from the rows, so the Home "subject groups" figure moves 18 → 54.
+
+---
+
 ## Filter bar — not sticky at all below the nav breakpoint (15 Dec 2026)
 
 Scope: `assets/css/base.css` (one phone/tablet block, and the desktop-only

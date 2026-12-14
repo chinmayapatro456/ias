@@ -156,7 +156,10 @@
       ? allQuestions
       : allQuestions.filter(function (q) { return q.subject === state.subject; });
 
-    var topics = Array.from(new Set(pool.map(function (q) { return q.topic; }))).sort();
+    /* No .sort(): the topic list is numbered (GS I 1–20, GS II 1–18, GS III 1–13),
+       so the dropdown keeps the order the questions arrive in — the syllabus order —
+       instead of string order, where "10." would come before "2.". */
+    var topics = Array.from(new Set(pool.map(function (q) { return q.topic; })));
     topicSel.innerHTML =
       '<option value="all">All topic groups (' + topics.length + ')</option>' +
       topics.map(function (t) {
