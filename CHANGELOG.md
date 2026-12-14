@@ -8,6 +8,28 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Headings say PYQs, and CA is spelled out (15 Dec 2026)
+
+Scope: the H1 of five pages only — `mains-pyqs/`, `prelims-practice/`,
+`optional-pyqs/`, `csat-practice/` and `ca-quiz/`. No CSS, no JS, no data file,
+no storage key, no scoring rule, no nav label, no `<title>` or meta tag was
+touched, and the cache stamp stays `20261215h` because no asset changed.
+
+- **Four headings gained PYQs.** Mains, Prelims, Optional and CSAT now read
+  "Mains PYQs", "Prelims PYQs", "Optional PYQs" and "CSAT PYQs" inside the same
+  `<span class="accent">`, so the italic Newsreader face and the butter swipe
+  behind the lower half carry over unchanged.
+- **CA is now Current Affairs.** The `ca-quiz/` H1 reads "Current Affairs" in
+  the same accent span, with the swipe stretching under both words. It stays
+  one `nowrap` unit: measured 325px at 1240px (54.4px type) and 197px at 390px
+  (33.6px type), and `documentElement.scrollWidth` equals the viewport width at
+  both, so no horizontal overflow.
+- **The nav and titles still say CA.** The strip, drawer and footer labels and
+  the `<title>`/`og:title`/description text are deliberately unchanged; only
+  the page headings were in scope.
+
+---
+
 ## Notes joins the desk — nav, drawer, footer, a landing page and a home card (15 Dec 2026)
 
 Scope: a new `notes/index.html`, a new `assets/css/notes.css`, one new section in
