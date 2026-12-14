@@ -8,6 +8,45 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Notes joins the desk — nav, drawer, footer, a landing page and a home card (15 Dec 2026)
+
+Scope: a new `notes/index.html`, a new `assets/css/notes.css`, one new section in
+`index.html` with its rules in `assets/css/home.css`, the Notes entry in the nav
+strip, the mobile drawer and the footer of the eight pages that carry them, and
+the cache stamp in all twelve HTML files, now `20261215h`. No data file, storage
+key, scoring rule or existing section was touched.
+
+- **The entry sits after Map everywhere.** Nav strip, mobile drawer and footer
+  each gained `<li>…Notes…</li>` directly after Map, in the same markup and at
+  the same indent, so the strip reads Home → … → Policy → Map → Notes. Only
+  `notes/index.html` marks it `aria-current="page"`.
+- **The strip still fits at 1240px.** An eleventh item measures 770px inside a
+  936px gap between the brand (172px) and the theme toggle (40px), so the
+  desktop breakpoint stays where it is. Measured in headless Chromium at 1240,
+  1280, 1320 and 1360px; no overflow at any of them.
+- **`notes/` is a page, not a redirect.** Unlike `map/` and `policy-blog/` it
+  carries the full header, nav, drawer and footer, an eyebrow ("Study notes"),
+  the H1 "My compiled notes", a lead, two buttons and three cards — Searchable,
+  By subject, Highlights — plus the line that notes and highlights live in the
+  browser only. No meta refresh, no countdown, no history replacement.
+- **The primary button leaves the desk.** "Open the notes →" points at
+  <https://chinmayapatro456.github.io/notes/> in the same tab; the secondary
+  button stays in the site, on Syllabus.
+- **The home page gains one card.** After "My approach", a `section--subtle`
+  band holds a single `.card` — copy, three mono facts, the primary button and
+  a mono line about local storage — so the notes are reachable from the desk
+  itself, not only from the nav.
+- **Two new files, no new dependencies.** `assets/css/notes.css` styles only the
+  landing page and reads nothing but tokens; the callout rules live in
+  `home.css` beside the other home components. Both follow the dark theme for
+  free and honour `prefers-reduced-motion`.
+- **Checked in the browser.** At 1240px the notes page renders Newsreader for
+  the H1, Inter for body copy, JetBrains Mono for the eyebrow and the storage
+  line, the three cards in a 364px grid, and eleven footer links; at 390px the
+  strip gives way to the drawer and the cards stack to one column. Every
+  relative href and src on the nine pages resolves on disk.
+
+---
 ## Prelims Practice — every question checked for spacing, and the deciding words set in bold (15 Dec 2026)
 
 Scope: `data/prelims-data.js` (38 records), `assets/js/prelims-format.js`,

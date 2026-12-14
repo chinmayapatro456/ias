@@ -1547,3 +1547,75 @@
   font-size: 1rem;
   color: var(--ink-secondary);
 }
+
+/* Compiled-notes callout
+   ==========================================================================
+   One card that leads to the notes site: copy and three facts on the left,
+   the action on the right, stacking to a single column on a phone. Built from
+   the shared .card and .btn, so it inherits every theme token. */
+
+.notes-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.notes-callout-copy {
+  flex: 1 1 320px;
+}
+
+.notes-callout-copy h3 {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  margin-bottom: var(--space-2);
+}
+
+.notes-callout-copy p {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--ink-secondary);
+}
+
+.notes-callout-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notes-callout-facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.notes-callout-value {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.notes-callout-label {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.notes-callout-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.notes-callout-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}

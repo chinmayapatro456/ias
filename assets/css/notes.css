@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Notes — landing page for the compiled-notes site
+   Depends on: tokens.css, base.css
+   The notes themselves live on their own site (/notes/); this page only
+   introduces them, so it is built from the shared card, tag and button
+   components and adds nothing but the grid that holds them.
+   ========================================================================== */
+
+body.page-notes {
+  /* Notes are not an exam stage, so the page takes the neutral sand tint
+     rather than borrowing the terracotta / slate / sky stage triplets. */
+  --stage-bg: var(--bg-subtle);
+  --stage-border: var(--border-subtle);
+  --stage-ink: var(--ink-primary);
+  --stage-solid: var(--ink-primary);
+  --stage-on-solid: var(--bg-card);
+}
+
+/* Page-header actions
+   ========================================================================== */
+
+.notes-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+/* Three cards, one per promise the notes site makes
+   ========================================================================== */
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 760px) {
+  .notes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.notes-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.notes-card-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.notes-card h3 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.notes-card p {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+/* The tag is the last line, so it sits on the card's baseline whatever the
+   copy length — no ragged row of tags at different heights. */
+.notes-card .tag {
+  margin-top: auto;
+  padding-top: 0;
+}
+
+/* Storage line — mono, quiet, and the only promise about privacy */
+.notes-store {
+  margin-top: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notes-card {
+    transition: none;
+  }
+}

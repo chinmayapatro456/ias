@@ -16,6 +16,8 @@ A static, distraction-free personal study workspace for UPSC Civil Services prep
 - **Policy (`policy-blog/`)** — The study desk’s only outbound section. Tapping it in the nav, the mobile drawer or the footer opens a small hand-off page that redirects to my separate policy writing site at <https://chinmayapatro456.github.io/policy/>. The page carries a manual button and a way back, so it still works when a browser blocks the automatic redirect.
 - **Map (`map/`)** — The study desk's second outbound section. Tapping it in the nav, the mobile drawer or the footer opens a hand-off page that redirects to my separate interactive atlas of India at <https://chinmayapatro456.github.io/map/> — 36 states and union territories, district drill-down, rivers, capitals and revision notes. The page carries a manual button and a way back, so it still works when a browser blocks the automatic redirect.
 
+- **Notes (`notes/`)** — The study desk's third outbound section, and the only one that is a real page rather than a hand-off. It introduces the compiled-notes site at <https://chinmayapatro456.github.io/notes/> — every PDF filed under its subject, searchable word by word, with a reading view, highlights and starred notes kept in the browser — and opens it in the same tab from one primary button. No meta refresh and no countdown: the page stands on its own if the redirect-free hand-off is all a reader wants.
+
 ## Updating Data Later
 
 All content lives in `/data/` as plain browser globals—you never need to edit HTML, CSS, or page JS to add new questions or years:
