@@ -1640,7 +1640,8 @@ body {
      panel floating in the middle of the list. */
   box-shadow: none;
   transition: box-shadow var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-med) var(--ease-out);
 }
 
 /* .is-stuck is toggled by the IntersectionObserver in assets/js/motion.js
@@ -1649,6 +1650,35 @@ body {
 .filterbar.is-stuck {
   border-bottom-color: var(--stage-border);
   box-shadow: var(--shadow-xs);
+}
+
+/* Phones: the bar tucks itself away while the reader scrolls down.
+   Under the 68px nav the bar wraps to three rows on a narrow screen — 161px
+   at 360px wide, a fifth of the viewport — and because it is sticky the
+   questions scroll underneath it, so the top of every card is cut off.
+   assets/js/motion.js adds .filterbar--hidden once the reader has scrolled
+   down past the bar and takes it off again on the first upward scroll, so the
+   list gets the whole screen while reading and the filters are one flick back.
+   Transform only — the layout never moves, and nothing reflows. */
+@media (max-width: 767px) {
+  .filterbar.filterbar--hidden {
+    transform: translateY(calc(-100% - var(--nav-height) - 16px));
+    pointer-events: none;
+  }
+
+  /* Keyboard focus inside the bar always wins: it comes back rather than
+     taking the focused control off-screen. */
+  .filterbar.filterbar--hidden:focus-within {
+    transform: none;
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .filterbar {
+      transition: box-shadow var(--dur-fast) var(--ease-out),
+        border-color var(--dur-fast) var(--ease-out);
+    }
+  }
 }
 
 /* Sentinel for the sticky observer: 1px tall, cancelled by a -1px margin so

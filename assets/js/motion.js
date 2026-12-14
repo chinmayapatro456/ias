@@ -251,6 +251,105 @@
     });
   }
 
+  /* 6. Phone: the sticky filter bar tucks itself away while the reader scrolls
+     down, and comes straight back on the first upward scroll.
+     The bar is 161px tall at 360px wide, pinned under a 68px nav, so it was
+     covering the top of every question card. This only moves it off-screen
+     (transform, in base.css); the layout never changes, so nothing reflows and
+     the list does not jump. The bar is never hidden while the filter panel is
+     open or while focus is inside it — the reader is using it then. */
+  function initAutoHideFilterbar() {
+    var bars = document.querySelectorAll('.filterbar');
+    if (!bars.length) return;
+
+    var phoneQuery = window.matchMedia
+      ? window.matchMedia('(max-width: 767px)')
+      : { matches: false };
+
+    var HIDE_AFTER = 24; /* px of downward travel before it tucks away */
+    var lastY = window.pageYOffset || 0;
+    var travelled = 0;
+    var ticking = false;
+
+    function panelIsOpen(bar) {
+      var panel = bar.querySelector('.filters-panel');
+      return Boolean(panel && panel.classList.contains('is-open'));
+    }
+
+    function show(bar) {
+      bar.classList.remove('filterbar--hidden');
+    }
+
+    function showAll() {
+      bars.forEach(show);
+    }
+
+    function update() {
+      ticking = false;
+      var y = window.pageYOffset || 0;
+      var delta = y - lastY;
+      lastY = y;
+
+      if (!phoneQuery.matches) {
+        showAll();
+        return;
+      }
+
+      /* Any upward movement brings it back at once — that is the gesture
+         readers use to get at the filters. */
+      if (delta < 0) {
+        travelled = 0;
+        showAll();
+        return;
+      }
+
+      if (delta === 0) return;
+      travelled += delta;
+
+      if (y <= 8 || travelled < HIDE_AFTER) return;
+
+      var nav = document.querySelector('.site-nav');
+      var navBottom = nav ? nav.getBoundingClientRect().bottom : 0;
+
+      bars.forEach(function (bar) {
+        /* Only once the bar is actually pinned under the nav. Further up the
+           page it is still in the flow, and sliding it away there would leave
+           a hole where the reader can see the gap. The measurement is taken
+           before the class is added, so it is never reading a moved bar. */
+        if (bar.classList.contains('filterbar--hidden')) return;
+        if (bar.getBoundingClientRect().top > navBottom + 2) return;
+        if (panelIsOpen(bar)) return;
+        if (bar.contains(document.activeElement)) return;
+        bar.classList.add('filterbar--hidden');
+      });
+    }
+
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(update);
+      },
+      { passive: true }
+    );
+
+    /* Widening past the phone breakpoint must never leave the bar hidden. */
+    function onQueryChange() {
+      lastY = window.pageYOffset || 0;
+      travelled = 0;
+      if (!phoneQuery.matches) showAll();
+    }
+
+    if (phoneQuery.addEventListener) {
+      phoneQuery.addEventListener('change', onQueryChange);
+    } else if (phoneQuery.addListener) {
+      phoneQuery.addListener(onQueryChange);
+    }
+
+    window.addEventListener('resize', onQueryChange, { passive: true });
+  }
+
   function initAll() {
     try {
       initReveal();
@@ -258,6 +357,7 @@
       initCounters();
       initSvgDraw();
       initStickyBars();
+      initAutoHideFilterbar();
     } catch (err) {
       document.documentElement.classList.remove('js-motion');
     }

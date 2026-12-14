@@ -8,6 +8,34 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Phone — the sticky filter bar gets out of the way (15 Dec 2026)
+
+Scope: `assets/css/base.css` (the `.filterbar` transition and one phone-only
+block), `assets/js/motion.js` (a sixth section, `initAutoHideFilterbar`),
+`CHANGELOG.md`. No HTML, data-file, storage-key or scoring change; the cache
+stamp moves to `20261215b` in all twelve HTML files.
+
+- **The bar was eating a fifth of a phone screen.** At 360px wide it wraps to
+  three rows — Filters, the live count, then the density toggle — so it is 161px
+  tall, and with the 68px nav pinned above it the top 229px of an 800px screen
+  was gone for good. Because it is sticky, the questions scrolled underneath it
+  and the top of every card was cut off, in Comfortable and Compact alike.
+- **It now tucks itself away on the way down and comes back on the way up.**
+  `motion.js` adds `.filterbar--hidden` after 24px of downward travel once the
+  bar is actually pinned under the nav, and removes it on the first upward
+  scroll, which is the gesture a reader uses to reach the filters. Phones only
+  (`max-width: 767px`); on desktop the bar behaves exactly as before.
+- **Transform only, so nothing reflows.** The bar slides up by its own height
+  plus the nav and stays sticky, so the list never jumps and the scroll
+  position is untouched. `pointer-events: none` while it is away.
+- **It never hides while it is in use:** not while the filter panel is open,
+  not while focus is inside it (`:focus-within` also restores it), and not
+  before it is pinned — further up the page it is still in the flow, and
+  hiding it there would leave a visible gap. Resizing or rotating past the
+  breakpoint brings it straight back.
+- **Under `prefers-reduced-motion`** the slide is dropped; the bar still hides,
+  just without the transition.
+
 ## Map — a hand-off page to the atlas (15 Dec 2026)
 
 Scope: `map/index.html` (new), the nav, mobile drawer and footer of all eight
