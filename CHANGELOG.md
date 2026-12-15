@@ -1,3 +1,30 @@
+## Optional — a Solutions link out to the 300+ Score Pack (15 Dec 2026)
+
+Scope: `optional-pyqs/index.html` (one row in the page header),
+`assets/css/optional.css` (two new rules), `README.md`, this file, and the cache
+stamp, now `20261215k` in all fourteen HTML files. No data file, storage key,
+scoring rule, question or nav entry was touched.
+
+- **One outbound link, in the header.** Under the three stat tags the page now
+  carries a primary button, "Solutions →", pointing at
+  <https://lotusarise.com/optional/geography-optional-300-score-pack/>
+  in the same tab with `rel="noopener"`. It sits above the paper tabs, so it is
+  seen before the question list rather than buried under it.
+- **It says what is behind the door.** Beside the button, in muted sans at
+  `--text-sm`: "Model answers to these papers, unit by unit — the Geography
+  Optional 300+ Score Pack on LotusArise." The pack is premium content on
+  LotusArise, and the line says so by naming the site, so nobody expects the
+  answers to open on the desk.
+- **`.opt-actions` and `.opt-action-note`.** A wrapping flex row (`gap:
+  var(--space-3) var(--space-5)`, `margin-top: var(--space-5)`) that stacks the
+  button over the note once 46ch of copy no longer fits beside it. Tokens only —
+  no new colour, no new size — so it follows the dark theme for free and needs no
+  media query of its own.
+- **The cache stamp moved.** `20261215j` → `20261215k` on every page, because
+  `optional.css` changed and the desk ships one stamp across all of them.
+
+---
+
 ## Notes — the hand-off re-aimed at LotusArise (15 Dec 2026)
 
 Scope: `notes/index.html`, the notes callout in `index.html`, `README.md` and this

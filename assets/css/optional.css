@@ -10,6 +10,26 @@
   margin-top: var(--space-5);
 }
 
+/* The Solutions link out to LotusArise — the same row shape as the stat tags,
+   wrapping to a stack once the note beside the button runs out of room. */
+
+.opt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.opt-action-note {
+  max-width: 46ch;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
 .opt-tabs {
   margin-bottom: var(--space-6);
 }
