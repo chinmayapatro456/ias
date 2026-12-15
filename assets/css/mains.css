@@ -383,3 +383,44 @@
     display: inline-flex;
   }
 }
+
+/* ==========================================================================
+   Desktop two-column reading (2026-12)
+   From 1024px up the questions of a group sit side by side, so a whole group
+   can be scanned without scrolling. Below that the row keeps the full width:
+   a half-width column on a tablet breaks the question text too badly.
+   ========================================================================== */
+
+@media screen and (min-width: 1024px) {
+  .mains-group-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The vertical rule replaces the row divider on the left-hand question, so
+     a pair reads as one row. Rows stretch, which keeps both rules aligned. */
+  .mains-group-items > .pyq-item:nth-child(odd) {
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  /* The last row sits on the group's own bottom border: drop its divider.
+     :last-child and :nth-last-child(2) are the two cells of that row whatever
+     the parity of the count (a pair, or one left-hand cell and its empty
+     neighbour). */
+  .mains-group-items > .pyq-item:nth-last-child(2),
+  .mains-group-items > .pyq-item:last-child {
+    border-bottom: 0;
+  }
+
+  /* An odd count leaves the last question alone in the left column, with no
+     cell beside it: its column rule would hang in the middle of nowhere. */
+  .mains-group-items > .pyq-item:last-child {
+    border-right: 0;
+  }
+
+  /* Compact density adds a top border to every question after the first,
+     which would double every row rule once the items are in two columns. */
+  .mains-list.is-compact .mains-group-items .pyq-item + .pyq-item {
+    border-top: 0;
+  }
+}

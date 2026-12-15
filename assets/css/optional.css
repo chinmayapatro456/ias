@@ -690,3 +690,24 @@
   padding: 0.2rem 0.6rem;
   font-size: 0.7rem;
 }
+
+/* ==========================================================================
+   Desktop two-column reading (2026-12)
+   From 1024px up the question cards sit two to a row, so a topic can be
+   scanned without scrolling. Below that the card keeps the full width.
+   ========================================================================== */
+
+@media screen and (min-width: 1024px) {
+  .opt-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Cards keep their own height instead of stretching to the taller one. */
+    align-items: start;
+  }
+
+  /* Anything that is not a question card runs across both columns. */
+  .opt-list > .load-more-wrap,
+  .opt-list > .empty-state {
+    grid-column: 1 / -1;
+  }
+}
