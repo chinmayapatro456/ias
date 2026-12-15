@@ -1,3 +1,31 @@
+## Notes — the hand-off re-aimed at LotusArise (15 Dec 2026)
+
+Scope: `notes/index.html`, the notes callout in `index.html`, `README.md` and this
+file. No data file, storage key, scoring rule, nav entry, CSS or JS was touched,
+and the cache stamp stays `20261215j`.
+
+- **The destination changed.** `notes/` now redirects to
+  <https://lotusarise.com/optional/geography-optional-upsc/> instead of the
+  `chinmayapatro456/notes` site. Canonical, meta refresh, the
+  `window.location.replace` target and the fallback button all point at the new
+  URL; the mechanism itself is untouched, so the hand-off still fires with
+  JavaScript off and still leaves no history entry. The URL was checked and serves
+  the LotusArise page "Geography Optional UPSC: Complete Notes of Geography
+  Optional".
+- **The fallback copy names the site.** The card reads "The geography optional
+  notes I read for the exam — physical, human, Indian and environmental geography,
+  section by section — are kept on LotusArise, not on the study desk", so a blocked
+  redirect still tells the reader where they were going.
+- **The home page callout had to follow.** Its three mono facts ("Searchable /
+  every paragraph", "By subject / as filed", "Highlights / kept locally") and the
+  line "Highlights stay in this browser" described the old local reader and would
+  have been false of an external site. The card now reads "Paper I & II · section
+  by section", "LotusArise · kept current", "One click · same tab", with "Opens
+  lotusarise.com in this tab." under the button. Same markup, same classes, same
+  section slot.
+
+---
+
 ## UI audit pass — theme parity, one type floor, four motion steps (15 Dec 2026)
 
 Scope: the shared layer and every page that reads it. Prompted by a full audit of
