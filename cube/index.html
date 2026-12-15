@@ -4,47 +4,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Six-Sided Syllabus — GS Cube | Study Desk</title>
-<link rel="stylesheet" href="../assets/css/fonts.css">
-<link rel="stylesheet" href="../assets/css/print.css?v=20261215i" media="print">
+<link rel="stylesheet" href="../assets/css/fonts.css?v=20261215j">
+<link rel="stylesheet" href="../assets/css/print.css?v=20261215j" media="print">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="theme-color" content="#16130F" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=20261215j">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<script>
+  /* Apply the saved theme before first paint, exactly as every other page does. */
+  try {
+    var dark = localStorage.getItem('cp_theme') === 'dark';
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    var m = document.querySelectorAll('meta[name="theme-color"]');
+    var c = dark ? '#16130F' : '#FAF8F5';
+    for (var i = 0; i < m.length; i++) m[i].setAttribute('content', c);
+  } catch (e) {}
+</script>
 <style>
+  /* The cube speaks the site's tokens instead of carrying a second palette.
+     Every value below resolves against tokens.css, so the page follows the
+     stored theme (data-theme) rather than the OS preference. */
   :root{
-    --bg:#f3ece0;
-    --bg-2:#e8dfd0;
-    --surface:#fdfbf7;
-    --ink:#1f1b16;
-    --ink-dim:#6b6055;
-    --rule:rgba(31,27,22,0.14);
-    --rule-soft:rgba(31,27,22,0.07);
-    --c-history:#a8432a;
-    --c-geo:#5f7a3a;
-    --c-polity:#2f5f73;
-    --c-econ:#a1762a;
-    --c-ethics:#7a4a52;
-    --c-env:#3f6b52;
-    --font-display:"Newsreader","Iowan Old Style",Georgia,serif;
-    --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-    --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+    --bg:var(--bg-page);
+    --bg-2:var(--bg-sand);
+    --surface:var(--bg-card);
+    --ink:var(--ink-primary);
+    --ink-dim:var(--ink-muted);
+    --rule:var(--border-strong);
+    --rule-soft:var(--border-subtle);
+    --c-history:var(--subject-history);
+    --c-geo:var(--subject-geo);
+    --c-polity:var(--subject-polity);
+    --c-econ:var(--subject-econ);
+    --c-ethics:var(--subject-ethics);
+    --c-env:var(--subject-env);
+    --font-display:var(--font-serif);
+    --font-body:var(--font-sans);
+    --font-mono:var(--font-mono);
     --s:clamp(140px,min(46vmin,30vh),320px);
     --half:calc(var(--s)/2);
     --r:0px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#17150f;
-      --bg-2:#12110c;
-      --surface:#211d16;
-      --ink:#f2ece0;
-      --ink-dim:#a99e8d;
-      --rule:rgba(242,236,224,0.16);
-      --rule-soft:rgba(242,236,224,0.08);
-      --c-history:#d0705a;
-      --c-geo:#9db56a;
-      --c-polity:#7fa9bb;
-      --c-econ:#d3a95c;
-      --c-ethics:#c08a92;
-      --c-env:#7fb092;
-    }
   }
 
   *{box-sizing:border-box}

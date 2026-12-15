@@ -157,7 +157,7 @@
 .year-check-count {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: var(--text-2xs);
   color: var(--ink-muted);
 }
 

@@ -1,3 +1,69 @@
+## UI audit pass — theme parity, one type floor, four motion steps (15 Dec 2026)
+
+Scope: the shared layer and every page that reads it. Prompted by a full audit of
+colour, typography, motion and formatting (`UI-AUDIT.md`, in this repo). No data
+file, storage key, scoring rule, nav entry or question was touched, and the cache
+stamp moves to `20261215j` so returning visitors get the new CSS and JS.
+
+- **The GS Cube joins the design system.** `cube/index.html` carried its own
+  palette and followed `prefers-color-scheme`, so the theme switch never reached
+  it, and its ivory (`#f3ece0`) sat a visible step away from the desk's
+  (`#FAF8F5`). The local `:root` block is gone; the page loads `tokens.css`, maps
+  its surfaces and ink onto the shared tokens, and reads `data-theme` through the
+  same pre-paint script every other page carries. Its six subject hues are now
+  tokens (`--subject-history` … `--subject-env`) with dark variants, so the cube
+  keeps its six colours and gains theme parity.
+- **One floor under micro-type.** Thirty-two declarations sat below the type
+  scale — `0.64rem` to `0.72rem`, down to 10.24px, carrying real words at 4.66:1.
+  They now use `--text-2xs` (0.7rem / 11.2px), a single step under `--text-xs`.
+  `--text-h4` also joins the fluid ramp, because a fixed 1.12rem could end up
+  smaller than the body copy under it at wide widths.
+- **Four motion steps, and nothing between them.** `--dur-1…4` (120 / 200 / 320 /
+  560ms) replace twenty ad-hoc durations; `--dur-fast`, `--dur-med`, `--dur-slow`
+  and `--dur-reveal` are now aliases, so no component had to change. The About
+  page's chart build is the deliberate exception — its sequence is staged over a
+  second on purpose and is left alone. The reduced-motion block now zeroes the
+  four steps, which the aliases inherit.
+- **Nothing animates layout.** The topic-frequency bars and the sliding tab pill
+  both transitioned `width`, which relayouts every frame. Both now animate
+  `scaleX` (the bars' `transform-origin: left center` was already declared and
+  unused). On the Optional page that removes twenty simultaneous relayouts.
+- **The About heading paints with the page.** `rise-in` started the `h1` at
+  `opacity: 0` with `animation-fill-mode: both`, so the LCP element was invisible
+  until 620ms. The keyframes now move the transform only.
+- **The hero image is fetched once.** The preload named the WebP while
+  `<picture>` offered AVIF first, so modern browsers downloaded both — 307 KB for
+  one photograph. The preload now declares `type="image/avif"` with `imagesrcset`
+  and `imagesizes`. The Newsreader italic (the accent word in every page header)
+  and JetBrains Mono are preloaded too, so the largest type on the page stops
+  changing shape after it paints.
+- **The browser chrome follows the page.** Both `theme-color` metas are now
+  written from the resolved theme on every page, so a light page on a dark-OS
+  machine no longer gets `#16130F` chrome above an ivory canvas. The cube page
+  gained both metas; it had none.
+- **Smaller corrections.** `manifest.json` asks for `#FAF8F5`, not the
+  one-digit-off `#FAF9F5`, and gains a `maskable` icon
+  (`icon-512-maskable.png`, the mark inside the 80% safe zone on the canvas
+  colour). Prose wraps with `text-wrap: pretty`. `body` drops its negative
+  tracking and `text-rendering: optimizeLegibility`, keeping tight tracking on
+  display sizes only. The em dash on the home hero moves from the end of the name
+  to the head of the role line. `motion.js` now listens for a change to
+  `prefers-reduced-motion` and collapses to the finished state. New
+  `prefers-reduced-transparency` and `forced-colors` blocks answer the two
+  preference queries the site ignored. Thirteen unused tokens are deleted
+  (`--band-zone` stays: two pages read it from inline SVG).
+- **Checked after the pass.** Every page rendered at 1440 and 390 in light and
+  dark: no console errors, no horizontal overflow, one `h1` each, the cube
+  following `data-theme` both ways, the Optional bars filling proportionally
+  under `scaleX` (verified with `--force-prefers-reduced-motion`, which takes the
+  no-animation path and sets the final scale immediately).
+- **Deferred, with reasons.** The breakpoint consolidation (27 values → 5) needs
+  a regression pass at every width; the radius sweep is cosmetic; the data split
+  by paper (F1) is an architectural change to how the banks load; and the 233
+  CSAT figure alts need authoring per figure, not code.
+
+---
+
 # Changelog — Study Desk visual & responsive upgrade
 
 Date: 27 November 2026

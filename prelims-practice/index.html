@@ -31,21 +31,22 @@
   <script>
     /* Apply the saved theme before first paint. Light is the default. */
     try {
-      if (localStorage.getItem('cp_theme') === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        /* Keep the browser chrome dark from the first paint, not just after
-           theme.js runs. Both metas are set, so the colour wins whatever the
-           OS preference says. */
-        var m = document.querySelectorAll('meta[name="theme-color"]');
-        for (var i = 0; i < m.length; i++) m[i].setAttribute('content', '#16130F');
-      }
+      var dark = localStorage.getItem('cp_theme') === 'dark';
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      /* Both metas are written from the resolved theme, so the browser chrome
+         follows the page: a light page on a dark-OS machine used to get
+         #16130F chrome above a #FAF8F5 canvas. */
+      var m = document.querySelectorAll('meta[name="theme-color"]');
+      var c = dark ? '#16130F' : '#FAF8F5';
+      for (var i = 0; i < m.length; i++) m[i].setAttribute('content', c);
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261215i">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261215i">
-  <link rel="stylesheet" href="../assets/css/base.css?v=20261215i">
-  <link rel="stylesheet" href="../assets/css/prelims.css?v=20261215i">
-  <link rel="stylesheet" href="../assets/css/print.css?v=20261215i" media="print">
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261215j">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261215j">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261215j">
+  <link rel="stylesheet" href="../assets/css/prelims.css?v=20261215j">
+  <link rel="stylesheet" href="../assets/css/print.css?v=20261215j" media="print">
 </head>
 <body class="page-prelims">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -437,12 +438,12 @@
     </div>
   </footer>
 
-  <script src="../data/prelims-data.js?v=20261215i" defer></script>
-  <script src="../assets/js/storage.js?v=20261215i" defer></script>
-  <script src="../assets/js/theme.js?v=20261215i" defer></script>
-  <script src="../assets/js/nav.js?v=20261215i" defer></script>
-  <script src="../assets/js/motion.js?v=20261215i" defer></script>
-  <script src="../assets/js/prelims-format.js?v=20261215i" defer></script>
-  <script src="../assets/js/prelims.js?v=20261215i" defer></script>
+  <script src="../data/prelims-data.js?v=20261215j" defer></script>
+  <script src="../assets/js/storage.js?v=20261215j" defer></script>
+  <script src="../assets/js/theme.js?v=20261215j" defer></script>
+  <script src="../assets/js/nav.js?v=20261215j" defer></script>
+  <script src="../assets/js/motion.js?v=20261215j" defer></script>
+  <script src="../assets/js/prelims-format.js?v=20261215j" defer></script>
+  <script src="../assets/js/prelims.js?v=20261215j" defer></script>
 </body>
 </html>

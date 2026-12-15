@@ -111,7 +111,7 @@
   display: inline-block;
   min-width: 1.6em;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   font-weight: 500;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
@@ -140,11 +140,13 @@
 /* Bars take the page's stage colour (sky on Optional) */
 .freq-bar-fill {
   display: block;
+  width: 100%;
   height: 100%;
   border-radius: 999px;
   background-color: var(--stage-solid);
+  transform: scaleX(0);
   transform-origin: left center;
-  transition: width var(--dur-slow) var(--ease-out),
+  transition: transform var(--dur-slow) var(--ease-out),
     background-color var(--dur-fast) var(--ease-out);
 }
 
@@ -192,7 +194,7 @@
 .freq-legend {
   margin: var(--space-3) 0 0;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--ink-muted);
 }
 
@@ -261,7 +263,7 @@
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   color: var(--ink-muted);
 }
 
@@ -566,7 +568,7 @@
   background: var(--ink-primary);
   color: #fff;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   white-space: nowrap;
   transform: translate(-50%, -130%);
@@ -623,7 +625,7 @@
 
 .legend-btn-count {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
 }

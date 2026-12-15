@@ -42,7 +42,7 @@
 
 .mini-progress-label {
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
