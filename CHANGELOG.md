@@ -1,3 +1,30 @@
+## Copy pass — page descriptions halved on the six content pages (15 Dec 2026)
+
+Scope: `ca-quiz/`, `prelims-practice/`, `mains-pyqs/`, `optional-pyqs/`,
+`csat-practice/` and `syllabus/` `index.html`. Home and About untouched. No data
+file, storage key, scoring rule, question or asset stamp was touched.
+
+The leads, notice callouts, card blurbs and footer credits on these pages had grown
+into paragraphs — the CA lead alone ran to 80 words and its marking note to 92. Each
+block is now roughly half its old length, keeping every fact it carried (paper
+counts, marks and negative marking, the two keyless questions, the source credits)
+and dropping the restatement around them.
+
+- **CA** — lead 80 → 42 words; marking note 92 → 52; the compilations card copy
+  51 → 33; the culture-list note cut to the eight subjects; the footer credit
+  62 → 35, with the four source titles kept and the key-checking method in one line.
+- **Prelims** — lead 30 → 24; the answer-key note 38 → 27.
+- **Mains** — lead 25 → 19.
+- **Optional** — lead 30 → 23; the Solutions/Notes note 30 → 15; the region-map
+  caption 22 → 18.
+- **CSAT** — lead 54 → 36; marking note 69 → 41; the maths row note 32 → 21;
+  footer credit 25 → 20.
+- **Syllabus** — lead 26 → 17.
+
+The shared footer disclaimer ("Personal open study workspace…") is identical on all
+twelve pages, Home and About included, so it is left as it was rather than shortened
+on six pages and left long on two.
+
 ## Maths and Notes — the two hand-off pages deleted, the links moved to CSAT and Optional (15 Dec 2026)
 
 Scope: `math/` and `notes/` deleted; `csat-practice/index.html` and
