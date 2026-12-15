@@ -1,3 +1,39 @@
+## CA — an outbound link to the current-affairs compilations (15 Dec 2026)
+
+Scope: `ca-quiz/index.html` (one card in the page header),
+`assets/css/prelims.css` (three new rules), `README.md`, this file, and the cache
+stamp, now `20261215l` in all fourteen HTML files. No data file, storage key,
+scoring rule, question or nav entry was touched.
+
+- **One link, and it goes to the reading, not the questions.** Under the marking
+  note the page now carries a card headed "Current affairs compilations", with a
+  primary button, "Open the compilations →", pointing at
+  <https://chinmayapatro456.github.io/current-affairs/> in the same tab with
+  `rel="noopener"`. The banks on `ca-quiz/` are questions; that site is what to
+  read before answering them.
+- **It says what is behind the door.** The copy names the shape of the thing —
+  each month's news sorted into the subjects the papers are set from, with the
+  angle an answer can take and the source to read — and the note beside the button
+  lists the subjects, Prelims pointers and Mains angles. Nothing about the
+  destination is claimed that its own README does not already promise.
+- **Placement.** End of the page header, above the paper tabs, so the link is seen
+  before a quiz is started rather than below a 4,720-question lobby.
+- **`.ca-compilations`, `.ca-compilations-copy`, `.ca-compilations-actions`.**
+  A `margin-top: var(--space-5)` on the card, a `68ch` measure on the copy, and
+  `var(--space-4)` above the action row, which reuses the existing `.start-row`
+  flex so it wraps on a phone. Tokens only — no new colour, no new size — so it
+  follows the dark theme for free. Scoped to the class, so the other pages that
+  share `prelims.css` do not see it.
+- **The cache stamp moved.** `20261215k` → `20261215l` on every page, because
+  `prelims.css` changed and the desk ships one stamp across all of them.
+
+**Checked:** the card and its button at 360, 390, 768, 1280 and 1440 — no
+horizontal overflow (`scrollWidth` equals `clientWidth` at every width), the
+button 225×44 at 360 and 225×46 above 768, no page errors, `href` and `rel` as
+intended.
+
+---
+
 ## Optional — a Solutions link out to the 300+ Score Pack (15 Dec 2026)
 
 Scope: `optional-pyqs/index.html` (one row in the page header),

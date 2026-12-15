@@ -1357,3 +1357,21 @@
     transition: none;
   }
 }
+
+/* Current Affairs — the outbound link to the compilations site (ca-quiz only).
+   Scoped to .ca-compilations so no other page that shares this stylesheet sees
+   it. Tokens only: no new colour, no new size, so it follows the dark theme. */
+
+.ca-compilations {
+  margin-top: var(--space-5);
+  text-align: left;
+}
+
+.ca-compilations-copy {
+  margin: 0;
+  max-width: 68ch;
+}
+
+.ca-compilations-actions {
+  margin-top: var(--space-4);
+}
