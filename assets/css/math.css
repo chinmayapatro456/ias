@@ -1,0 +1,412 @@
+/* ==========================================================================
+   Math — formula & concept reference for CSAT Paper II
+   Depends on: tokens.css, base.css
+   The page is a revision sheet, not a test: everything is visible at once,
+   nothing is scored, nothing is stored. All content comes from
+   data/math-data.js and is rendered by assets/js/math.js, so this file only
+   styles the shapes that renderer produces.
+   ========================================================================== */
+
+/* Header row under the H1 — three plain counts, set in mono
+   ========================================================================== */
+
+.math-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.math-stats li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.math-stats b {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+/* Controls — search, topic chips, example toggle
+   Sits under the sticky header so the filter is always in reach on a long
+   scroll. No backdrop-filter: it costs a full-page composite on low-end
+   Android and this bar covers the width of the screen.
+   ========================================================================== */
+
+.math-controls {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: var(--z-sticky);
+  padding: var(--space-3) 0;
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.math-controls-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.math-search {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.math-search svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.math-search .input {
+  width: 100%;
+  padding-left: 36px;
+}
+
+.math-controls-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.math-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.math-chip {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  padding: 6px 12px;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.math-chip:hover {
+  background: var(--bg-sand);
+  border-color: var(--border-warm);
+}
+
+.math-chip[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+
+.math-chip:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+/* On a phone the chips wrap to five rows, and a sticky bar that tall covers
+   the sheet it is meant to filter — so the bar stops sticking, and every
+   control grows to the 44px tap target the rest of the desk uses. */
+@media (max-width: 767px) {
+  .math-controls {
+    position: static;
+  }
+
+  .math-controls-meta {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .math-controls-meta [data-math-count] {
+    margin-right: auto;
+  }
+
+  .math-chip {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  .math-controls .btn {
+    min-height: 44px;
+  }
+}
+
+/* Filtering hides nodes with the `hidden` attribute, but the UA rule for
+   [hidden] loses to any component that sets its own display — and both the
+   card and the section below do. Restate it here so a filtered-out card is
+   really gone, in every theme and in print. */
+.math-card[hidden],
+.math-topic[hidden],
+.math-empty[hidden] {
+  display: none !important;
+}
+
+/* One section per topic
+   ========================================================================== */
+
+.math-topic {
+  padding-top: var(--space-10);
+  scroll-margin-top: calc(var(--nav-height) + 96px);
+}
+
+.math-topic + .math-topic {
+  margin-top: var(--space-10);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* The section wrapper already opens with padding; a second helping under the
+   filter bar reads as a hole in the page. */
+.math-topic:first-of-type {
+  padding-top: 0;
+}
+
+.math-topic-head {
+  max-width: var(--measure);
+  margin-bottom: var(--space-6);
+}
+
+.math-topic-head h2 {
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  margin: var(--space-2) 0 var(--space-2);
+}
+
+.math-topic-head p {
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.math-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 940px) {
+  .math-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A formula card
+   ========================================================================== */
+
+.math-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.math-card h3 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h4);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* The formula itself: serif, so it reads like a printed sheet, and scrollable
+   rather than clipped when a long statement meets a narrow phone. */
+.math-formula {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--accent-soft);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--ink-primary);
+  overflow-x: auto;
+}
+
+.math-formula sup,
+.math-formula sub {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+.math-note {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--ink-muted);
+}
+
+/* Worked example
+   ========================================================================== */
+
+.math-example {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.math-example-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: var(--space-2);
+}
+
+.math-example-q {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.math-steps {
+  margin: 0 0 var(--space-3);
+  padding-left: 1.15rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--ink-secondary);
+}
+
+.math-steps li + li {
+  margin-top: 4px;
+}
+
+.math-steps sup,
+.math-steps sub {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+.math-answer {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--sage-border);
+  border-radius: var(--radius-pill);
+  background: var(--sage-bg);
+  color: var(--sage-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.math-answer b {
+  font-weight: 600;
+}
+
+/* Hiding the examples is a reading preference, not a filter — the formula
+   cards keep their height and the answers stay one tap away. */
+.math-page.is-examples-hidden .math-example {
+  display: none;
+}
+
+/* Empty state
+   ========================================================================== */
+
+.math-empty {
+  padding: var(--space-10) 0;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.math-empty strong {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-serif);
+  font-size: var(--text-h4);
+  color: var(--ink-primary);
+}
+
+/* Closing note
+   ========================================================================== */
+
+.math-foot {
+  max-width: var(--measure);
+  margin-top: var(--space-10);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* Reduced motion: no transitions at all
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .math-chip {
+    transition: none;
+  }
+}
+
+/* Print: one column, no controls, no card chrome
+   ========================================================================== */
+
+@media print {
+  .math-controls {
+    display: none !important;
+  }
+
+  .math-page.is-examples-hidden .math-example {
+    display: block;
+  }
+
+  .math-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8pt;
+  }
+
+  .math-card {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .math-formula {
+    background: none;
+    padding: 2pt 0 2pt 8pt;
+  }
+
+  .math-topic {
+    padding-top: 12pt;
+    break-inside: auto;
+  }
+
+  .math-topic-head h2 {
+    break-after: avoid;
+  }
+}

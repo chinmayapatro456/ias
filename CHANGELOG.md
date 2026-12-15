@@ -8,6 +8,64 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## A maths formula sheet joins the desk, unlinked for now (15 Dec 2026)
+
+Scope: three new files — `math/index.html`, `assets/css/math.css`,
+`assets/js/math.js` — one new data file `data/math-data.js`, and this README
+and CHANGELOG. No existing page, stylesheet, script, data file, storage key,
+scoring rule or nav label was touched, and the cache stamp stays `20261215h`
+because nothing already cached changed.
+
+- **`/math/` is a page, not a redirect.** It carries the full header, nav
+  strip, mobile drawer and footer, an eyebrow ("Paper II · CSAT"), the H1
+  "Maths formulas", a lead, four mono counts, the filter bar, the sheet and a
+  closing note pointing at `csat-practice/`.
+- **It is deliberately not in the nav.** The strip, the drawer and the footer
+  are unchanged on all twelve pages, so nothing new has to fit at 1240px. The
+  page is reached by its URL until it earns a slot.
+- **91 formulas in 14 topics, each with one worked example.** Number system,
+  percentages, ratio and proportion, averages and alligation, profit and loss,
+  interest, speed, work, permutations and probability, progressions, geometry,
+  mensuration, data interpretation, clocks and calendars. Every example is a
+  question, numbered steps and a final answer, so the sheet can be read without
+  a pen.
+- **The arithmetic was checked by script, not by eye.** 123 assertions over the
+  sums, roots, interests, areas, volumes and clock angles in the sheet; the
+  five that came back unequal were float precision (`899.9999999999999` for
+  ₹900, `5.333333333334` for 5 h 20 min), not wrong answers.
+- **Search filters as you type**, 90 ms after the last keystroke, over the
+  formula text, the note, the example question, its steps and the answer. `/`
+  focuses the box, `Escape` clears it, and a `role="status"` line announces the
+  count. Topic chips filter to one group and are `aria-pressed` buttons, not
+  links, because nothing navigates.
+- **Hiding the examples is a reading preference.** One button toggles a class on
+  the page wrapper; the formulas keep their place. Print always shows the
+  examples, forces one column and drops the controls and card chrome.
+- **`hidden` had to be restated.** `.math-card` sets `display: flex`, which
+  beats the UA rule for `[hidden]`, so a filtered-out card would have stayed on
+  screen; `math.css` restates `display: none` for the card, the topic section
+  and the empty state.
+- **The bar sticks on a desktop and stops on a phone.** Under 768px the chips
+  wrap to five rows, so `position: sticky` would cover the sheet it filters;
+  the bar goes static there, and the chips and buttons grow to the 44px tap
+  target the rest of the desk uses.
+- **Audited with the repo's own script.** `scripts/audit.js` with
+  `math/index.html` added to `PAGES`: 0 horizontal overflow, 0 clipped text,
+  0 sub-44px tap targets and no console errors at 360, 390, 412, 768, 1280 and
+  1440px. The two visually-hidden strings that the first pass flagged became
+  `aria-label`s instead.
+- **Checked in jsdom.** 14 sections, 91 cards, 15 chips and 91 examples render;
+  the Geometry chip leaves 8 of 8 cards and hides the other 13 sections; a
+  search for "alligation" narrows to 6 cards; a nonsense search shows the empty
+  state and reports "No formula matches"; the example toggle flips
+  `aria-pressed` and the wrapper class both ways. The generated HTML parses with
+  no unclosed or mismatched tags, no duplicate ids, and every local `href`/`src`
+  resolves on disk.
+- **The CSAT bank stays the place to practise.** The sheet is a reference and
+  says so; nothing here is UPSC material.
+
+---
+
 ## Headings say PYQs, and CA is spelled out (15 Dec 2026)
 
 Scope: the H1 of five pages only — `mains-pyqs/`, `prelims-practice/`,
