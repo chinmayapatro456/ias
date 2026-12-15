@@ -8,6 +8,29 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Notes — the page becomes a hand-off to the notes site (15 Dec 2026)
+
+Scope: `notes/index.html` only, rewritten as a redirect stub in the same shape as
+`map/index.html` and `policy-blog/index.html`. No data file, storage key, scoring
+rule, nav entry, CSS or JS was touched, and the cache stamp stays `20261215i`.
+
+- **The page is a hand-off, not a second notes site.** It carries `noindex, follow`,
+  a canonical pointing at <https://chinmayapatro456.github.io/notes/>, a
+  `<meta http-equiv="refresh">` at 0 seconds and the same `window.location.replace`
+  script the Map and Policy pages use, so the hand-off fires with JavaScript off
+  and leaves no history entry to come back to.
+- **The same fallback as the other two.** The visible frame is the shared
+  `.not-found` card — eyebrow "Notes · opening", the H1 "Taking you to the notes",
+  one paragraph naming what lives on the other site, a primary "Open the notes"
+  button and a secondary "Back to the study desk" — so a browser that blocks the
+  redirect still gets somewhere. Theme, fonts, tokens, base and print CSS are the
+  four files the other stubs load; `notes.css` is no longer referenced by any page.
+- **Everything pointing at `notes/` still works.** The nav entry, the mobile
+  drawer entry, the footer link and the home page's "Open the notes" callout all
+  keep their hrefs; only what they land on changed.
+
+---
+
 ## Maths — the model questions move under `/math/` (15 Dec 2026)
 
 Scope: `csat-model/index.html` retired; its quiz now sits at the foot of
