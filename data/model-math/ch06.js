@@ -1,6 +1,6 @@
 /* Model Mathematics bank — Chapter 6: Mixture & Alligation (Arithmetic & Commercial Math).
  * 402 questions. Generated from the Rocket SSC mathematics export;
- * loaded on demand by assets/js/csat-model.js as window.MODEL_MATH_CH06.
+ * loaded on demand by assets/js/math-quiz.js as window.MODEL_MATH_CH06.
  * Keys: n (bank serial), ref/refN (chapter serial), exam/when (paper),
  * level, stem, options[4], answer (a-d), answerText, solution, images (URLs).
  */

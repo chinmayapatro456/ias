@@ -8,6 +8,47 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Maths — the model questions move under `/math/` (15 Dec 2026)
+
+Scope: `csat-model/index.html` retired; its quiz now sits at the foot of
+`math/index.html`, under the formula sheet. `assets/css/model.css` →
+`assets/css/math-quiz.css`, `assets/js/csat-model.js` → `assets/js/math-quiz.js`,
+the nav label Model → **Math** on all ten pages (pointing at `/math/`, which is
+now in the nav and carries `aria-current`), and the CSAT page's pointer line
+re-aimed at it. The data set, storage key and scoring are unchanged.
+
+- **One page, two halves.** The formula sheet keeps its header, search, topic
+  chips and cards exactly as they were; the quiz follows it as its own section —
+  eyebrow, "27,640 questions to drill them on", the three counts, the marking
+  note, then the lobby, the quiz view and the results view. The H1 now reads
+  "Maths practice" and the stats row gained a fourth count, "27,640 model
+  questions", so the page says what it holds before you scroll.
+- **Nothing was rewritten to move it.** The three quiz views were lifted whole
+  from the retired page — same ids (`mm-*`), same script, same data files — and
+  the two halves do not touch each other: the sheet is rendered by `math.js`
+  from `math-data.js`, the quiz by `math-quiz.js` from `model-math-index.js`
+  and `data/model-math/ch*.js`. Neither script reads the other's globals.
+- **The search bar had to learn where the sheet ends.** It is sticky, and a
+  sticky formula search floating over the quiz lobby is nonsense, so an
+  `IntersectionObserver` in `math-quiz.js` puts `is-past-sheet` on `<body>`
+  once the sheet is off the top of the screen; the bar then goes `position:
+  static` and scrolls away with the sheet. Static, not hidden — hiding it would
+  move everything below it and flicker the observer. Starting a set also adds
+  `is-quizzing`, which hides the bar outright, since a view switch hides the
+  shift.
+- **Print is the sheet only.** `@media print { .math-quiz { display: none } }`,
+  so Print still gives the one-column formula sheet and never a half-finished
+  set.
+- **Checked in the browser after the move.** Sheet: 91 cards, 14 topic chips,
+  search narrowing to 1 card, stats reading 14 / 91 / 91 / 27,640. Quiz: a
+  10-question drill started from the page, answered, solution opened (125
+  characters of working), submitted — 4 KPIs, the chapter bar and review cards
+  with solutions — then back to the lobby with the search bar restored. No
+  console or page errors, and no horizontal overflow at 360/390/768/1280/1440;
+  the twelve-link nav still fits at 1280.
+
+---
+
 ## Model questions — a second quiz under CSAT, 27,640 sums (15 Dec 2026)
 
 Scope: one new page `csat-model/index.html`, one new stylesheet

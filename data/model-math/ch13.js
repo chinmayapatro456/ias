@@ -1,6 +1,6 @@
 /* Model Mathematics bank — Chapter 13: Trigonometry & Heights-Distances (Geometry, Trigonometry & Mensuration).
  * 1388 questions. Generated from the Rocket SSC mathematics export;
- * loaded on demand by assets/js/csat-model.js as window.MODEL_MATH_CH13.
+ * loaded on demand by assets/js/math-quiz.js as window.MODEL_MATH_CH13.
  * Keys: n (bank serial), ref/refN (chapter serial), exam/when (paper),
  * level, stem, options[4], answer (a-d), answerText, solution, images (URLs).
  */

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   CSAT Model Questions — page-specific styles
-   Depends on: tokens.css, base.css, prelims.css, csat.css
+   Math — model questions (the quiz half of /math/)
+   Depends on: tokens.css, base.css, math.css, prelims.css, csat.css
 
    The quiz furniture (option cards, palette, timer, score ring, review cards)
    is shared with Prelims Practice and CSAT Practice and lives in prelims.css
@@ -249,4 +249,50 @@
 /* The two practice-mode labels are long enough to crowd at 360px */
 #mm-mode-tabs .tab-btn {
   font-size: var(--text-sm);
+}
+
+/* ------------------------------------------------------------ the quiz half */
+/* /math/ is a formula sheet with a question bank under it. The section head is
+   the seam between the two, so it gets its own spacing rather than the
+   page-header's. */
+.math-quiz {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.quiz-section-head {
+  max-width: var(--measure);
+  margin-bottom: var(--space-6);
+}
+
+.quiz-section-head h2 {
+  margin-bottom: var(--space-3);
+}
+
+.quiz-section-head .lead {
+  margin-bottom: var(--space-5);
+}
+
+.quiz-section-head .prelims-badges {
+  margin-bottom: var(--space-4);
+}
+
+/* While a set is running the formula search has nothing to filter, and its
+   sticky bar would sit on top of the question. The script toggles this class
+   on <body> when the quiz view opens. */
+.is-quizzing .math-controls {
+  display: none;
+}
+
+/* The search bar belongs to the sheet, so it stops sticking once the sheet has
+   been scrolled past — otherwise it would float over the quiz lobby. Static
+   rather than hidden: nothing moves, the bar simply scrolls away. */
+.is-past-sheet .math-controls {
+  position: static;
+}
+
+/* Print is for the formula sheet, never for a half-finished set. */
+@media print {
+  .math-quiz {
+    display: none;
+  }
 }

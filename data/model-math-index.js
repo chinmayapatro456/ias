@@ -1,5 +1,5 @@
 /* Model Mathematics bank — chapter index.
- * Consumed by assets/js/csat-model.js as window.MODEL_MATH_INDEX. Each chapter
+ * Consumed by assets/js/math-quiz.js (the quiz half of /math/) as window.MODEL_MATH_INDEX. Each chapter
  * file under data/model-math/ is fetched only when a set needs it, so the page
  * never ships 27,640 questions to a phone that wanted twenty.
  * Source: Rocket SSC — Complete Mathematics Question Bank (27,640 questions)

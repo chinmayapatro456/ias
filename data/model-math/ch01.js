@@ -1,6 +1,6 @@
 /* Model Mathematics bank — Chapter 1: Percentage (Arithmetic & Commercial Math).
  * 1684 questions. Generated from the Rocket SSC mathematics export;
- * loaded on demand by assets/js/csat-model.js as window.MODEL_MATH_CH01.
+ * loaded on demand by assets/js/math-quiz.js as window.MODEL_MATH_CH01.
  * Keys: n (bank serial), ref/refN (chapter serial), exam/when (paper),
  * level, stem, options[4], answer (a-d), answerText, solution, images (URLs).
  */

@@ -1,6 +1,6 @@
 /* Model Mathematics bank — Chapter 2: Profit, Loss & Discount (Arithmetic & Commercial Math).
  * 3494 questions. Generated from the Rocket SSC mathematics export;
- * loaded on demand by assets/js/csat-model.js as window.MODEL_MATH_CH02.
+ * loaded on demand by assets/js/math-quiz.js as window.MODEL_MATH_CH02.
  * Keys: n (bank serial), ref/refN (chapter serial), exam/when (paper),
  * level, stem, options[4], answer (a-d), answerText, solution, images (URLs).
  */

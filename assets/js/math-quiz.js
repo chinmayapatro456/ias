@@ -1,6 +1,7 @@
 /* ==========================================================================
-   CSAT Model Questions — Chinmaya Patro UPSC Study Desk
-   A second quiz over the 27,640-question SSC/RRB mathematics bank
+   Math — model questions — Chinmaya Patro UPSC Study Desk
+   The quiz half of /math/, under the formula sheet: a drill over the
+   27,640-question SSC/RRB mathematics bank
    (data/model-math-index.js + data/model-math/ch*.js), drilled chapter by
    chapter as numeracy practice for CSAT Paper II.
 
@@ -412,6 +413,10 @@
       var el = $(id);
       if (el) el.hidden = id !== which;
     });
+    /* The formula search is sticky and would cover the question; the sheet is
+       not on screen while a set is running, so its controls step aside. */
+    document.body.classList.toggle('is-quizzing', which !== 'view-lobby');
+
     var target =
       which === 'view-quiz'
         ? document.querySelector('.quiz-topbar')
@@ -1005,6 +1010,19 @@
     renderChapterChips();
     syncModeFields();
     renderLobbyWidgets();
+
+    /* The formula search is sticky; it should stop being sticky once the sheet
+       it filters has gone off the top of the screen, or it would float over the
+       quiz lobby. */
+    var sheet = document.querySelector('section[aria-label="The formula sheet"]');
+    if (sheet && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var past = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+          document.body.classList.toggle('is-past-sheet', past);
+        });
+      }).observe(sheet);
+    }
 
     document.querySelectorAll('#mm-mode-tabs [data-mode]').forEach(function (tab) {
       tab.addEventListener('click', function () {

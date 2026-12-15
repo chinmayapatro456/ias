@@ -1,6 +1,6 @@
 /* Model Mathematics bank — Chapter 11: Algebra (Number System & Algebra).
  * 1234 questions. Generated from the Rocket SSC mathematics export;
- * loaded on demand by assets/js/csat-model.js as window.MODEL_MATH_CH11.
+ * loaded on demand by assets/js/math-quiz.js as window.MODEL_MATH_CH11.
  * Keys: n (bank serial), ref/refN (chapter serial), exam/when (paper),
  * level, stem, options[4], answer (a-d), answerText, solution, images (URLs).
  */
