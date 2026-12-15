@@ -8,6 +8,18 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Nav — CA moves in next to Prelims (15 Dec 2026)
+
+One line of intent, three lists per page: the CA entry now sits directly after
+Prelims in the desktop nav strip, the mobile drawer and the footer, on every page
+that carries them. Reading order is now Home · About · Syllabus · Mains · Optional
+· Prelims · CA · CSAT · Math · Policy · Map · Notes — the two practice banks that
+are sat like a paper side by side, then CSAT and Math. No href, label, class,
+storage key or stylesheet changed; the twelve links still fit at 1280 without
+scrolling, and nothing overflows at 360.
+
+---
+
 ## Maths moves to its own site, and splits in two there (15 Dec 2026)
 
 Scope: the maths work leaves this repo. In the maths repo (`chinmayapatro456/math`)
