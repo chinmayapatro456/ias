@@ -574,7 +574,7 @@ html = f"""<!DOCTYPE html>
             <li><span class="band-fact-value">68°7′–97°25′ E</span><span class="band-fact-label">Longitude</span></li>
             <li><span class="band-fact-value">3,214 km</span><span class="band-fact-label">North to south</span></li>
           </ul>
-          <a class="band-link" href="./optional-pyqs/index.html">Practise mapping questions <span aria-hidden="true">→</span></a>
+          <a class="band-link" href="./map/index.html">Practise mapping questions <span aria-hidden="true">→</span></a>
         </div>
 
         <figure class="band-map reveal">
