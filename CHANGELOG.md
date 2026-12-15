@@ -8,6 +8,77 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Model questions — a second quiz under CSAT, 27,640 sums (15 Dec 2026)
+
+Scope: one new page `csat-model/index.html`, one new stylesheet
+`assets/css/model.css`, one new script `assets/js/csat-model.js`, a new data
+set (`data/model-math-index.js` plus `data/model-math/ch01.js` … `ch16.js`),
+four additive helpers in `assets/js/storage.js`, a nav/drawer/footer link on
+all ten pages, one line on the CSAT page pointing at it, and this README and
+CHANGELOG. No existing question bank, score rule or storage key was touched.
+
+- **A second quiz, not a second CSAT page.** `/csat-practice/` stays exactly as
+  it was: year papers and topic sections over UPSC's own questions. The new
+  page runs the same furniture (palette, timer, option cards, score ring,
+  review cards) over a different bank, and says so in its own header — these
+  are SSC and RRB questions, not UPSC's, used because the arithmetic is the
+  same arithmetic.
+- **27,640 questions, parsed from the uploaded export.** 16 chapters,
+  1,684 Percentage to 154 Statistics & Probability. Every chapter's parsed
+  count matches the count its own heading declares, every question carries
+  four options, an answer letter and a worked solution, and the answer text
+  always equals the option at that letter (checked on 7,443 questions across
+  five chapters — 0 mismatches). Stems keep their line breaks; the source's
+  stray backticks and empty bullet stubs are dropped; nothing else is rewritten.
+- **Split by chapter and fetched on demand.** 28 MB of questions in one file
+  would be indefensible on a phone, so each chapter is its own script
+  (`ch01.js` … `ch16.js`, 171 KB to 3.5 MB) and `csat-model.js` appends one
+  `<script>` when a set needs it, caching it for the session. A chapter drill
+  loads one file; a mixed set loads only the chapters ticked. Measured:
+  Data Interpretation (2 MB, 1,906 questions) loads in ~0.6 s from disk.
+- **Two modes.** Chapter drills: one chapter, 10/20/30/50/100 questions or
+  everything, shuffled or in bank order. Mixed sets: tick any of the 16
+  chapters and the set is spread evenly across them, then shuffled so no
+  chapter arrives in a block. One sitting is capped at 500 questions — the
+  cap is on the set drawn, never on the chapter file, and the option says so.
+- **The key stays folded away.** The answer is revealed only by submitting or
+  by switching on instant feedback; the working sits behind **Show solution**
+  (or `S`), in the source's own words, with "Shortcut Trick" / "Alternate
+  Method" / "Given" set apart so a long solution can be skimmed. In the review
+  list every card carries its solution in a native `<details>`.
+- **CSAT marking, on a switch.** `+2.5` a question, `−0.83` for a wrong one,
+  `0` for a skip, because the page lives under CSAT — but these sets carry no
+  clock and no qualifying line, and the toggle turns the negative off.
+  The score ring shows accuracy, not a percentage of marks, because there is
+  nothing here to pass.
+- **Progress is its own key.** `cp_model_state` (attempts, bookmarks,
+  `wrongRefs` as `"ch01-123"`, per-chapter accuracy) is additive in
+  `storage.js`, exported and imported with the rest of the backup, and never
+  read by the CSAT page. Wrong-answer and bookmark revision fetch only the
+  chapters those refs live in.
+- **Figures are hotlinked, and that is a real exception.** About 2,360
+  questions were printed with a diagram. The source keeps them on its own CDN,
+  which this machine cannot reach, so the page renders the image from that URL
+  inside a link to it — the desk's first third-party request, made only by the
+  questions that carry a figure. If the host ever blocks it, the question still
+  links out rather than breaking. README's "no third-party requests" line now
+  carries that caveat.
+- **Checked in a headless browser, not by eye.** No console or page errors;
+  lobby badges read 27,640 / 16; a 10-question drill answered, solution opened
+  (334 characters of working), submitted, results rendered with 4 KPIs, the
+  chapter bar and 9 review cards each carrying a solution; mixed mode with all
+  16 chapters ticked drew 10 questions across the bank; a 500-question
+  Data Interpretation set rendered its palette and jumped to question 40;
+  instant feedback marked the key and the chosen answer; wrong-answer retry
+  lit up from the saved refs. Layout audit at 360/390/412/768/1280/1440:
+  no horizontal overflow, and the twelve-link nav still fits at 1280 without
+  scrolling.
+- **One layout fix found by looking.** Sixteen chapter chips in a 200px grid
+  column were unreadable; the chip block now takes the full row, and its
+  capped height went away so no chip is ever clipped by a nested scroll.
+
+---
+
 ## A maths formula sheet joins the desk, unlinked for now (15 Dec 2026)
 
 Scope: three new files — `math/index.html`, `assets/css/math.css`,
