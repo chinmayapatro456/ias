@@ -16,10 +16,9 @@
     /* Additive: the light/dark choice. Existing keys above are untouched. */
     theme: 'cp_theme',
     /* Additive: CSAT Practice attempts, bookmarks and wrong-answer history. */
-    csatState: 'cp_csat_state',
-    /* Additive: CSAT Model Questions — same shape, separate key, so a model
-       set never mixes with a paper attempt. */
-    modelState: 'cp_model_state'
+    csatState: 'cp_csat_state'
+    /* The model-question quiz moved to the maths site, which keeps its own
+       'cp_model_state' on its own origin. Nothing here reads it. */
   };
 
   function defaultPrelimsState() {
@@ -126,30 +125,6 @@
     return writeKey(KEYS.csatState, nextState);
   }
 
-  /* Model Questions State Helpers — same shape as CSAT, plus the per-chapter
-     accuracy map. Refs are stored as "ch01-123" so a wrong answer can be
-     found again without the whole chapter loaded. */
-  function defaultModelState() {
-    return { attempts: [], bookmarks: [], wrongRefs: [], chapterStats: {} };
-  }
-
-  function getModelState() {
-    var raw = readKey(KEYS.modelState, null);
-    var base = defaultModelState();
-    if (!raw) return base;
-    return {
-      attempts: Array.isArray(raw.attempts) ? raw.attempts : [],
-      bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks : [],
-      wrongRefs: Array.isArray(raw.wrongRefs) ? raw.wrongRefs : [],
-      chapterStats:
-        raw.chapterStats && typeof raw.chapterStats === 'object' ? raw.chapterStats : {}
-    };
-  }
-
-  function saveModelState(nextState) {
-    return writeKey(KEYS.modelState, nextState);
-  }
-
   function todayIsoLocal() {
     var now = new Date();
     var y = now.getFullYear();
@@ -190,8 +165,7 @@
       optionalAttempted: readSet(KEYS.optionalAttempted),
       optionalBookmarks: readSet(KEYS.optionalBookmarks),
       prelimsState: getPrelimsState(),
-      csatState: getCsatState(),
-      modelState: getModelState()
+      csatState: getCsatState()
     };
   }
 
@@ -222,10 +196,6 @@
       var mergedCsat = Object.assign(defaultCsatState(), payload.csatState);
       writeKey(KEYS.csatState, mergedCsat);
     }
-    if (payload.modelState && typeof payload.modelState === 'object') {
-      var mergedModel = Object.assign(defaultModelState(), payload.modelState);
-      writeKey(KEYS.modelState, mergedModel);
-    }
     return true;
   }
 
@@ -251,8 +221,6 @@
     savePrelimsState: savePrelimsState,
     getCsatState: getCsatState,
     saveCsatState: saveCsatState,
-    getModelState: getModelState,
-    saveModelState: saveModelState,
     updateStreak: updateStreak,
     exportAll: exportAll,
     importAll: importAll,

@@ -8,6 +8,46 @@ localStorage keys or schema, "Not affiliated with UPSC" kept on every page.
 
 ---
 
+## Maths moves to its own site, and splits in two there (15 Dec 2026)
+
+Scope: the maths work leaves this repo. In the maths repo (`chinmayapatro456/math`)
+it becomes two new pages, `/formulas/` and `/model-questions/`; here, `/math/` is
+now a hand-off page like Policy and Map. `assets/css/math.css`, `assets/css/math-quiz.css`,
+`assets/js/math.js`, `assets/js/math-quiz.js`, `data/math-data.js`,
+`data/model-math-index.js` and `data/model-math/` are deleted from this repo — they
+live there now — and the model-question helpers come out of `assets/js/storage.js`.
+
+- **Why it moved.** The formula sheet and the 27,640-question drill were the only
+  two things on this desk that were about maths rather than about the exam, and the
+  maths site already had the bigger bank (51,018 questions) and the same design
+  system. Keeping a second maths page here meant two copies of the same idea.
+- **Two pages, not one.** `/formulas/` is the sheet as it was: 14 topics, 91
+  formulas, one worked example each, search, topic chips, hide-examples and Print.
+  `/model-questions/` is the drill on its own page: 16 chapters, one file per
+  chapter fetched on demand, chapter drills or mixed sets, `+2.5 / −0.83` on a
+  switch, the key folded away until submit, the source's working behind **Show
+  solution**, per-chapter accuracy, wrong-answer and bookmark revision. The
+  practice app on `/` is untouched.
+- **Same furniture, native to that repo.** Both pages were rebuilt with that site's
+  own head, nav, drawer, footer and print stylesheet — no `?v=` stamps (that repo
+  does not use them) — and the three pages now link each other in the nav and the
+  footer. New there: `assets/css/formulas.css`, `assets/css/model.css`,
+  `assets/js/formulas.js`, `assets/js/model.js`, `data/math-data.js`,
+  `data/model-math-index.js` and `data/model-math/ch01–ch16.js`.
+- **What this repo keeps.** A 3 KB hand-off at `/math/` — meta refresh, a
+  `location.replace` and a button — so the nav entry still works and nothing
+  breaks for a bookmark. The CSAT page's pointer line now reads "CSAT Maths →" and
+  says it leaves the desk. `storage.js` loses `getModelState` / `saveModelState`
+  and the `cp_model_state` key: the maths site keeps that key on its own origin,
+  where the quiz actually lives, and this repo's export no longer carries a blob it
+  cannot produce.
+- **Checked after the move.** In the maths repo: the sheet renders 91 cards and 14
+  chips, search narrows to one; the drill loads a chapter, answers, opens a
+  solution, submits to results with four KPIs, the chapter bar and review cards;
+  no console errors, no horizontal overflow at 360 or 1280 on any of the three
+  pages. Here: every page still loads with no console errors and no overflow, and
+  `/math/` hands over to the maths site.
+
 ## Notes — the page becomes a hand-off to the notes site (15 Dec 2026)
 
 Scope: `notes/index.html` only, rewritten as a redirect stub in the same shape as
