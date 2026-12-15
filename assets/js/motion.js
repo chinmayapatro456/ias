@@ -360,6 +360,27 @@
     );
   }
 
+  /* 7. A preference can change while the page is open. Removing .js-motion is
+     the whole fix: every before-state in the CSS is gated on that class, so the
+     page collapses to its finished state and the observers stop mattering. */
+  function watchReducedMotion() {
+    if (!reducedMotionQuery || !reducedMotionQuery.addEventListener) return;
+
+    reducedMotionQuery.addEventListener('change', function (event) {
+      if (!event.matches) return;
+      document.documentElement.classList.remove('js-motion');
+      Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) {
+        el.classList.add('is-visible');
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-draw-svg]'), function (svg) {
+        svg.classList.add('is-drawn');
+        Array.prototype.forEach.call(svg.querySelectorAll('path[data-draw-path]'), function (path) {
+          path.style.strokeDashoffset = '0';
+        });
+      });
+    });
+  }
+
   function initAll() {
     try {
       initReveal();
@@ -368,6 +389,7 @@
       initSvgDraw();
       initStickyBars();
       initAutoHideFilterbar();
+      watchReducedMotion();
     } catch (err) {
       document.documentElement.classList.remove('js-motion');
     }

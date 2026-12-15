@@ -318,7 +318,7 @@
             'aria-label="Filter by ' + escapeHtml(topic) + ' (' + c + ' questions)">' +
             '<span class="freq-label"><span class="freq-rank">' + (i + 1) + '</span>' + escapeHtml(topic) + '</span>' +
             '<span class="freq-bar-track" aria-hidden="true">' +
-              '<span class="freq-bar-fill" style="width:' + (reduceMotion ? pct : 0) + '%"></span>' +
+              '<span class="freq-bar-fill" style="transform:scaleX(' + (reduceMotion ? pct / 100 : 0) + ')"></span>' +
             '</span>' +
             '<span class="freq-count">' + c + '</span>' +
             '<span class="freq-spark-wrap" aria-hidden="true">' + sparkline(topic) + '</span>' +
@@ -340,7 +340,7 @@
           var topic = row.getAttribute('data-chart-topic');
           var pct = maxCount ? Math.round(((counts[topic] || 0) / maxCount) * 100) : 0;
           setTimeout(function () {
-            bar.style.width = pct + '%';
+            bar.style.transform = 'scaleX(' + pct / 100 + ')';
           }, Math.min(i * 14, 200));
         });
       });

@@ -50,7 +50,7 @@ body.page-notes {
 
 .notes-card-num {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   font-weight: 500;
   letter-spacing: 0.14em;
   color: var(--ink-muted);

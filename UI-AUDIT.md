@@ -4,7 +4,9 @@
 **Scope:** every page in the repo plus the shared layer — `tokens.css`, `base.css`, `fonts.css`, `motion.js`, `theme.js`, `nav.js`, and the nine page stylesheets.
 **Focus:** colour theme, visuals, animation, font styling, formatting consistency.
 **Method:** full source read; programmatic measurement of the CSS (tokens, durations, breakpoints, radii, contrast ratios); headless Chromium renders at 1440×1000 and 390×900 in both themes; payload measured raw and gzipped.
-**Not changed:** no file in this audit was modified. This document is the only addition.
+**Status (15 Dec 2026):** implemented, except where noted in §5. This document is
+the record of the audit; the code changes are in the same branch, and the
+`CHANGELOG.md` entry for this pass lists them file by file.
 
 ---
 
@@ -181,9 +183,9 @@ Two of these are worth keeping and using rather than deleting: `--chart-ink` / `
 
 ---
 
-**B1 · Thirty declarations live below the type scale** — `P0`
+**B1 · Thirty-two declarations live below the type scale** — `P0`
 
-**Evidence.** The ramp stops at `--text-xs: 0.78rem` (12.48px). Below it, 30 declarations step outside the system:
+**Evidence.** The ramp stops at `--text-xs: 0.78rem` (12.48px). Below it, 32 declarations step outside the system:
 
 | Value | Rendered | Count | Examples |
 | --- | --- | --- | --- |
@@ -201,7 +203,7 @@ At 10.24px, with `--ink-muted` at 4.66:1, on a phone held at arm's length, this 
 --text-3xs: 0.65rem;   /* 10.4px — numerals inside rings only, never words */
 ```
 
-Replace the 30 declarations with `var(--text-2xs)`, and raise every `0.64rem` that carries a word to `0.7rem`. If a badge genuinely cannot fit, cut the copy, not the size. Add a lint note to the changelog workflow: *no raw `font-size` in `rem` outside `tokens.css`*.
+Replace the 32 declarations with `var(--text-2xs)`, and raise every `0.64rem` that carries a word to `0.7rem`. If a badge genuinely cannot fit, cut the copy, not the size. Add a lint note to the changelog workflow: *no raw `font-size` in `rem` outside `tokens.css`*.
 
 ---
 
@@ -565,11 +567,18 @@ Every odd value then becomes a named step, and the exceptions (`599`, `919`) get
 
 ---
 
-**E3 · `404.html` requests `base.css` twice** — `P2`
+**E3 · Withdrawn — `404.html` requests `base.css` once** — *correction*
 
-**Evidence.** The stylesheet list for `404.html` contains `assets/css/base.css` twice. Browsers dedupe the fetch, but the duplicate rule application is a maintenance trap: a later edit to one `<link>` will look applied while the other silently wins.
+**What I reported.** That the 404 page linked `base.css` twice.
 
-**Fix.** Delete the second `<link>`.
+**What was actually true.** The second match was the path inside a CSS comment
+on the same page (`base.css:33`), not a second `<link>`. A `grep -o` count
+cannot tell a comment from a tag, and I did not check the context before
+writing it up. There is nothing to fix.
+
+**Why it stays in the document.** An audit that silently deletes its own
+mistakes is not worth reading. Every other finding in this file was checked
+against the line it cites; this is the one that was not.
 
 ---
 
@@ -659,13 +668,13 @@ Both reuse what is there. Neither adds a dependency, an external request, or a f
 | 4 | B1 kill the sub-12px tail | P0 | 2 h | Legibility on every page |
 | 5 | C2 About hero: no opacity on the `h1` | P1 | 20 min | ~0.6s off LCP on About |
 | 6 | C3 four motion steps | P1 | 3 h | Removes 20 durations of drift |
-| 7 | E1 five breakpoints | P1 | 1 day | Predictable layout between widths |
+| 7 | E1 five breakpoints | P1 | 1 day | Predictable layout between widths — deferred |
 | 8 | B4 preload italic + mono, fallback metrics | P1 | 1 h | No swap in the largest text |
-| 9 | C4 hover guards + `:active` | P1 | 2 h | Fixes sticky hover on phones |
+| 9 | C4 hover guards + `:active` | P1 | 2 h | Fixes sticky hover on phones — deferred |
 | 10 | A2/A3 manifest + theme-color parity | P1 | 30 min | Installed app matches the page |
-| 11 | F1 split the data by paper | P1 | 1–2 days | 770 KB → ~30 KB first paint |
-| 12 | D2 figure alt text | P1 | data work | The only inaccessible content |
-| 13 | A4/A5, B2, B3, B5, C5, C6, D3, D4, E2, E3 | P2 | 1 day total | System hygiene |
+| 11 | F1 split the data by paper | P1 | 1–2 days | 770 KB → ~30 KB first paint — deferred |
+| 12 | D2 figure alt text | P1 | data work | The only inaccessible content — deferred |
+| 13 | A4/A5, B2, B3, B5, C5, C6, D3, D4 | P2 | 1 day total | System hygiene — done |
 | 14 | Phase 2 — View Transitions | Advanced | 3–4 days | The biggest perceived jump |
 | 15 | Phase 3 — palette, progress surface | Advanced | 1 week | What the desk is remembered for |
 

@@ -364,7 +364,7 @@
   align-items: center;
   gap: 4px;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--ink-muted);
   white-space: nowrap;
 }
@@ -375,7 +375,7 @@
   border: 1px solid var(--border-strong);
   background: var(--bg-card);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: var(--text-2xs);
 }
 
 @media (min-width: 900px) {
