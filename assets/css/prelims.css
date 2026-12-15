@@ -1375,3 +1375,15 @@
 .ca-compilations-actions {
   margin-top: var(--space-4);
 }
+
+/* Outbound action rows — a button and its one-line note, in the slot the
+   hand-off pages used before Maths and Notes were folded into CSAT and
+   Optional. Reused by .opt-actions on the Optional page. */
+
+.outbound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-4);
+}

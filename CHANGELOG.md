@@ -1,3 +1,58 @@
+## Maths and Notes — the two hand-off pages deleted, the links moved to CSAT and Optional (15 Dec 2026)
+
+Scope: `math/` and `notes/` deleted; `csat-practice/index.html` and
+`optional-pyqs/index.html` (one outbound row each); `index.html` (the notes
+section removed); the nav, drawer and footer on every page; `assets/css/home.css`
+(the dead callout rules removed); `assets/css/prelims.css` (one new rule);
+`scripts/audit.js`, `README.md`, this file, and the cache stamp, now `20261215m`
+in all twelve remaining HTML files. No data file, storage key, scoring rule or
+question was touched.
+
+- **`math/` and `notes/` are gone.** Both were hand-off pages: a meta refresh, a
+  `window.location.replace`, a manual button and a way back, all to carry a reader
+  to a site that is not this one. A page that only says "you are leaving" earns
+  its keep once; two of them, in a nav of twelve, do not.
+- **CSAT carries the maths link.** Where the page header said "More numeracy:
+  CSAT Maths →" in muted prose with an inline style, it now carries the same
+  offer as a real row — a primary button, "Open CSAT Maths →", to
+  <https://chinmayapatro456.github.io/math/> in the same tab with
+  `rel="noopener"`, and beside it the one-line note that says what is behind it:
+  the 91 formulas, the 27,640-question SSC and RRB bank, and the 51,018-question
+  practice app.
+- **Optional carries the notes link.** The `.opt-actions` row that held the
+  Solutions button now holds two: Solutions (primary, unchanged) and Notes
+  (secondary), pointing at
+  <https://lotusarise.com/optional/geography-optional-upsc/> in the same tab. The
+  note under them covers both, and still names LotusArise so nobody expects the
+  notes to open on the desk.
+- **The home page lost its notes section.** "Notes, read on LotusArise" — heading,
+  lead, three fact pairs and the "Open the notes" button — is removed, along with
+  the `.notes-callout*` rules in `home.css` that styled nothing else. The
+  section's own lead line referred the reader to "the Notes entry in the nav",
+  which no longer exists; the Optional page is where that door is now.
+- **The nav is ten entries, not twelve.** Math and Notes are removed from the
+  desktop nav, the mobile drawer and the footer on every page — 48 list items
+  across twelve files. What is left runs Home, About, Syllabus, Mains, Optional,
+  Prelims, CA, CSAT, Policy, Map. Policy and Map stay: they are the two outbound
+  hand-off pages still standing.
+- **`.outbound-actions`.** One new rule in `prelims.css`: a wrapping flex row
+  (`gap: var(--space-3) var(--space-4)`, `margin-top: var(--space-4)`) so the
+  button and its note stack on a phone. Tokens only. It also retires the last
+  inline `style` attribute outside `cube/`, the `margin-top` the old numeracy
+  paragraph carried.
+- **`scripts/audit.js` lost a page.** `math/index.html` is off the audit list; the
+  file it named no longer exists, so every run would have failed on it.
+- **The cache stamp moved.** `20261215l` → `20261215m`, because `home.css` and
+  `prelims.css` changed and the desk ships one stamp across all its pages.
+
+**Checked:** twelve pages at 360, 390, 768, 1280 and 1440 — no horizontal
+overflow, no page errors, ten nav entries everywhere; the CSAT button 225×44 on a
+phone and 225×46 above 768, the Optional pair wrapping without clipping; every
+`math/index.html` and `notes/index.html` reference gone from the tree, and no
+`notes-callout` left in the HTML or the CSS.
+
+---
+
 ## CA — an outbound link to the current-affairs compilations (15 Dec 2026)
 
 Scope: `ca-quiz/index.html` (one card in the page header),

@@ -8,7 +8,6 @@ const PAGES = [
   'optional-pyqs/index.html',
   'prelims-practice/index.html',
   'csat-practice/index.html',
-  'math/index.html',
   'ca-quiz/index.html',
   'about/index.html',
   'cube/index.html'
