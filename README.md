@@ -4,7 +4,7 @@ A static, distraction-free personal study workspace for UPSC Civil Services prep
 
 ## Sections
 
-- **Home (`index.html`)** — Profile banner, live desk inventory counts, three-stage overview, approach notes, and animated SVG outline of India.
+- **Home (`index.html`)** — LBSNAA motto banner, live desk inventory counts, three-stage overview, approach notes, and animated SVG outline of India.
 - **About the exam (`about/`)** — The whole Civil Services Examination on one page: three-stage pattern and paper-wise marks, the CSE 2025 selection funnel, General-category cut-off trends 2015–2025, category-wise cut-offs, year-wise vacancies 2015–2026 with the service split, eligibility and attempts, optional subjects, my DAF-II post preferences across all twenty-three services, the CSE 2027 calendar and a set of rules every aspirant should know. Charts are hand-built SVG from `data/about-data.js`; every figure is sourced from UPSC notices and press notes.
 - **Syllabus (`syllabus/`)** — Collapsible topic checklist for Prelims, Mains (Essay & GS I–IV), and Geography Optional (Paper I & II) with search and per-paper SVG progress rings.
 - **Mains (`mains-pyqs/`)** — 2013–2026 Mains questions across 19 subject groups with paper/topic/year/keyword filters, topic or year grouping, local bookmarks, "answer written" ticks, and Ethics case study source links.
@@ -44,7 +44,7 @@ Then open <http://localhost:8000/>. Opening the HTML files straight from the fil
 
 - Hosted on **GitHub Pages** from the `main` branch, repository root, no build step. Pushing to `main` redeploys within a minute or two.
 - `404.html` is served automatically for any missing path (`custom_404` is enabled on the Pages site). Its links are rewritten at runtime so they keep working from deep URLs.
-- Cache-busting: every stylesheet and script is loaded with `?v=<stamp>` (`20261215m`). Bump that stamp in the HTML files whenever you change a CSS or JS file so returning visitors do not get a stale copy.
+- Cache-busting: every stylesheet and script is loaded with `?v=<stamp>` (`20261216a`). Bump that stamp in the HTML files whenever you change a CSS or JS file so returning visitors do not get a stale copy.
 - `manifest.webmanifest` plus `assets/img/icon-192.png` / `icon-512.png` let Android Chrome (and desktop Chrome/Edge) install the desk as a standalone app from the browser menu. The icons are rasterised from `assets/img/favicon.svg`.
 - Fonts are self-hosted in `assets/fonts/` (Inter and Newsreader, SIL Open Font License 1.1) and are declared in `assets/css/fonts.css`; there are no third-party requests anywhere on the site.
 

@@ -295,18 +295,18 @@ html = f"""<!DOCTYPE html>
   <meta property="og:title" content="Chinmaya Patro — UPSC Civil Services Aspirant">
   <meta property="og:description" content="Chinmaya Patro — UPSC Civil Services Aspirant (Geography Optional). Public study desk with interactive syllabus tracker, Mains PYQs, Geography Optional PYQs, and Prelims practice.">
   <meta property="og:url" content="https://chinmayapatro456.github.io/ias/">
-  <meta property="og:image" content="https://chinmayapatro456.github.io/ias/assets/img/banner.webp">
+  <meta property="og:image" content="https://chinmayapatro456.github.io/ias/assets/img/banner-share.webp">
   <meta property="og:image:width" content="967">
   <meta property="og:image:height" content="728">
   <meta property="og:image:alt" content="Chinmaya Patro at the UPSC gate, Dholpur House, New Delhi">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Chinmaya Patro — UPSC Civil Services Aspirant">
   <meta name="twitter:description" content="Chinmaya Patro — UPSC Civil Services Aspirant (Geography Optional). Public study desk with interactive syllabus tracker, Mains PYQs, Geography Optional PYQs, and Prelims practice.">
-  <meta name="twitter:image" content="https://chinmayapatro456.github.io/ias/assets/img/banner.webp">
+  <meta name="twitter:image" content="https://chinmayapatro456.github.io/ias/assets/img/banner-share.webp">
 
   <link rel="preload" href="./assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/img/banner-967.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="./assets/img/hero-motto-967.webp" as="image" fetchpriority="high">
   <script>
     /* Apply the saved theme before first paint. Light is the default. */
     try {{
@@ -334,17 +334,17 @@ html = f"""<!DOCTYPE html>
         <picture>
           <source
             type="image/avif"
-            srcset="./assets/img/banner-480.avif 480w, ./assets/img/banner-720.avif 720w, ./assets/img/banner-967.avif 967w"
+            srcset="./assets/img/hero-motto-480.avif 480w, ./assets/img/hero-motto-720.avif 720w, ./assets/img/hero-motto-967.avif 967w"
             sizes="100vw"
           >
           <source
             type="image/webp"
-            srcset="./assets/img/banner-480.webp 480w, ./assets/img/banner-720.webp 720w, ./assets/img/banner-967.webp 967w"
+            srcset="./assets/img/hero-motto-480.webp 480w, ./assets/img/hero-motto-720.webp 720w, ./assets/img/hero-motto-967.webp 967w"
             sizes="100vw"
           >
           <img
-            src="./assets/img/banner-967.webp"
-            alt="Chinmaya Patro standing outside the Union Public Service Commission gate at Dholpur House, New Delhi"
+            src="./assets/img/hero-motto-967.webp"
+            alt="The LBSNAA motto, Sheelam Paramam Bhushanam, and its translation: character is the highest ornament"
             width="967"
             height="728"
             decoding="async"

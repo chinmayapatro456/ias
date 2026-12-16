@@ -1,3 +1,38 @@
+## Hero banner — the UPSC gate photograph replaced by the LBSNAA motto (16 Dec 2026)
+
+Scope: `index.html` (hero `<picture>`, its preload, the band pill, one comment);
+`assets/css/home.css` (the mobile band fade and the mobile pill position); the
+nine deleted banner files and eight new `hero-motto-*` files under `assets/img/`;
+`scripts/build-home.py`; `README.md`, this file, and the cache stamp, now
+`20261216a`. No data file, storage key, scoring rule, question or other page was
+touched.
+
+The hero used to open on a photograph of the author outside the UPSC gate at
+Dholpur House. It is replaced by a typographic band carrying the Academy motto —
+**शीलं परमं भूषणम्**, *Sheelam Paramam Bhushanam*, "character is the highest
+ornament" — set in Noto Serif Devanagari on the site's own ink ground, with the
+transliteration in terracotta and the translation in italic serif.
+
+- **No third-party image is used.** The band is drawn from type on the site
+  palette, so there is no licence to credit, nothing to hotlink, and it stays
+  sharp at every width. Eight files ship: 480, 720, 967 and 1440 wide, in WebP
+  and AVIF, from one 3× master (largest 26 KB, against 201 KB for the old
+  967-wide WebP alone).
+- **Deleted:** `banner.webp`, `banner-{480,720,967}.{webp,avif}` and the unused
+  `banner-backdrop.{webp,avif}` — 671 KB of the photograph, and the blur that
+  was derived from it. `banner-share.*` is untouched: it is the designed social
+  card, not the photograph.
+- **The band pill** now reads "LBSNAA · Mussoorie" instead of "Dholpur House ·
+  New Delhi". On a phone it moves to the foot of the band, because the motto
+  block runs wide there and the pill was landing on the eyebrow line.
+- **The mobile fade was moved down** (0 % until 45 %, then 72 %/90 %): on a
+  180–260 px band the old curve washed out the translation line.
+- **The composition is crop-proof.** The stack sits between 20 % and 55 % of the
+  frame height, which is the overlap of what survives `object-fit: cover` at
+  both the 390 px and the 1920 px band, so the motto is never cut at either end.
+- `scripts/build-home.py` and the `og:image` references it still wrote to the
+  deleted `banner.webp` were repointed at the new files.
+
 ## Copy pass — page descriptions halved on the six content pages (15 Dec 2026)
 
 Scope: `ca-quiz/`, `prelims-practice/`, `mains-pyqs/`, `optional-pyqs/`,

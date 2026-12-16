@@ -6,13 +6,13 @@
    anchor and a deep ink map band.
    ========================================================================== */
 
-/* Hero — full-bleed gate photograph, then the editorial opening
+/* Hero — full-bleed motto band, then the editorial opening
    ========================================================================== */
 
 .hero {
   position: relative;
   /* No `isolation: isolate` here: inside an isolated stacking context Chrome
-     drops the masked photo layer in .hero-band and the band renders as blur
+     drops the masked image layer in .hero-band and the band renders as blur
      only. Nothing in the hero uses blend modes, so the isolation bought us
      nothing. */
   isolation: auto;
@@ -21,10 +21,10 @@
   background: var(--bg-page);
 }
 
-/* Photograph band: full width, fading into the page so the name and the copy
-   sit on clean ivory (and on --bg-page in the dark theme).
-   DESKTOP (>= 960px): the band is tall enough to show the full figure down to
-   the thighs, so the frame reads as a portrait rather than a cropped face. */
+/* Motto band: full width, fading into the page so the name and the copy sit on
+   clean ivory (and on --bg-page in the dark theme).
+   DESKTOP (>= 960px): the band is tall enough to show the whole motto stack,
+   so the frame reads as a banner rather than a cropped strip. */
 .hero-band {
   position: relative;
   height: clamp(210px, 30vh, 340px);
@@ -41,12 +41,12 @@
 
 .hero-band img {
   object-fit: cover;
-  /* Keeps the gate sign and the face in frame however wide the band gets */
-  object-position: 58% 30%;
+  /* Keeps the motto stack in frame however wide the band gets */
+  object-position: 50% 30%;
 }
 
-/* Bottom fade — the photograph dissolves into the page canvas, so the portrait
-   ring, the eyebrow and the name sit on clean ivory (and on --bg-page in dark). */
+/* Bottom fade — the band dissolves into the page canvas, so the portrait ring,
+   the eyebrow and the name sit on clean ivory (and on --bg-page in dark). */
 .hero-band::after {
   content: "";
   position: absolute;
@@ -56,17 +56,16 @@
   background: linear-gradient(
     to bottom,
     rgba(var(--page-rgb), 0) 0%,
-    rgba(var(--page-rgb), 0) 30%,
-    rgba(var(--page-rgb), 0.45) 62%,
-    rgba(var(--page-rgb), 0.85) 85%,
+    rgba(var(--page-rgb), 0) 45%,
+    rgba(var(--page-rgb), 0.35) 72%,
+    rgba(var(--page-rgb), 0.8) 90%,
     var(--bg-page) 100%
   );
 }
 
 /* Desktop: one clean, full-bleed frame — no blurred duplicate behind it. The
-   photograph is cropped from the bottom only (anchored to the top edge), so the
-   gate sign and the figure stay whole, and the band is tall enough to read as a
-   portrait rather than a strip. */
+   band is cropped from the bottom only (anchored to the top edge), so the motto
+   stays whole, and the band is tall enough to read as a banner, not a strip. */
 @media (min-width: 768px) {
   .hero-band {
     --band-h: clamp(380px, 62vh, 620px);
@@ -78,8 +77,8 @@
     object-position: 50% 30%;
   }
 
-  /* Long, late fade: the gate sign and the figure stay legible for most of the
-     band and only the foot of the frame dissolves into the page. */
+  /* Long, late fade: the motto stays legible for most of the band and only the
+     foot of the frame dissolves into the page. */
   .hero-band::after {
     background: linear-gradient(
       to bottom,
@@ -783,8 +782,15 @@
   }
 
   .hero-band img {
-    /* Mobile crop: keep the face and the UPSC gate both visible */
+    /* Mobile crop: keep the whole motto stack visible */
     object-position: 62% 34%;
+  }
+
+  /* A phone band is short and its eyebrow line runs wide: park the location
+     pill at the foot so it never sits on top of the motto block. */
+  .hero-band-tag {
+    top: auto;
+    bottom: var(--space-3);
   }
 
   .cube-pedestal {
