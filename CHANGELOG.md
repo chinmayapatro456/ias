@@ -1,37 +1,46 @@
-## Hero banner — the UPSC gate photograph replaced by the LBSNAA motto (16 Dec 2026)
+## Hero band — the UPSC gate photograph replaced by a centred LBSNAA motto plate (16 Dec 2026)
 
 Scope: `index.html` (hero `<picture>`, its preload, the band pill, one comment);
-`assets/css/home.css` (the mobile band fade and the mobile pill position); the
-nine deleted banner files and eight new `hero-motto-*` files under `assets/img/`;
-`scripts/build-home.py`; `README.md`, this file, and the cache stamp, now
-`20261216a`. No data file, storage key, scoring rule, question or other page was
-touched.
+`assets/css/home.css` (the band fade on both breakpoints, the crop anchor, the
+portrait ring's pull-up, the mobile pill position); nine deleted banner files and
+eight new `hero-motto-*` files under `assets/img/`; `scripts/build-home.py`;
+`README.md`, this file, and the cache stamp, now `20261216b`. No data file,
+storage key, scoring rule, question or other page was touched.
 
 The hero used to open on a photograph of the author outside the UPSC gate at
-Dholpur House. It is replaced by a typographic band carrying the Academy motto —
+Dholpur House. It now opens on a plate carrying the Academy motto —
 **शीलं परमं भूषणम्**, *Sheelam Paramam Bhushanam*, "character is the highest
-ornament" — set in Noto Serif Devanagari on the site's own ink ground, with the
-transliteration in terracotta and the translation in italic serif.
+ornament" — centred on the site's own ink ground.
 
-- **No third-party image is used.** The band is drawn from type on the site
-  palette, so there is no licence to credit, nothing to hotlink, and it stays
-  sharp at every width. Eight files ship: 480, 720, 967 and 1440 wide, in WebP
-  and AVIF, from one 3× master (largest 26 KB, against 201 KB for the old
-  967-wide WebP alone).
+- **Everything is drawn from type and geometry**, so no third-party image,
+  licence or hotlink is involved: the motto in Noto Serif Devanagari, the
+  transliteration in terracotta, the translation in italic serif, a 24-spoke
+  chakra watermark behind the text at 7.5 % opacity, quarter-mandala florals in
+  the four corners, and a bead-and-rule ornament closing the plate. The wheel is
+  a decorative dharmachakra drawn as line art, **not** the State Emblem, whose
+  use is restricted by the Emblem and Names (Prevention of Improper Use) Act,
+  1971.
+- **The frame is 1920×720 (8:3) and the stack is centred**, so `object-fit:
+  cover` crops the plate evenly rather than slicing one side: a phone shows the
+  middle ~62 % of the width at full height, a wide desktop crops top and bottom
+  evenly. The crop anchor moved from `58 % 30 %` / `62 % 34 %` to `50 % 50 %` on
+  every breakpoint for the same reason.
+- **The band fade was re-cut** on both breakpoints (0 % until two-thirds, then
+  0.16–0.18, 0.5–0.55, page at the foot). The old curve, drawn for a photograph,
+  was washing out the transliteration and the translation line.
+- **The portrait ring's pull-up** over the band eased from
+  `clamp(2.5rem, 5vw, 4rem)` to `clamp(1.25rem, 2.5vw, 2.25rem)`, so it clears
+  the closing ornament on a short, wide band.
 - **Deleted:** `banner.webp`, `banner-{480,720,967}.{webp,avif}` and the unused
-  `banner-backdrop.{webp,avif}` — 671 KB of the photograph, and the blur that
-  was derived from it. `banner-share.*` is untouched: it is the designed social
-  card, not the photograph.
-- **The band pill** now reads "LBSNAA · Mussoorie" instead of "Dholpur House ·
-  New Delhi". On a phone it moves to the foot of the band, because the motto
-  block runs wide there and the pill was landing on the eyebrow line.
-- **The mobile fade was moved down** (0 % until 45 %, then 72 %/90 %): on a
-  180–260 px band the old curve washed out the translation line.
-- **The composition is crop-proof.** The stack sits between 20 % and 55 % of the
-  frame height, which is the overlap of what survives `object-fit: cover` at
-  both the 390 px and the 1920 px band, so the motto is never cut at either end.
+  `banner-backdrop.{webp,avif}` — 671 KB of the photograph and the blur derived
+  from it. `banner-share.*` is untouched: it is the designed social card, not
+  the photograph.
+- **Eight files ship** (720, 1200, 1920 and 2560 wide, WebP and AVIF) from one
+  2× master; largest 87 KB, against 201 KB for the old single 967-wide WebP.
+- **The band pill** reads "LBSNAA · Mussoorie" and sits at the foot of the band
+  on a phone, where it was landing on the eyebrow line.
 - `scripts/build-home.py` and the `og:image` references it still wrote to the
-  deleted `banner.webp` were repointed at the new files.
+  deleted `banner.webp` were repointed at the surviving files.
 
 ## Copy pass — page descriptions halved on the six content pages (15 Dec 2026)
 
