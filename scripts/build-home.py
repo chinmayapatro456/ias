@@ -306,7 +306,7 @@ html = f"""<!DOCTYPE html>
 
   <link rel="preload" href="./assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/img/hero-motto-967.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="./assets/img/hero-motto-967.webp?v=20261216c" as="image" fetchpriority="high">
   <script>
     /* Apply the saved theme before first paint. Light is the default. */
     try {{
@@ -334,16 +334,16 @@ html = f"""<!DOCTYPE html>
         <picture>
           <source
             type="image/avif"
-            srcset="./assets/img/hero-motto-480.avif 480w, ./assets/img/hero-motto-720.avif 720w, ./assets/img/hero-motto-967.avif 967w"
+            srcset="./assets/img/hero-motto-480.avif?v=20261216c 480w, ./assets/img/hero-motto-720.avif?v=20261216c 720w, ./assets/img/hero-motto-967.avif?v=20261216c 967w"
             sizes="100vw"
           >
           <source
             type="image/webp"
-            srcset="./assets/img/hero-motto-480.webp 480w, ./assets/img/hero-motto-720.webp 720w, ./assets/img/hero-motto-967.webp 967w"
+            srcset="./assets/img/hero-motto-480.webp?v=20261216c 480w, ./assets/img/hero-motto-720.webp?v=20261216c 720w, ./assets/img/hero-motto-967.webp?v=20261216c 967w"
             sizes="100vw"
           >
           <img
-            src="./assets/img/hero-motto-967.webp"
+            src="./assets/img/hero-motto-967.webp?v=20261216c"
             alt="The LBSNAA motto, Sheelam Paramam Bhushanam, and its translation: character is the highest ornament"
             width="967"
             height="728"

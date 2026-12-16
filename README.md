@@ -44,7 +44,7 @@ Then open <http://localhost:8000/>. Opening the HTML files straight from the fil
 
 - Hosted on **GitHub Pages** from the `main` branch, repository root, no build step. Pushing to `main` redeploys within a minute or two.
 - `404.html` is served automatically for any missing path (`custom_404` is enabled on the Pages site). Its links are rewritten at runtime so they keep working from deep URLs.
-- Cache-busting: every stylesheet and script is loaded with `?v=<stamp>` (`20261216b`). Bump that stamp in the HTML files whenever you change a CSS or JS file so returning visitors do not get a stale copy.
+- Cache-busting: every stylesheet and script is loaded with `?v=<stamp>` (`20261216c`). Bump that stamp in the HTML files whenever you change a CSS or JS file so returning visitors do not get a stale copy.
 - `manifest.webmanifest` plus `assets/img/icon-192.png` / `icon-512.png` let Android Chrome (and desktop Chrome/Edge) install the desk as a standalone app from the browser menu. The icons are rasterised from `assets/img/favicon.svg`.
 - Fonts are self-hosted in `assets/fonts/` (Inter and Newsreader, SIL Open Font License 1.1) and are declared in `assets/css/fonts.css`; there are no third-party requests anywhere on the site.
 

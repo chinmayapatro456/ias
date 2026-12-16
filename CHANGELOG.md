@@ -1,3 +1,31 @@
+## The motto was off-centre by 75 px — centred to the ink, not the advance (16 Dec 2026)
+
+Scope: `assets/img/hero-motto-{720,1200,1920,2560}.{webp,avif}` (rebuilt),
+`index.html` (the hero image URLs now carry the cache stamp), `scripts/build-home.py`,
+`README.md`, this file, and the stamp, now `20261216c`.
+
+The word was pasted at `centre − layer_width / 2`, and the layer width came from
+summing per-glyph advances. For Devanagari that sum is not the width of the
+shaped word — the matras and the halant move ink off the advance box — so
+शीलं परमं भूषणम् sat **75 px left of the plate's centre** at 1920 wide, which is
+what read as "tilted left".
+
+- **Fixed at the source:** every line is now cropped to its own ink bounding box
+  before it is pasted, so what is centred is the visible word, not a box padded
+  by side bearings. Measured after the rebuild, at 1920 wide: motto ink
+  492–1427, centre 959.5 against a plate centre of 960. The eyebrow, the
+  transliteration, the translation and the closing ornament land within 1 px of
+  the same axis.
+- **The motto is larger** now that the measurement is honest: 49 % of the plate
+  width (it was 39 % once the advance-width error was removed), height capped at
+  24 %.
+- **The stack was re-spaced** (gaps 40/30/34/26) because cropping to ink dropped
+  the padding each line used to carry, and the lines had closed up.
+- **The image URLs carry `?v=` now.** The files kept their names across the
+  rebuild, so a returning visitor would otherwise keep the previous plate from
+  cache; the stamp is `20261216c` on the stylesheets, the scripts and the four
+  hero images.
+
 ## Hero band — the UPSC gate photograph replaced by a centred LBSNAA motto plate (16 Dec 2026)
 
 Scope: `index.html` (hero `<picture>`, its preload, the band pill, one comment);
