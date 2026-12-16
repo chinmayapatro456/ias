@@ -30,9 +30,6 @@
   <link rel="preload" href="./assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/jetbrains-mono-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/avif"
-        imagesrcset="./assets/img/hero-motto-720.avif?v=20261216c 720w, ./assets/img/hero-motto-1200.avif?v=20261216c 1200w, ./assets/img/hero-motto-1920.avif?v=20261216c 1920w, ./assets/img/hero-motto-2560.avif?v=20261216c 2560w"
-        imagesizes="100vw" fetchpriority="high">
   <script>
     /* Apply the saved theme before first paint. Light is the default. */
     try {
@@ -45,13 +42,26 @@
       var m = document.querySelectorAll('meta[name="theme-color"]');
       var c = dark ? '#16130F' : '#FAF8F5';
       for (var i = 0; i < m.length; i++) m[i].setAttribute('content', c);
+      /* Preload the motto plate for the theme that is actually showing. The hero
+         ships one plate per theme, so a static preload link would pull the light
+         plate down on a dark page as well. */
+      var plate = document.createElement('link');
+      plate.rel = 'preload';
+      plate.as = 'image';
+      plate.type = 'image/avif';
+      plate.setAttribute('imagesizes', '100vw');
+      plate.setAttribute('fetchpriority', 'high');
+      plate.setAttribute('imagesrcset', [720, 1200, 1920, 2560].map(function (w) {
+        return './assets/img/hero-motto' + (dark ? '' : '-light') + '-' + w + '.avif?v=20261216d ' + w + 'w';
+      }).join(', '));
+      document.head.appendChild(plate);
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="./assets/css/fonts.css?v=20261216c">
-  <link rel="stylesheet" href="./assets/css/tokens.css?v=20261216c">
-  <link rel="stylesheet" href="./assets/css/base.css?v=20261216c">
-  <link rel="stylesheet" href="./assets/css/home.css?v=20261216c">
-  <link rel="stylesheet" href="./assets/css/print.css?v=20261216c" media="print">
+  <link rel="stylesheet" href="./assets/css/fonts.css?v=20261216d">
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=20261216d">
+  <link rel="stylesheet" href="./assets/css/base.css?v=20261216d">
+  <link rel="stylesheet" href="./assets/css/home.css?v=20261216d">
+  <link rel="stylesheet" href="./assets/css/print.css?v=20261216d" media="print">
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -153,24 +163,51 @@
          heading never runs past two lines on a 360px phone. -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-band">
-        <picture>
+        <!-- One plate per theme: same motto, same geometry, different ground.
+             The light plate is the default; the dark one is displayed only
+             under [data-theme="dark"] — see .hero-plate in home.css. Both are
+             lazy: a hidden plate has no layout box, so the browser never fetches
+             the one this visitor cannot see. The visible plate is pulled early
+             by the preload link the head script writes. -->
+        <picture class="hero-plate hero-plate--light">
           <source
             type="image/avif"
-            srcset="./assets/img/hero-motto-720.avif?v=20261216c 720w, ./assets/img/hero-motto-1200.avif?v=20261216c 1200w, ./assets/img/hero-motto-1920.avif?v=20261216c 1920w, ./assets/img/hero-motto-2560.avif?v=20261216c 2560w"
+            srcset="./assets/img/hero-motto-light-720.avif?v=20261216d 720w, ./assets/img/hero-motto-light-1200.avif?v=20261216d 1200w, ./assets/img/hero-motto-light-1920.avif?v=20261216d 1920w, ./assets/img/hero-motto-light-2560.avif?v=20261216d 2560w"
             sizes="100vw"
           >
           <source
             type="image/webp"
-            srcset="./assets/img/hero-motto-720.webp?v=20261216c 720w, ./assets/img/hero-motto-1200.webp?v=20261216c 1200w, ./assets/img/hero-motto-1920.webp?v=20261216c 1920w, ./assets/img/hero-motto-2560.webp?v=20261216c 2560w"
+            srcset="./assets/img/hero-motto-light-720.webp?v=20261216d 720w, ./assets/img/hero-motto-light-1200.webp?v=20261216d 1200w, ./assets/img/hero-motto-light-1920.webp?v=20261216d 1920w, ./assets/img/hero-motto-light-2560.webp?v=20261216d 2560w"
             sizes="100vw"
           >
           <img
-            src="./assets/img/hero-motto-1920.webp?v=20261216c"
+            src="./assets/img/hero-motto-light-1920.webp?v=20261216d"
+            alt="The Lal Bahadur Shastri National Academy of Administration motto in Devanagari, Sheelam Paramam Bhushanam, with its translation: character is the highest ornament, set in ink on an ivory plate with a chakra and floral corner work"
+            width="1920"
+            height="720"
+            loading="lazy"
+            decoding="async"
+            fetchpriority="high"
+          >
+        </picture>
+        <picture class="hero-plate hero-plate--dark">
+          <source
+            type="image/avif"
+            srcset="./assets/img/hero-motto-720.avif?v=20261216d 720w, ./assets/img/hero-motto-1200.avif?v=20261216d 1200w, ./assets/img/hero-motto-1920.avif?v=20261216d 1920w, ./assets/img/hero-motto-2560.avif?v=20261216d 2560w"
+            sizes="100vw"
+          >
+          <source
+            type="image/webp"
+            srcset="./assets/img/hero-motto-720.webp?v=20261216d 720w, ./assets/img/hero-motto-1200.webp?v=20261216d 1200w, ./assets/img/hero-motto-1920.webp?v=20261216d 1920w, ./assets/img/hero-motto-2560.webp?v=20261216d 2560w"
+            sizes="100vw"
+          >
+          <img
+            src="./assets/img/hero-motto-1920.webp?v=20261216d"
             alt="The Lal Bahadur Shastri National Academy of Administration motto in Devanagari, Sheelam Paramam Bhushanam, with its translation: character is the highest ornament, set on a deep ink plate with a chakra and floral corner work"
             width="1920"
             height="720"
+            loading="lazy"
             decoding="async"
-            fetchpriority="high"
           >
         </picture>
         <span class="hero-band-tag">LBSNAA · Mussoorie</span>
@@ -692,16 +729,16 @@
   </footer>
 
   <!-- Deferred data scripts for live desk counts (page remains fully functional if empty/pending) -->
-  <script src="./data/syllabus-data.js?v=20261216c" defer></script>
-  <script src="./data/mains-data.js?v=20261216c" defer></script>
-  <script src="./data/optional-data.js?v=20261216c" defer></script>
-  <script src="./data/prelims-data.js?v=20261216c" defer></script>
+  <script src="./data/syllabus-data.js?v=20261216d" defer></script>
+  <script src="./data/mains-data.js?v=20261216d" defer></script>
+  <script src="./data/optional-data.js?v=20261216d" defer></script>
+  <script src="./data/prelims-data.js?v=20261216d" defer></script>
 
-  <script src="./assets/js/storage.js?v=20261216c" defer></script>
-  <script src="./assets/js/theme.js?v=20261216c" defer></script>
-  <script src="./assets/js/data-counts.js?v=20261216c" defer></script>
-  <script src="./assets/js/nav.js?v=20261216c" defer></script>
-  <script src="./assets/js/motion.js?v=20261216c" defer></script>
-  <script src="./assets/js/home.js?v=20261216c" defer></script>
+  <script src="./assets/js/storage.js?v=20261216d" defer></script>
+  <script src="./assets/js/theme.js?v=20261216d" defer></script>
+  <script src="./assets/js/data-counts.js?v=20261216d" defer></script>
+  <script src="./assets/js/nav.js?v=20261216d" defer></script>
+  <script src="./assets/js/motion.js?v=20261216d" defer></script>
+  <script src="./assets/js/home.js?v=20261216d" defer></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ A static, distraction-free personal study workspace for UPSC Civil Services prep
 
 ## Sections
 
-- **Home (`index.html`)** — LBSNAA motto banner, live desk inventory counts, three-stage overview, approach notes, and animated SVG outline of India.
+- **Home (`index.html`)** — LBSNAA motto banner (ivory plate in the light theme, ink plate in the dark), live desk inventory counts, three-stage overview, approach notes, and animated SVG outline of India.
 - **About the exam (`about/`)** — The whole Civil Services Examination on one page: three-stage pattern and paper-wise marks, the CSE 2025 selection funnel, General-category cut-off trends 2015–2025, category-wise cut-offs, year-wise vacancies 2015–2026 with the service split, eligibility and attempts, optional subjects, my DAF-II post preferences across all twenty-three services, the CSE 2027 calendar and a set of rules every aspirant should know. Charts are hand-built SVG from `data/about-data.js`; every figure is sourced from UPSC notices and press notes.
 - **Syllabus (`syllabus/`)** — Collapsible topic checklist for Prelims, Mains (Essay & GS I–IV), and Geography Optional (Paper I & II) with search and per-paper SVG progress rings.
 - **Mains (`mains-pyqs/`)** — 2013–2026 Mains questions across 19 subject groups with paper/topic/year/keyword filters, topic or year grouping, local bookmarks, "answer written" ticks, and Ethics case study source links.

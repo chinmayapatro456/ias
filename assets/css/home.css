@@ -39,6 +39,27 @@
   height: 100%;
 }
 
+/* Two plates, one per theme: the motto plate was drawn on an ink ground, which
+   a light page opened on like a dark slab. The light plate is the default and
+   the dark one takes over under [data-theme="dark"] — the attribute the theme
+   switch already sets on <html>, so the swap needs no script and cannot flash
+   the wrong plate. Both plates share one geometry, so nothing moves. */
+.hero-band picture.hero-plate {
+  display: none;
+}
+
+.hero-band picture.hero-plate--light {
+  display: block;
+}
+
+:root[data-theme="dark"] .hero-band picture.hero-plate--light {
+  display: none;
+}
+
+:root[data-theme="dark"] .hero-band picture.hero-plate--dark {
+  display: block;
+}
+
 .hero-band img {
   object-fit: cover;
   /* Centred: a wide band crops the plate top and bottom evenly */

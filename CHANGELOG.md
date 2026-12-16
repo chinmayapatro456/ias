@@ -1,3 +1,39 @@
+## The hero plate follows the theme — an ivory plate for light, the ink plate for dark (16 Dec 2026)
+
+Scope: `index.html` (the hero `<picture>` is now two, one per theme; the head
+script writes the preload), `assets/css/home.css` (`.hero-plate` visibility),
+eight new `hero-motto-light-*` files under `assets/img/`,
+`scripts/build-hero-motto-light.py` (new), `README.md`, this file, and the cache
+stamp, now `20261216d`. No other page, data file, storage key or asset changed.
+
+The motto plate was drawn on an ink ground and shipped as one image for both
+themes, so a light page opened on a dark slab under an ivory nav. The band now
+carries a plate per theme.
+
+- **The light plate is the ink plate re-lit, not a second drawing.** The motto
+  is shaped Devanagari type; a hand-drawn copy would never line up with the
+  first. `scripts/build-hero-motto-light.py` keeps every pixel's hue and
+  saturation and remaps only its lightness — ground to ivory (a shade under
+  `--bg-page`, keeping the master's corner vignette and inverting it so the
+  chakra and the rules read *darker* than the paper), type to the warm
+  near-black of `--ink-primary`. So the chakra, the florals, the rules and the
+  motto land on the same coordinates in both themes; nothing moves when the
+  theme is switched.
+- **The swap is CSS, keyed on `[data-theme="dark"]`** — the attribute the theme
+  switch already writes on `<html>` before first paint. No script swaps images,
+  so the right plate is painted the first time and the toggle cannot flash the
+  wrong one.
+- **Only one plate is ever downloaded.** Both `<img>`s are `loading="lazy"`: a
+  hidden picture has no layout box, so a light visitor never fetches the dark
+  plate and vice versa. The visible plate keeps its priority through the preload
+  link, which the head script now writes for the resolved theme (a static
+  preload pulled the light plate down on dark pages too).
+- **Eight files ship** (720, 1200, 1920, 2560; WebP and AVIF) from the 2560
+  master: 48 KB for the largest WebP, 30 KB for the largest AVIF, against 87 KB
+  for the dark one — the ivory ground compresses better.
+- Each `<img>` carries its own alt text, so the ivory plate is described as an
+  ivory plate and the ink plate as a deep ink plate.
+
 ## The motto was off-centre by 75 px — centred to the ink, not the advance (16 Dec 2026)
 
 Scope: `assets/img/hero-motto-{720,1200,1920,2560}.{webp,avif}` (rebuilt),
