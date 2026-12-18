@@ -1,3 +1,34 @@
+## CSAT's maths hand-off takes the highlighted companion strip (19 Dec 2026)
+
+Scope: `csat-practice/index.html` (one class on the `<aside>`, one class on its
+action), one scoped rule in `assets/css/csat.css`, and the `csat.css?v=` query
+on the two pages that link it. No copy, link target, data file, storage key,
+question text or scoring logic touched; the CA bank and the Optional hand-off
+are unchanged.
+
+**What changed.** The maths hand-off in the CSAT page header was the plain
+companion strip — sand footnote, `--accent-border` hairline on the left, a
+secondary outline button — while the Current Affairs hand-off at the top of the
+CA bank used `companion-strip--highlight`. Side by side in the dark theme the
+two read as different components. The CSAT strip now carries the same
+`companion-strip--highlight` modifier and the same `btn-primary btn-sm
+btn-arrow` action, so both hand-offs are one component: accent-soft wash, full
+accent frame with the 4px left edge, 12px corners, the dotted accent-ink
+eyebrow, and the filled accent button.
+
+**The one difference kept.** `--highlight` zeroes its top margin for its
+original slot as the first element of a view. On CSAT the strip follows the
+marking notice, so `csat.css` restores the `--space-5` gap above it, scoped to
+`.page-header .companion-strip--highlight` — only this page puts a companion
+strip inside the page header, so the CA bank is untouched.
+
+**Measured after the pass** in headless Chrome at 1400x1000 and 390x844, both
+themes, on `csat-practice`: `background-color` `rgb(251, 240, 236)` light /
+`rgb(44, 34, 28)` dark, `border-left` 4px `rgb(217, 119, 87)` /
+`rgb(224, 139, 106)`, `border-radius` 12px, button fill `rgb(184, 86, 58)` with
+white text, eyebrow dot present, 20px gap above the notice, and no horizontal
+scroll at 390px.
+
 ## Selects: one chevron again, in both themes (19 Dec 2026)
 
 Scope: one rule in `assets/css/refresh.css` and the `refresh.css?v=` query on

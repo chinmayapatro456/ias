@@ -8,6 +8,15 @@
    extras are new here, and every value reads a token.
    ========================================================================== */
 
+/* The maths hand-off in the CSAT page header carries the highlighted
+   companion-strip variant so it matches the Current Affairs hand-off. That
+   variant zeroes its top margin for its original slot at the top of a view;
+   here the strip follows the marking notice, so it keeps the usual gap.
+   Scoped to .page-header, which only this page puts a companion strip in. */
+.page-header .companion-strip--highlight {
+  margin-top: var(--space-5);
+}
+
 /* Reading passage / data-sufficiency instructions above the question stem.
    Long passages scroll inside their own box so the stem and the options stay
    on screen — the same reasoning as the palette card's capped grid on a phone. */
