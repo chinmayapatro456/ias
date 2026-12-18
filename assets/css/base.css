@@ -184,6 +184,7 @@ h4 {
 .accent {
   position: relative;
   display: inline;
+  font-family: var(--font-italic);
   font-style: italic;
   color: var(--ink-primary);
   white-space: nowrap;
@@ -2223,7 +2224,7 @@ body {
 }
 
 .nav-brand-mark .mark-text {
-  font-family: var(--font-serif);
+  font-family: var(--font-italic);
   font-style: italic;
   font-weight: 700;
   font-size: 13px;

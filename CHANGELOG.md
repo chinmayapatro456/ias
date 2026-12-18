@@ -1,3 +1,35 @@
+## Fraunces italic takes over the display-italic tier (19 Dec 2026)
+
+Scope: `assets/fonts/` (one new file), `assets/css/fonts.css`,
+`assets/css/tokens.css`, `assets/css/base.css`, `assets/css/home.css`,
+`cube/index.html`, the font `preload` hints and the `?v=` queries in every page.
+No markup, copy, palette value, script or data file touched.
+
+**What changed.** Every italic serif on the site — the `.accent` word in each
+`h1`, the standfirsts, the cube face lines, the faint `prep-num` numeral and the
+logo mark — now sets in Fraunces instead of Newsreader. Roman headings do not
+move: Newsreader still owns them.
+
+- **One new file** — `fraunces-italic-latin.woff2` (80 KB, variable 300–700,
+  Latin subset, OFL 1.1). Smaller than the Newsreader italic it displaces.
+- **Italic face only, deliberately.** `--font-italic` is the new token:
+  `"Fraunces", "Newsreader", "Iowan Old Style", Georgia, serif`. Fraunces is
+  registered with `font-style: italic` and nothing else, so a *roman* request
+  for the family finds no matching face and falls through to Newsreader. That
+  is what keeps `--font-serif` untouched — do not add Fraunces to it, or roman
+  headings will render in the italic face.
+- **Seven rules repointed** from `var(--font-serif)` to `var(--font-italic)`:
+  `.accent` and `.nav-brand-mark .mark-text` in `base.css`; `.cube-face-line`,
+  `.band .lead`, `.section-head .lead` and `.prep-num` in `home.css`; and
+  `.face__thought` on the cube page, which gets a local `--font-italic` because
+  its `--font-display` is roman and must stay so.
+- **Preloads** — the Fraunces italic file is preloaded on the nine pages that
+  preload fonts. On `index.html` it replaces the `newsreader-italic` hint, which
+  is no longer on the critical path; the file stays registered as the fallback.
+- **Cache** — `base.css`, `home.css`, `tokens.css` and `fonts.css` all bumped to
+  `?v=20261219d` across the twelve pages, so no returning reader keeps the old
+  stylesheet.
+
 ## The motto band dissolves into the page — no seam above the name (19 Dec 2026)
 
 Scope: `.hero-band` and its plate in `assets/css/home.css`, and the

@@ -168,6 +168,9 @@
     Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, "Liberation Mono", monospace;
+  /* Display italic — Fraunces, italic face only. Always set alongside
+     font-style: italic; it is never a body or roman heading face. */
+  --font-italic: "Fraunces", "Newsreader", "Iowan Old Style", Georgia, serif;
 
   /* Typography — Scale
      Refined so the three tiers of a section read in order at a glance:
