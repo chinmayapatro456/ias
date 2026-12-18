@@ -271,6 +271,8 @@
     if (attemptBadge) {
       var n = (st.attempts || []).length;
       attemptBadge.textContent = n + (n === 1 ? ' attempt' : ' attempts');
+      /* Neutral while there is nothing to show; green once there is progress */
+      attemptBadge.setAttribute('data-zero', String(n === 0));
     }
 
     var retryBtn = $('csat-retry-wrong');

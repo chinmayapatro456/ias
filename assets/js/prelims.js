@@ -151,10 +151,20 @@
     var wrongEl = document.getElementById('pre-wrong-badge');
     var bmEl = document.getElementById('pre-bm-badge');
 
+    /* Presentation only: a pill that reads zero is neutral grey, so red and
+       amber stay reserved for counts that need acting on. */
+    function markZero(el, count) {
+      if (el) el.setAttribute('data-zero', String(count === 0));
+    }
+
+    var streak = st.streak ? st.streak.count : 0;
     if (poolEl) poolEl.textContent = activePool.length.toLocaleString('en-IN') + ' questions active';
-    if (streakEl) streakEl.textContent = (st.streak ? st.streak.count : 0) + '-day streak';
+    if (streakEl) streakEl.textContent = streak + '-day streak';
     if (wrongEl) wrongEl.textContent = st.wrongIds.length + ' wrong to revise';
     if (bmEl) bmEl.textContent = st.bookmarks.length + ' bookmarked';
+    markZero(streakEl, streak);
+    markZero(wrongEl, st.wrongIds.length);
+    markZero(bmEl, st.bookmarks.length);
   }
 
   function populateLobbySelects() {
@@ -600,7 +610,11 @@
       var flagged = session.flagged.has(q.id);
       flagBtn.classList.toggle('is-flagged-on', flagged);
       flagBtn.setAttribute('aria-pressed', String(flagged));
-      flagBtn.textContent = flagged ? '⚑ Flagged' : '⚑ Flag for review';
+      /* The button now carries a drawn flag; only the label changes. */
+      var flagLabel = flagBtn.querySelector('span');
+      var flagText = flagged ? 'Flagged' : 'Flag for review';
+      if (flagLabel) flagLabel.textContent = flagText;
+      else flagBtn.textContent = flagText;
     }
 
     var bmBtn = document.getElementById('btn-bookmark-q');

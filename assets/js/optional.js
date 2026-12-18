@@ -136,8 +136,14 @@
         ? window.StudyCounts.optionalQuestions()
         : allQuestions.length;
     if (totalEl) totalEl.textContent = sharedTotal.toLocaleString('en-IN') + ' questions';
-    if (attEl) attEl.textContent = getAttemptedSet().size + ' attempted';
-    if (bmEl) bmEl.textContent = getBookmarkSet().size + ' bookmarked';
+    /* Presentation only: a pill that reads zero goes neutral, so colour stays
+       reserved for counts that mean something. */
+    var attempted = getAttemptedSet().size;
+    var bookmarked = getBookmarkSet().size;
+    if (attEl) attEl.textContent = attempted + ' attempted';
+    if (bmEl) bmEl.textContent = bookmarked + ' bookmarked';
+    if (attEl) attEl.setAttribute('data-zero', String(attempted === 0));
+    if (bmEl) bmEl.setAttribute('data-zero', String(bookmarked === 0));
   }
 
   function getOrderedTopicsForPaper(paper) {
@@ -328,6 +334,12 @@
       .join('');
 
     wrap.innerHTML =
+      /* Column caption: names the year sparkline column, so the chart explains
+         itself before the reader reaches the legend at the bottom. */
+      '<div class="freq-cols" aria-hidden="true">' +
+        '<span>Topic</span>' +
+        '<span>' + datasetMinYear + '\u2013' + datasetMaxYear + ' trend</span>' +
+      '</div>' +
       '<div class="freq-list" role="group" aria-label="Topic frequency, ranked by question count">' +
         rowsHtml +
       '</div>' +

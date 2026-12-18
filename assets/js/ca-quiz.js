@@ -302,6 +302,8 @@
     if (attemptBadge) {
       var n = (st.attempts || []).length;
       attemptBadge.textContent = n + (n === 1 ? ' attempt' : ' attempts');
+      /* Neutral while there is nothing to show; the colour returns with data */
+      attemptBadge.setAttribute('data-zero', String(n === 0));
     }
 
     var retryBtn = $('ca-retry-wrong');

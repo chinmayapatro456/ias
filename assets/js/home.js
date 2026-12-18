@@ -156,7 +156,9 @@
       var streak = pState && pState.streak ? pState.streak.count : 0;
       if (prelimsMeta) {
         prelimsMeta.textContent =
-          attempts + ' quiz attempt' + (attempts === 1 ? '' : 's') + ' · ' + streak + '-day streak';
+          /* The streak is already the meter label on this card — one readout,
+             not two. */
+          attempts + ' quiz attempt' + (attempts === 1 ? '' : 's');
       }
       setMeter('prelims', Math.min(streak, 7), 7, streak + '-day streak');
       setCardState('prelims', 'ready');
