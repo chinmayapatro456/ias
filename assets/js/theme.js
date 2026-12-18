@@ -1,16 +1,16 @@
 /* ==========================================================================
    Theme switch — Chinmaya Patro UPSC Study Desk
-   Two themes, one button:
+   Two themes, one button, no menu:
 
      dark    the warm near-black (the default when nothing is saved)
      light   ivory paper
 
-   There is no "system" mode: the device preference is never read, so a phone
-   or laptop set to light still opens the desk dark, and the only thing that
-   changes the theme is the visitor picking the other one from the menu.
+   A tap or click on the toggle flips straight to the other theme and saves it.
+   There is no list to open and no "system" mode: the device preference is
+   never read, so a phone or laptop set to light still opens the desk dark.
 
    The saved choice lives in 'cp_theme' as 'light' or 'dark'. No key means
-   dark, which is also what an older visit (before this menu existed) looks
+   dark, which is also what an older visit (before this switch existed) looks
    like, so the key stays readable by every version of the site and no
    progress key is touched.
 
@@ -23,11 +23,10 @@
 
   var FALLBACK_KEY = 'cp_theme';
   var META = { light: '#FAF8F5', dark: '#16130F' };
-  var MODES = ['dark', 'light'];
   var DEFAULT = 'dark';
   var LABEL = {
-    light: 'Colour theme: light',
-    dark: 'Colour theme: dark'
+    light: 'Switch to the dark theme',
+    dark: 'Switch to the light theme'
   };
 
   function key() {
@@ -56,14 +55,12 @@
 
     root.setAttribute('data-theme', mode);
 
+    /* The one button says what a tap will do, not what is showing: on dark it
+       reads "Switch to the light theme", and the sun glyph in it matches. */
     Array.prototype.forEach.call(document.querySelectorAll('[data-theme-toggle]'), function (btn) {
-      btn.setAttribute('aria-label', LABEL[mode] + '. Opens the theme menu.');
+      btn.setAttribute('aria-label', LABEL[mode]);
       btn.setAttribute('title', LABEL[mode]);
       btn.setAttribute('data-resolved', mode);
-    });
-
-    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set]'), function (option) {
-      option.setAttribute('aria-checked', String(option.getAttribute('data-theme-set') === mode));
     });
   }
 
@@ -91,90 +88,18 @@
     }
   }
 
-  /* ---------------------------------------------------------------------
-     The menu: opens on click, closes on Escape, outside click or focus
-     leaving the group, and moves with the arrow keys like a real menu.
-     --------------------------------------------------------------------- */
-  function initMenu(group) {
-    var trigger = group.querySelector('[data-theme-toggle]');
-    var menu = group.querySelector('[data-theme-menu]');
-    if (!trigger || !menu) return;
+  /* One tap, one flip. Nothing opens, so there is no outside-click, focus or
+     arrow-key handling left to do: the button is a button. */
+  function initToggle(btn) {
+    /* A cached page from the menu era still marks this button as a popup
+       trigger; clear those three attributes so assistive tech reads a plain
+       toggle rather than a disclosure that opens nothing. */
+    btn.removeAttribute('aria-haspopup');
+    btn.removeAttribute('aria-expanded');
+    btn.removeAttribute('aria-controls');
 
-    var options = Array.prototype.slice.call(menu.querySelectorAll('[data-theme-set]'));
-
-    function isOpen() {
-      return trigger.getAttribute('aria-expanded') === 'true';
-    }
-
-    function open(focusTarget) {
-      menu.hidden = false;
-      trigger.setAttribute('aria-expanded', 'true');
-      group.classList.add('is-open');
-      if (focusTarget) {
-        var checked = options.filter(function (o) {
-          return o.getAttribute('aria-checked') === 'true';
-        })[0];
-        (focusTarget === 'first' ? options[0] : checked || options[0]).focus();
-      }
-    }
-
-    function close(returnFocus) {
-      if (!isOpen()) return;
-      menu.hidden = true;
-      trigger.setAttribute('aria-expanded', 'false');
-      group.classList.remove('is-open');
-      if (returnFocus) trigger.focus();
-    }
-
-    trigger.addEventListener('click', function (event) {
-      event.stopPropagation();
-      if (isOpen()) close(false);
-      else open('first');
-    });
-
-    trigger.addEventListener('keydown', function (event) {
-      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-        event.preventDefault();
-        open('first');
-      }
-    });
-
-    menu.addEventListener('click', function (event) {
-      var option = event.target.closest('[data-theme-set]');
-      if (!option) return;
-      applyTheme(option.getAttribute('data-theme-set'), true);
-      close(true);
-    });
-
-    menu.addEventListener('keydown', function (event) {
-      var index = options.indexOf(document.activeElement);
-      var next = null;
-
-      if (event.key === 'ArrowDown') next = options[(index + 1) % options.length];
-      else if (event.key === 'ArrowUp') next = options[(index - 1 + options.length) % options.length];
-      else if (event.key === 'Home') next = options[0];
-      else if (event.key === 'End') next = options[options.length - 1];
-      else if (event.key === 'Escape') {
-        event.preventDefault();
-        close(true);
-        return;
-      } else if (event.key === 'Tab') {
-        close(false);
-        return;
-      }
-
-      if (next) {
-        event.preventDefault();
-        next.focus();
-      }
-    });
-
-    document.addEventListener('click', function (event) {
-      if (!group.contains(event.target)) close(false);
-    });
-
-    group.addEventListener('focusout', function (event) {
-      if (!group.contains(event.relatedTarget)) close(false);
+    btn.addEventListener('click', function () {
+      applyTheme(readMode() === 'dark' ? 'light' : 'dark', true);
     });
   }
 
@@ -183,14 +108,14 @@
        call only re-syncs the controls and the meta. */
     applyTheme(readMode(), false);
 
-    /* A page cached from before the two-theme switch can still carry the old
-       "System" row in its markup. Drop it on sight, so a stale copy of the
-       page never shows a third state the switch no longer has. */
-    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set="system"]'), function (option) {
-      if (option.parentNode) option.parentNode.removeChild(option);
+    /* A page cached from before the switch became a direct toggle can still
+       carry the old dropdown markup. Remove it on sight, so a stale copy of
+       the page never shows a menu the switch no longer has. */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-menu]'), function (menu) {
+      if (menu.parentNode) menu.parentNode.removeChild(menu);
     });
 
-    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-switch]'), initMenu);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-toggle]'), initToggle);
 
     /* Keep two open tabs in step */
     window.addEventListener('storage', function (event) {

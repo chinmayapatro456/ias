@@ -1,3 +1,42 @@
+## The theme switch is a button, not a menu (19 Dec 2026)
+
+Scope: the nav markup on the eight pages that carry it, `assets/js/theme.js`,
+the theme block in `assets/css/base.css`, and the `theme.js?v=` /
+`base.css?v=` queries. No palette value, data file, storage key, question text
+or scoring logic touched.
+
+**What changed.** The switch opened a popover with Dark and Light in it, which
+meant two taps to change the theme and a menu to read and dismiss on a phone.
+The menu is deleted. The button in the nav actions now flips straight to the
+other theme on a tap or click and saves it, so one tap is the whole
+interaction.
+
+- **Markup** — the `theme-menu` popover and its two options are gone. The
+  button loses `aria-haspopup`, `aria-expanded` and `aria-controls`, and its
+  label states the action: "Switch to the light theme" on dark, "Switch to the
+  dark theme" on light.
+- **`theme.js`** — `initMenu()` is replaced by `initToggle()`: one click
+  handler that reads the stored theme and applies the other one. The
+  outside-click, focus-out, Escape, arrow-key and Home/End handling all go with
+  the menu; the button is a button, so Enter and Space come for free.
+- **`base.css`** — `.theme-menu`, `.theme-menu[hidden]`, the `theme-menu-in`
+  keyframes, every `.theme-option*` rule, `.theme-toggle[aria-expanded="true"]`
+  and the reduced-motion menu exception are removed. `.theme-switch` is now
+  just the inline-flex wrapper. The glyph still says what a tap gives you: the
+  sun on dark, the moon on light.
+- **Cached pages** — `theme.js` deletes any `[data-theme-menu]` it finds and
+  clears the three popup attributes off the button, so a copy of the page held
+  from before this change shows no menu and toggles correctly.
+
+**Measured after the pass** in headless Chrome, `prefers-color-scheme`
+emulated to light, on `index` and `csat-practice`: nothing saved → dark, sun
+glyph, label "Switch to the light theme", no menu in the DOM, one
+`theme-color` meta reading `#16130F`. One tap → `data-theme="light"`,
+`cp_theme="light"`, canvas `rgb(250, 248, 245)`, moon glyph, meta `#FAF8F5`.
+Second tap → back to dark and `cp_theme="dark"`. Reload keeps whichever was
+last set. The same run against the pre-menu `index.html` from commit `473fca2`
+shows the old popover removed on load and the button toggling normally.
+
 ## Two themes, dark by default — the system option is gone (19 Dec 2026)
 
 Scope: the inline theme script in all twelve pages, the `<html>` element of each,
