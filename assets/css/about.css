@@ -224,11 +224,13 @@ body.page-about {
 }
 
 .stage-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: var(--card-band, var(--accent-cta));
+  /* Retired in favour of an inset shadow: a 3px bar cannot follow a 14px top
+     corner, so it left a notch at each end. */
+  display: none;
+}
+
+.stage-card {
+  box-shadow: inset 0 3px 0 var(--card-band, var(--accent-cta)), var(--shadow-xs);
 }
 
 .stage-card--prelims { --card-band: var(--st-prelims-solid); }
@@ -1117,7 +1119,7 @@ body.page-about {
    ========================================================================== */
 
 .js-motion .reveal {
-  transition-delay: var(--rd, 0ms);
+  transition-delay: min(var(--rd, 0ms), 120ms);
 }
 
 /* Stagger inside grids so a row of cards arrives one after another */

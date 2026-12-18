@@ -6,9 +6,18 @@
 .syllabus-overall {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
   margin-top: var(--space-5);
+}
+
+/* The badge carries the count; the percentage is a quiet suffix on the same
+   line rather than a second, competing readout. */
+.syllabus-overall .overall-pct {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
 }
 
 .overall-pct {
@@ -28,9 +37,12 @@
   top: var(--nav-height);
   z-index: var(--z-sticky);
   padding-block: 8px;
+  /* 96% canvas + blur: the tree scrolling underneath stays a hint, not a
+     smear of dark buttons through a translucent bar. */
   background: var(--sheet-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg-page) 96%, transparent);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -150,29 +162,30 @@
 }
 
 .ring-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--st-prelims-solid);
+  /* Retired: the stripe is an inset shadow on the card so it follows the
+     rounded corner instead of being clipped into a notch. */
+  display: none;
 }
 
-.rings-grid[data-stage="mains"] .ring-card::before {
-  background: var(--st-mains-solid);
+.ring-card {
+  --ring-band: var(--st-prelims-solid);
+  box-shadow: inset 0 3px 0 var(--ring-band), var(--shadow-xs);
 }
 
-.rings-grid[data-stage="optional"] .ring-card::before {
-  background: var(--st-optional-solid);
+.rings-grid[data-stage="mains"] .ring-card {
+  --ring-band: var(--st-mains-solid);
+}
+
+.rings-grid[data-stage="optional"] .ring-card {
+  --ring-band: var(--st-optional-solid);
 }
 
 .ring-card.is-complete .ring-fill {
   stroke: var(--sage-ink);
 }
 
-.ring-card.is-complete::before {
-  background: var(--sage-ink);
+.ring-card.is-complete {
+  --ring-band: var(--sage-ink);
 }
 
 .ring-pct {
@@ -252,8 +265,23 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  /* Left-aligned cluster: space-between pushed the accordion actions to the
+     far edge of the card and left a dead gap in the middle. */
+  justify-content: flex-start;
+  gap: var(--space-3) var(--space-4);
+}
+
+/* A hairline separates "what is shown" from "how the tree is expanded" */
+.tree-btns {
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 599px) {
+  .tree-btns {
+    padding-left: 0;
+    border-left: 0;
+  }
 }
 
 .filter-group,

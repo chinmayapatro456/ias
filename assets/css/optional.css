@@ -79,6 +79,26 @@
   gap: 2px;
 }
 
+/* Column caption above the ranked list. Same two-column grid as the rows, so
+   "Topic" sits over the labels and the year range sits over the sparklines. */
+.freq-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 0 8px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.freq-cols span:last-child {
+  text-align: right;
+}
+
 .freq-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

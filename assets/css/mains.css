@@ -32,7 +32,8 @@
 
 @media (min-width: 980px) {
   .controls-grid {
-    grid-template-columns: 1fr 1.1fr 0.9fr 1.2fr;
+    /* The keyword field gets the extra width: it carries the longest label. */
+    grid-template-columns: 0.95fr 1fr 0.85fr 1.6fr;
   }
 }
 
@@ -151,6 +152,11 @@
    ========================================================================== */
 
 .pyq-item {
+  /* A column, so the action row can be pushed to the bottom of the cell: in the
+     two-column grid the buttons then line up across a row whatever the
+     question's length. */
+  display: flex;
+  flex-direction: column;
   padding: var(--space-5) var(--space-6);
   border-bottom: 1px solid var(--border-subtle);
   border-left: 3px solid transparent;
@@ -198,6 +204,7 @@
 .pyq-actions {
   display: flex;
   flex-wrap: wrap;
+  margin-top: auto;
   align-items: center;
   gap: var(--space-2);
 }

@@ -12,7 +12,9 @@
 
 .key-disclaimer {
   margin-top: var(--space-5);
-  max-width: 78ch;
+  /* Full container width: a 78ch cap left the note visibly narrower than the
+     card grid directly beneath it. */
+  max-width: none;
 }
 
 /* Lobby / Setup View
@@ -315,6 +317,25 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
+}
+
+/* Submit is the primary action; Exit abandons the paper. A border and a little
+   extra air keep the two from being mis-tapped. */
+.quiz-top-right {
+  gap: var(--space-2);
+}
+
+.quiz-top-right #btn-exit-quiz {
+  margin-left: var(--space-1);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-card);
+  color: var(--ink-secondary);
+}
+
+.quiz-top-right #btn-exit-quiz:hover {
+  border-color: var(--danger-border);
+  background-color: var(--danger-bg);
+  color: var(--danger-ink);
 }
 
 .quiz-progress-text {
@@ -702,13 +723,12 @@
    Declared in this order so a cell that is both answered and current keeps
    the fill and gains the ring. */
 .palette-btn.is-current {
-  border: 2px solid var(--stage-solid);
+  /* One ring, not a ring inside a gap inside a halo: the current cell reads at
+     a glance and stays distinguishable when it is also answered or flagged. */
+  border-color: var(--stage-solid);
   background-color: var(--stage-bg);
   color: var(--stage-ink);
-  /* A 1px canvas-coloured gap, then a 3px stage ring: visible whether the
-     cell underneath is an outline or a filled chip. The grid's 4px padding
-     keeps the ring from being clipped by its own scroll box. */
-  box-shadow: 0 0 0 1px var(--bg-card), 0 0 0 3px var(--stage-solid);
+  box-shadow: 0 0 0 2px var(--stage-solid);
 }
 
 .palette-btn.is-flagged {
@@ -1389,4 +1409,11 @@
   align-items: center;
   gap: var(--space-3) var(--space-4);
   margin-top: var(--space-4);
+}
+
+
+/* When a quiz starts the view scrolls to the stage: leave room for the sticky
+   nav so the answer-key note above it never peeks out under the header. */
+#view-quiz {
+  scroll-margin-top: calc(var(--nav-height) + 12px);
 }
