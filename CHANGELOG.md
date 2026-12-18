@@ -1,3 +1,43 @@
+## Visual pass 3 — one shared layer, borrowed from the maths and policy desks (18 Dec 2026)
+
+Scope: one new file, `assets/css/refresh.css`, linked on every page, and a
+scroll-progress hairline added to `assets/js/motion.js`. No markup was
+restructured, no data file, storage key, question text or scoring logic touched,
+and the cube, the hero plate and the nav order are exactly as they were. Cache
+stamp for the new sheet: `20261218c`.
+
+The brief was to bring the finish of the maths desk (the refreshed practice site)
+and the policy corner into this one. What those two have in common, and this desk
+did not, was depth: a warm wash behind the page instead of one flat ivory, cards
+that sit above it, and a hairline that says how far down a long page you are.
+
+**What changed**
+- `assets/css/refresh.css` — a single override layer, loaded last, so a page still
+  works without it. It adds: a two-stop radial wash on `body` (terracotta top
+  left, slate top right, both at 7–9% so the ivory still reads as ivory); a
+  marker underline instead of the highlighter block behind the italic word in
+  every `h1`; 18px card radii with a two-layer cast shadow and a 3px lift on
+  hover; 12px controls with an accent focus ring; a translucent, blurred nav with
+  a pill for the current page; a segmented look for every tab strip; the same
+  warm wash on inner page headers, so Prelims and Syllabus no longer open on a
+  flat band; glassy panels for the Today strip, the cube panel and the sticky
+  quiz/syllabus bars; and light hairlines in the dark theme, where a 12%-ink
+  border was invisible.
+- `assets/js/motion.js` — `initScrollProgress()` appends a 2px hairline that
+  scales with scroll position and only appears after the first 8px. It creates
+  its own element, so no page carries new markup; it is `aria-hidden`, sits under
+  the nav, and does nothing if it fails.
+- The primary button stays **flat**. The previous pass removed the glossy
+  terracotta gradient on purpose; this one gives it a cast shadow and a 1px hover
+  lift instead of putting the gradient back.
+
+**Measured after the pass:** 12 pages at 1440×1000 and 390×844, both themes.
+`refresh.css` present and applied on 10 of 12 — `map/` and `policy-blog/` are
+redirect stubs that navigate away before a stylesheet matters. Scroll progress
+live and tracking on the 8 pages that load `motion.js`; `cube/` and `404.html` do
+not load it and are single screens, so they get none. **0 console errors**, **no
+horizontal scroll at 390px** on any page.
+
 ## Visual pass 2 — one button, one badge, no clipped corners (18 Dec 2026)
 
 Scope: `assets/css/{tokens,base,home,about,syllabus,mains,optional,prelims}.css`,

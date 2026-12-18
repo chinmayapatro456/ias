@@ -1,0 +1,623 @@
+/* ==========================================================================
+   refresh.css — the visual layer, loaded after every page stylesheet.
+
+   Nothing here changes behaviour or markup: it only adds depth and finish to
+   the components the site already has, in the same language the maths desk
+   uses — a warm gradient canvas, cards that lift, gradient calls to action,
+   a translucent nav, and a scroll-progress hairline borrowed from the policy
+   corner. Every rule is an override, so a page still works without this file.
+
+   Sections
+     1. Canvas and depth
+     2. Scroll progress
+     3. Navigation
+     4. Buttons, tags, controls
+     5. Cards
+     6. Home: hero, today strip, stat cards, stage cards, timeline
+     7. Practice screens
+     8. Syllabus
+     9. Dark theme
+    10. Phone
+    11. Print
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Canvas and depth
+   -------------------------------------------------------------------------- */
+
+:root {
+  --radius-card: 18px;
+  --radius-tile: 14px;
+  --ring-accent: 0 0 0 3px rgba(217, 119, 87, 0.22);
+  --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04), 0 12px 24px -18px rgba(28, 25, 23, 0.28);
+  --shadow-card-hover: 0 2px 4px rgba(28, 25, 23, 0.05), 0 22px 40px -24px rgba(28, 25, 23, 0.34);
+}
+
+body {
+  background-image:
+    radial-gradient(1100px 520px at 6% -12%, rgba(217, 119, 87, 0.09), transparent 70%),
+    radial-gradient(900px 460px at 100% 0%, rgba(47, 95, 138, 0.07), transparent 68%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.022em;
+}
+
+.section {
+  padding-block: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.section-head {
+  margin-bottom: clamp(1.25rem, 2.4vw, 1.9rem);
+}
+
+/* A thin marker under the italic word, not a block behind it */
+.hero-role .accent::before,
+.page-header h1 .accent::before,
+h1 .accent::before {
+  height: 0.14em;
+  bottom: 0.06em;
+  left: -0.04em;
+  right: -0.06em;
+  border-radius: 0.06em;
+  background: linear-gradient(90deg, #EFD49B 0%, var(--highlight) 55%, rgba(247, 232, 196, 0.25) 100%);
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. Scroll progress — a hairline the JS adds to every page
+   -------------------------------------------------------------------------- */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--accent), #E8A184 60%, var(--st-optional-solid));
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out, ease);
+}
+
+.scroll-progress.is-live {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   3. Navigation
+   -------------------------------------------------------------------------- */
+
+.site-nav {
+  background: rgba(250, 248, 245, 0.86);
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid rgba(28, 25, 23, 0.07);
+}
+
+.nav-link {
+  border-radius: var(--radius-pill);
+  padding-inline: 0.7rem;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.nav-link:hover {
+  background: var(--bg-subtle);
+}
+
+.nav-link[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.theme-toggle,
+.nav-toggle {
+  border-radius: 50%;
+}
+
+/* --------------------------------------------------------------------------
+   4. Buttons, tags, controls
+   -------------------------------------------------------------------------- */
+
+.btn {
+  border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+/* The flat terracotta fill stays: the last visual pass removed the glossy
+   gradient on purpose and a second one would undo it. Depth comes from a
+   soft cast shadow and a 1px lift instead. */
+.btn-primary,
+.hero-cta--primary {
+  box-shadow: 0 1px 2px rgba(146, 62, 33, 0.18), 0 8px 18px -12px rgba(146, 62, 33, 0.55);
+}
+
+.btn-primary:hover:not(:disabled),
+.hero-cta--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(146, 62, 33, 0.2), 0 14px 26px -14px rgba(146, 62, 33, 0.6);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  border-color: rgba(28, 25, 23, 0.12);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  background: var(--bg-card-hover);
+  transform: translateY(-1px);
+}
+
+.tag {
+  border-radius: var(--radius-pill);
+}
+
+.select,
+.input {
+  border-radius: 12px;
+  border-color: rgba(28, 25, 23, 0.12);
+  background: var(--bg-card);
+}
+
+.select:focus,
+.input:focus {
+  box-shadow: var(--ring-accent);
+  border-color: var(--accent);
+}
+
+/* Tabs read as one segmented control */
+.mode-tabs {
+  gap: 4px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.mode-tabs .tab-btn {
+  border-radius: 10px;
+  padding-block: 0.62rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.mode-tabs .tab-btn[aria-selected="true"],
+.mode-tabs .tab-btn.is-active {
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.08), 0 8px 16px -12px rgba(28, 25, 23, 0.4);
+}
+
+.chip {
+  border-radius: var(--radius-pill);
+  transition: transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   5. Cards
+   -------------------------------------------------------------------------- */
+
+.card {
+  border-radius: var(--radius-card);
+  border-color: rgba(28, 25, 23, 0.07);
+  box-shadow: var(--shadow-card);
+}
+
+.card--interactive {
+  transition: transform var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.card--interactive:not(.tilt-card):hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* --------------------------------------------------------------------------
+   6. Home
+   -------------------------------------------------------------------------- */
+
+.hero {
+  background:
+    radial-gradient(720px 340px at 12% 8%, rgba(217, 119, 87, 0.10), transparent 72%),
+    radial-gradient(680px 320px at 92% 0%, rgba(47, 95, 138, 0.08), transparent 70%),
+    var(--bg-page);
+}
+
+/* The band's plate already fades into the page; a rule on its edge reads as a
+   stray line across the name, so it keeps none. */
+
+.hero-band-tag {
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--shadow-xs);
+}
+
+.hero-cta-row .btn,
+.hero-cta--primary {
+  min-height: 48px;
+  padding-inline: 1.5rem;
+}
+
+.hero-link {
+  border-bottom-color: var(--accent-border);
+}
+
+.hero-link:hover {
+  color: var(--accent-ink);
+  border-bottom-color: var(--accent);
+}
+
+/* Inner pages: the same warm wash the home hero carries, so a Prelims or
+   Syllabus header is not a flat band of one colour. */
+.page-header {
+  background:
+    radial-gradient(680px 320px at 92% 4%, rgba(47, 95, 138, 0.09), transparent 72%),
+    radial-gradient(720px 340px at 4% 0%, rgba(217, 119, 87, 0.13), transparent 74%),
+    linear-gradient(180deg, #FDF7F3 0%, var(--bg-page) 92%);
+}
+
+[data-theme="dark"] .page-header {
+  background:
+    radial-gradient(680px 320px at 92% 4%, rgba(47, 95, 138, 0.18), transparent 72%),
+    radial-gradient(720px 340px at 4% 0%, rgba(217, 119, 87, 0.20), transparent 74%),
+    linear-gradient(180deg, #1D1916 0%, var(--bg-page) 92%);
+}
+
+/* Notices: a tinted panel with a soft left edge, not a boxed paragraph */
+.notice {
+  border-radius: var(--radius-tile);
+  border-left-width: 3px;
+  box-shadow: var(--shadow-xs);
+}
+
+/* Today strip: a glassy panel rather than another white box */
+.today-strip {
+  border-radius: var(--radius-card);
+  border-color: rgba(28, 25, 23, 0.07);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(6px);
+}
+
+.today-cell {
+  border-left: 2px solid var(--accent-soft);
+  padding-left: var(--space-3);
+}
+
+.today-value {
+  letter-spacing: -0.02em;
+}
+
+.cube-panel {
+  border-radius: var(--radius-xl);
+  border-color: rgba(28, 25, 23, 0.07);
+  box-shadow: var(--shadow-card);
+}
+
+/* Four counted cards: keep the stage stripe, add the lift */
+.stat-card {
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 4px 0 var(--card-stage), var(--shadow-card);
+  transition: transform var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out);
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 4px 0 var(--card-stage), var(--shadow-card-hover);
+}
+
+.stat-value {
+  letter-spacing: -0.03em;
+}
+
+.stat-icon {
+  border-radius: 12px;
+}
+
+/* Three stage cards */
+.prep-card {
+  border-radius: var(--radius-xl);
+  border-color: rgba(28, 25, 23, 0.07);
+  box-shadow: var(--shadow-card);
+}
+
+.prep-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.prep-band {
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.prep-num {
+  letter-spacing: -0.04em;
+}
+
+.prep-stats li {
+  border-top: 1px dashed var(--border-subtle);
+  padding-top: var(--space-2);
+}
+
+/* The examination cycle strip */
+.timeline-strip {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent);
+  border-block: 1px solid var(--border-subtle);
+}
+
+.timeline-dot,
+.timeline-node {
+  box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.10);
+}
+
+/* --------------------------------------------------------------------------
+   7. Practice screens
+   -------------------------------------------------------------------------- */
+
+.quiz-topbar,
+.timer-bar,
+.prelims-subbar,
+.syllabus-overall {
+  background: rgba(250, 248, 245, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.quiz-progressbar-fill,
+.timer-fill,
+.overall-fill {
+  background: linear-gradient(90deg, var(--accent), #E39B7E);
+}
+
+.question-stage {
+  border-radius: var(--radius-xl);
+}
+
+.option-btn {
+  border-radius: var(--radius-tile);
+  border-width: 1.5px;
+  border-color: rgba(28, 25, 23, 0.10);
+  background: var(--bg-card);
+  transition: transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.option-btn:hover {
+  transform: translateX(2px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-xs);
+}
+
+.palette-btn {
+  height: 40px;
+  border-radius: 10px;
+  border-color: rgba(28, 25, 23, 0.10);
+  background: var(--bg-card);
+  transition: transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.palette-btn:hover {
+  transform: translateY(-1px);
+  background: var(--bg-sand);
+}
+
+.q-feedback {
+  border-radius: 12px;
+}
+
+/* Results */
+.score-hero {
+  border-radius: var(--radius-xl);
+  border-color: rgba(28, 25, 23, 0.07);
+  box-shadow: var(--shadow-card);
+  background:
+    radial-gradient(420px 200px at 4% 10%, rgba(217, 119, 87, 0.12), transparent 70%),
+    linear-gradient(180deg, #FFFFFF 0%, #FFFCFA 100%);
+}
+
+.score-ring-fill {
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 6px rgba(217, 119, 87, 0.35));
+}
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+}
+
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), rgba(217, 119, 87, 0.25));
+}
+
+.subject-bar-track {
+  height: 10px;
+}
+
+.subject-bar-fill {
+  background: linear-gradient(90deg, var(--accent), #E8A184);
+}
+
+/* --------------------------------------------------------------------------
+   8. Syllabus
+   -------------------------------------------------------------------------- */
+
+.syllabus-overall {
+  box-shadow: var(--shadow-xs);
+}
+
+.paper-card,
+.syllabus-paper,
+.topic-group {
+  border-radius: var(--radius-card);
+}
+
+.topic-row {
+  border-radius: 10px;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.topic-row:hover {
+  background: var(--bg-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   9. Dark theme — light hairlines where the light theme used ink
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] {
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 28px -20px rgba(0, 0, 0, 0.9);
+  --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.55), 0 24px 44px -26px rgba(0, 0, 0, 0.95);
+  --ring-accent: 0 0 0 3px rgba(217, 119, 87, 0.32);
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(1000px 480px at 6% -12%, rgba(217, 119, 87, 0.14), transparent 70%),
+    radial-gradient(820px 420px at 100% 0%, rgba(47, 95, 138, 0.16), transparent 68%);
+}
+
+[data-theme="dark"] .hero {
+  background:
+    radial-gradient(720px 340px at 12% 8%, rgba(217, 119, 87, 0.16), transparent 72%),
+    radial-gradient(680px 320px at 92% 0%, rgba(47, 95, 138, 0.16), transparent 70%),
+    var(--bg-page);
+}
+
+[data-theme="dark"] .site-nav {
+  background: rgba(22, 19, 15, 0.86);
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+
+[data-theme="dark"] .today-strip,
+[data-theme="dark"] .hero-band-tag {
+  background: rgba(38, 33, 29, 0.82);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .btn-secondary,
+[data-theme="dark"] .select,
+[data-theme="dark"] .input,
+[data-theme="dark"] .chip,
+[data-theme="dark"] .option-btn,
+[data-theme="dark"] .palette-btn,
+[data-theme="dark"] .card {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .nav-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .quiz-topbar,
+[data-theme="dark"] .timer-bar,
+[data-theme="dark"] .prelims-subbar,
+[data-theme="dark"] .syllabus-overall {
+  background: rgba(26, 22, 18, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .score-hero {
+  background:
+    radial-gradient(420px 200px at 4% 10%, rgba(217, 119, 87, 0.18), transparent 70%),
+    linear-gradient(180deg, #241F1B 0%, #1D1916 100%);
+}
+
+[data-theme="dark"] h1 .accent::before,
+[data-theme="dark"] .hero-role .accent::before {
+  background: linear-gradient(90deg, rgba(217, 119, 87, 0.75), rgba(217, 119, 87, 0.12));
+}
+
+/* --------------------------------------------------------------------------
+   10. Phone
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .section {
+    padding-block: var(--space-8);
+  }
+
+  .btn,
+  .hero-cta-row .btn {
+    min-height: 48px;
+  }
+
+  .today-cell {
+    padding-left: var(--space-2);
+  }
+
+  .hero-band {
+    height: clamp(170px, 26vh, 240px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card--interactive,
+  .stat-card,
+  .option-btn,
+  .palette-btn,
+  .chip,
+  .btn {
+    transition: none;
+  }
+
+  .scroll-progress {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Print — no wash, no shadows, no sticky chrome
+   -------------------------------------------------------------------------- */
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .scroll-progress,
+  .site-nav {
+    display: none !important;
+  }
+
+  .card,
+  .stat-card,
+  .prep-card,
+  .today-strip,
+  .score-hero,
+  .kpi-card {
+    box-shadow: none;
+    border-color: #ddd;
+  }
+
+  .hero {
+    background: none;
+  }
+}

@@ -385,6 +385,41 @@
     });
   }
 
+  /* 9. Scroll progress — a 2px hairline along the top edge, the one piece of
+     chrome the policy corner has and this desk did not. It is created here so
+     no page needs a new element, and it is only 2px wide on screen: nothing
+     shifts if it never runs. */
+  function initScrollProgress() {
+    if (document.querySelector('.scroll-progress')) return;
+
+    var bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+
+    var ticking = false;
+
+    function paint() {
+      ticking = false;
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var y = window.pageYOffset || doc.scrollTop || 0;
+      var ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      bar.classList.toggle('is-live', y > 8);
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(paint);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    paint();
+  }
+
   function initAll() {
     try {
       initReveal();
@@ -393,6 +428,7 @@
       initSvgDraw();
       initStickyBars();
       initAutoHideFilterbar();
+      initScrollProgress();
       watchReducedMotion();
     } catch (err) {
       document.documentElement.classList.remove('js-motion');
