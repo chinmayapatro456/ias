@@ -1,3 +1,37 @@
+## The motto band dissolves into the page — no seam above the name (19 Dec 2026)
+
+Scope: `.hero-band` and its plate in `assets/css/home.css`, and the
+`home.css?v=` query in `index.html`. No markup, image, palette value, script or
+data file touched.
+
+**What changed.** The foot of the banner was faded by an overlay of page
+colour (`--bg-page`). An overlay can only ever land on one flat tone, and the
+hero paints a warm radial wash behind the band, so the band's last row was
+page-white while the row under it was warm: a hairline rule straight across the
+page where the banner met the aspirant section. The overlay is gone; the plate
+is dissolved by a mask instead, so the foot of the banner is genuinely
+transparent and there is nothing to see an edge against, in either theme.
+
+- **`home.css`** — `.hero-band::after` is deleted in both variants (phone and
+  `min-width: 768px`). `--hero-band-fade` now holds the stops: opaque through
+  the motto, then a long ease-out dissolve over the last half of the band, with
+  a later, longer set for the taller `>=768px` banner so the motto stays whole.
+  `-webkit-` and standard `mask-image` are both set.
+- **No ground under it** — `.hero-band` gives up `background:
+  var(--bg-sand-deep)`. The plate always covers the band, and a sand ground
+  left at full strength beneath a masked plate would draw the edge back.
+- **The mask is on `.hero-band picture`, not on the band** — the "LBSNAA ·
+  Mussoorie" pill is a child of the band and sits low in a phone-sized band, so
+  masking the band faded the pill out along with the artwork.
+- **`index.html`** — `home.css?v=20261219c`, so a cached copy picks up the new
+  rule.
+
+**Measured after the pass** in headless Chrome at 390x900 (light) and
+1280x800: a pixel column through the band foot shows, before the change, a
+single 21/765 step on the band's last row; after, no step above 4 per 4 px from
+the motto down into the copy. The same column in the dark theme shows no step
+either. The pill keeps its card fill at both widths.
+
 ## The theme switch is a button, not a menu (19 Dec 2026)
 
 Scope: the nav markup on the eight pages that carry it, `assets/js/theme.js`,
