@@ -1,3 +1,36 @@
+## Selects: one chevron again, in both themes (19 Dec 2026)
+
+Scope: one rule in `assets/css/refresh.css` and the `refresh.css?v=` query on
+all twelve pages. No markup, no colour, type or spacing token, no data file, no
+scoring or storage code.
+
+**The bug.** Every dropdown on the site — Exam Year, Subject, Topic, Question
+Count, Revision Set, and the paper pickers on CA Quiz, Mains PYQs and CSAT —
+drew its chevron as a background image on the `<select>`. In the dark theme the
+chevron appeared dozens of times, tiled edge to edge across the control, so the
+field read as a box of small v's instead of a dropdown.
+
+**The cause.** `base.css` draws the arrow with three longhands on `.select`:
+`background-repeat: no-repeat`, `background-position: right 0.85rem center`,
+`background-size: 16px 16px`. `refresh.css` then set the field's colour with the
+`background` *shorthand*, and a shorthand resets every one of those longhands
+along with the image. In the light theme that silently removed the arrow
+altogether; in the dark theme `:root[data-theme="dark"] .select` re-applied the
+image — its specificity beats a plain `.select` — but the repeat, position and
+size it landed on were the shorthand's defaults, so the single 16px chevron
+tiled across the whole field.
+
+**The fix.** `background: var(--bg-card)` becomes `background-color:
+var(--bg-card)`, so the longhands in `base.css` survive. Both themes now show
+one chevron, 14px in from the right edge, and light theme has the arrow back.
+
+Checked in headless Chrome at 1400x1000, light and dark, on all four pages that
+carry a `<select>`: `prelims-practice` (5), `ca-quiz` (3), `mains-pyqs` (4, in
+the filters panel) and `csat-practice` (3). Every one reports
+`background-repeat: no-repeat`, `background-size: 16px 16px`, height 45px, and
+no page errors. The Year-Wise Paper tab, the reported case, was screenshotted
+before and after.
+
 ## Smoothness pass — app-like navigation, and Home stops loading 3.5 MB (18 Dec 2026)
 
 Scope: two new files (`assets/css/smooth.css`, `assets/js/smooth.js`), one new
