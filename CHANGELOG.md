@@ -1,3 +1,54 @@
+## Two themes, dark by default — the system option is gone (19 Dec 2026)
+
+Scope: the inline theme script in all twelve pages, the `<html>` element of each,
+their `theme-color` metas, the theme menu markup on the eight pages that carry a
+nav, `assets/js/theme.js`, one block of dead CSS in `assets/css/base.css`, and
+`manifest.json`. No palette value, data file, storage key, question text or
+scoring logic touched; the `cp_theme` key is read exactly as before.
+
+**What changed.** The switch had three states — system, light, dark — with no
+saved value meaning "follow the device". That third state is deleted. There are
+now two themes and dark is the default: a visitor with nothing saved opens the
+warm near-black whatever their phone or laptop is set to, and only an explicit
+pick of Light moves them to ivory.
+
+- **The inline head script** no longer calls `matchMedia`. It reads `cp_theme`,
+  resolves anything that is not `'light'` to dark, writes `data-theme` on the
+  `<html>` element and sets `color-scheme` to match. Dark is now also static in
+  the markup — every page ships `<html lang="en" data-theme="dark">` — so the
+  first frame is dark even before the script runs, and with JavaScript off.
+- **`theme.js`** keeps two modes, `['dark', 'light']`, with `DEFAULT = 'dark'`.
+  `resolve()`, the `matchMedia` handle, the `prefers-color-scheme` change
+  listener and the `data-theme-mode` attribute are all removed: the trigger now
+  wears the moon on light and the sun on dark, straight off `data-theme`, and
+  there is no third glyph to account for.
+- **The menu** lost its System row. It is two options now, Dark first (checked
+  by default) then Light.
+- **`theme-color`** is one plain meta per page, `#16130F` to start, rewritten by
+  the script to the canvas of whichever theme is showing. The second meta,
+  scoped to `media="(prefers-color-scheme: dark)"`, is deleted — that was the
+  last place the device preference could reach the page, and it is also why an
+  OS in dark mode painted dark browser chrome above a light page.
+- **`base.css`** drops the `.theme-icon-auto` rules and the two
+  `[data-theme-mode="system"]` selectors that drove them.
+- **`manifest.json`** `theme_color` goes from `#FAF8F5` to `#16130F`, matching
+  the default canvas for the installed-app splash.
+
+**Measured after the pass** in headless Chrome, `prefers-color-scheme` emulated
+to **light** and to **dark**, on `index`, `csat-practice`, `prelims-practice`
+and `cube`:
+
+- Nothing saved, OS light → `data-theme="dark"`, canvas `rgb(22, 19, 15)`, text
+  `rgb(246, 241, 233)`, `color-scheme` dark, one meta reading `#16130F`, menu
+  `dark:true, light:false`.
+- Nothing saved, OS dark → identical. The device preference changes nothing.
+- Click Light → `data-theme="light"`, `cp_theme="light"`, meta `#FAF8F5`, menu
+  `light:true`; reload keeps light with canvas `rgb(250, 248, 245)`.
+- Click Dark → back to dark and `cp_theme="dark"`; reload keeps dark.
+- No page carries a `theme-color` meta with a `media` attribute, no
+  `data-theme-mode` attribute, no `.theme-icon-auto` element, and no option
+  with `data-theme-set="system"`.
+
 ## CSAT's maths hand-off takes the highlighted companion strip (19 Dec 2026)
 
 Scope: `csat-practice/index.html` (one class on the `<aside>`, one class on its

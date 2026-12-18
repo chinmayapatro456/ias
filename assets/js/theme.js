@@ -1,14 +1,17 @@
 /* ==========================================================================
    Theme switch — Chinmaya Patro UPSC Study Desk
-   Three states, one button:
+   Two themes, one button:
 
-     system  follow the device (the default when nothing is saved)
-     light   always ivory
-     dark    always the warm near-black
+     dark    the warm near-black (the default when nothing is saved)
+     light   ivory paper
+
+   There is no "system" mode: the device preference is never read, so a phone
+   or laptop set to light still opens the desk dark, and the only thing that
+   changes the theme is the visitor picking the other one from the menu.
 
    The saved choice lives in 'cp_theme' as 'light' or 'dark'. No key means
-   "system", which is also what an older visit (before this menu existed)
-   looks like, so the key stays readable by every version of the site and no
+   dark, which is also what an older visit (before this menu existed) looks
+   like, so the key stays readable by every version of the site and no
    progress key is touched.
 
    The resolved theme is applied before first paint by a small inline script
@@ -20,19 +23,12 @@
 
   var FALLBACK_KEY = 'cp_theme';
   var META = { light: '#FAF8F5', dark: '#16130F' };
-  var MODES = ['system', 'light', 'dark'];
+  var MODES = ['dark', 'light'];
+  var DEFAULT = 'dark';
   var LABEL = {
-    system: 'Colour theme: system, following your device',
     light: 'Colour theme: light',
     dark: 'Colour theme: dark'
   };
-
-  var media = null;
-  try {
-    media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  } catch (e) {
-    media = null;
-  }
 
   function key() {
     return (window.StudyStorage && window.StudyStorage.KEYS && window.StudyStorage.KEYS.theme) ||
@@ -41,38 +37,29 @@
 
   function readMode() {
     try {
-      var saved = window.localStorage.getItem(key());
-      return saved === 'light' || saved === 'dark' ? saved : 'system';
+      return window.localStorage.getItem(key()) === 'light' ? 'light' : DEFAULT;
     } catch (e) {
-      return 'system';
+      return DEFAULT;
     }
   }
 
   function writeMode(mode) {
     try {
-      if (mode === 'light' || mode === 'dark') window.localStorage.setItem(key(), mode);
-      else window.localStorage.removeItem(key());
+      window.localStorage.setItem(key(), mode);
     } catch (e) {
       /* Private mode / storage full: the theme still applies for this page */
     }
   }
 
-  function resolve(mode) {
-    if (mode === 'light' || mode === 'dark') return mode;
-    return media && media.matches ? 'dark' : 'light';
-  }
-
-  function syncControls(mode, theme) {
+  function syncControls(mode) {
     var root = document.documentElement;
 
-    /* The trigger shows the mode, not the resolved theme: in "system" it wears
-       the half-sun glyph so the third state is visible without opening it. */
-    root.setAttribute('data-theme-mode', mode);
+    root.setAttribute('data-theme', mode);
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-theme-toggle]'), function (btn) {
       btn.setAttribute('aria-label', LABEL[mode] + '. Opens the theme menu.');
       btn.setAttribute('title', LABEL[mode]);
-      btn.setAttribute('data-resolved', theme);
+      btn.setAttribute('data-resolved', mode);
     });
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set]'), function (option) {
@@ -82,26 +69,23 @@
 
   function applyTheme(mode, persist) {
     var root = document.documentElement;
-    var theme = resolve(mode);
 
-    if (theme === 'dark') root.setAttribute('data-theme', 'dark');
-    else root.removeAttribute('data-theme');
+    if (mode !== 'light') mode = DEFAULT;
 
-    root.style.colorScheme = theme;
+    root.setAttribute('data-theme', mode);
+    root.style.colorScheme = mode;
 
-    /* Every page carries two theme-color metas — one plain, one scoped to
-       prefers-color-scheme: dark. Once a theme is resolved both are set to
-       that theme's canvas colour, so the browser chrome follows the page even
-       when the OS preference points the other way. */
+    /* The single theme-color meta is rewritten to the canvas of the theme
+       showing, so the browser chrome always matches the page. */
     Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (meta) {
-      meta.setAttribute('content', META[theme] || META.light);
+      meta.setAttribute('content', META[mode] || META[DEFAULT]);
     });
 
-    syncControls(mode, theme);
+    syncControls(mode);
     if (persist) writeMode(mode);
 
     try {
-      document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: theme, mode: mode } }));
+      document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: mode, mode: mode } }));
     } catch (e) {
       /* Older browsers: no CustomEvent constructor */
     }
@@ -195,22 +179,11 @@
   }
 
   function init() {
-    var mode = readMode();
-
     /* The inline head script may already have painted the right theme; this
-       call only re-syncs the controls and the metas. */
-    applyTheme(mode, false);
+       call only re-syncs the controls and the meta. */
+    applyTheme(readMode(), false);
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-theme-switch]'), initMenu);
-
-    /* Follow the device while the visitor has not pinned a theme */
-    if (media) {
-      var onChange = function () {
-        if (readMode() === 'system') applyTheme('system', false);
-      };
-      if (media.addEventListener) media.addEventListener('change', onChange);
-      else if (media.addListener) media.addListener(onChange);
-    }
 
     /* Keep two open tabs in step */
     window.addEventListener('storage', function (event) {
@@ -224,10 +197,10 @@
       return readMode();
     },
     current: function () {
-      return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     },
     set: function (mode) {
-      applyTheme(MODES.indexOf(mode) === -1 ? 'system' : mode, true);
+      applyTheme(mode, true);
     }
   };
 

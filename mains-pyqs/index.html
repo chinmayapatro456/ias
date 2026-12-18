@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,8 +7,7 @@
   <title>Mains — Chinmaya Patro UPSC Study Desk</title>
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="canonical" href="https://chinmayapatro456.github.io/ias/mains-pyqs/">
-  <meta name="theme-color" content="#FAF8F5">
-  <meta name="theme-color" content="#16130F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#16130F">
   <link rel="manifest" href="../manifest.json">
   <link rel="apple-touch-icon" href="../assets/img/icon-192.png">
   <meta property="og:type" content="website">
@@ -29,31 +28,24 @@
   <link rel="preload" href="../assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-    /* Apply the saved theme before first paint. Light is the default. */
-    try {
-      /* Three states: a saved 'light'/'dark' pins the theme, no saved value
-         means "follow the device". Kept readable by older versions of the
-         site, which only ever look for the string 'dark'. */
-      var saved = null;
-      try { saved = localStorage.getItem('cp_theme'); } catch (e) {}
-      var dark = saved === 'dark' ||
-        (saved !== 'light' && window.matchMedia &&
-         window.matchMedia('(prefers-color-scheme: dark)').matches);
-      document.documentElement.setAttribute('data-theme-mode',
-        (saved === 'light' || saved === 'dark') ? saved : 'system');
-      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
-      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-      /* Both metas are written from the resolved theme, so the browser chrome
-         follows the page: a light page on a dark-OS machine used to get
-         #16130F chrome above a #FAF8F5 canvas. */
-      var m = document.querySelectorAll('meta[name="theme-color"]');
-      var c = dark ? '#16130F' : '#FAF8F5';
-      for (var i = 0; i < m.length; i++) m[i].setAttribute('content', c);
-    } catch (e) {}
+    /* Apply the saved theme before first paint. Two themes, dark by default:
+       nothing saved means the warm near-black, and only an explicit 'light'
+       switches to ivory. The device preference is never consulted, so a phone
+       set to light still opens the desk dark. */
+    var saved = null;
+    try { saved = localStorage.getItem('cp_theme'); } catch (e) {}
+    var theme = saved === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+    /* One theme-color meta, rewritten to the canvas of the theme showing, so the
+       browser chrome always matches the page. */
+    var m = document.querySelectorAll('meta[name="theme-color"]');
+    var c = theme === 'dark' ? '#16130F' : '#FAF8F5';
+    for (var i = 0; i < m.length; i++) m[i].setAttribute('content', c);
   </script>
   <link rel="stylesheet" href="../assets/css/fonts.css?v=20261218b">
   <link rel="stylesheet" href="../assets/css/tokens.css?v=20261218b">
-  <link rel="stylesheet" href="../assets/css/base.css?v=20261218b">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261219a">
   <link rel="stylesheet" href="../assets/css/mains.css?v=20261215n">
   <link rel="stylesheet" href="../assets/css/refresh.css?v=20261219a">
   <link rel="stylesheet" href="../assets/css/smooth.css?v=20261218d">
@@ -119,8 +111,8 @@
             aria-haspopup="true"
             aria-expanded="false"
             aria-controls="theme-menu"
-            aria-label="Colour theme: system, following your device. Opens the theme menu."
-            title="Colour theme: system, following your device"
+            aria-label="Colour theme: dark. Opens the theme menu."
+            title="Colour theme: dark"
           >
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
@@ -129,20 +121,13 @@
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"></path>
           </svg>
-          <svg class="theme-icon theme-icon-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="8"></circle>
-            <path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" stroke="none"></path>
-          </svg>
           </button>
           <div class="theme-menu" id="theme-menu" role="menu" aria-label="Colour theme" data-theme-menu hidden>
-            <button type="button" class="theme-option" role="menuitemradio" aria-checked="true" data-theme-set="system">
-              <span class="theme-option-text">System<span class="theme-option-hint">Follows your device</span></span>
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="true" data-theme-set="dark">
+              <span class="theme-option-text">Dark<span class="theme-option-hint">Warm near-black</span></span>
             </button>
             <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-set="light">
               <span class="theme-option-text">Light<span class="theme-option-hint">Ivory paper</span></span>
-            </button>
-            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-set="dark">
-              <span class="theme-option-text">Dark<span class="theme-option-hint">Warm near-black</span></span>
             </button>
           </div>
         </div>
@@ -341,7 +326,7 @@
 
   <script src="../data/mains-data.js?v=20261218b" defer></script>
   <script src="../assets/js/storage.js?v=20261218b" defer></script>
-  <script src="../assets/js/theme.js?v=20261218b" defer></script>
+  <script src="../assets/js/theme.js?v=20261219a" defer></script>
   <script src="../assets/js/nav.js?v=20261218b" defer></script>
   <script src="../assets/js/smooth.js?v=20261218d" defer></script>
   <script src="../assets/js/motion.js?v=20261218b" defer></script>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,28 +8,24 @@
   <link rel="stylesheet" href="../assets/css/refresh.css?v=20261219a">
   <link rel="stylesheet" href="../assets/css/smooth.css?v=20261218d">
 <link rel="stylesheet" href="../assets/css/print.css?v=20261218b" media="print">
-<meta name="theme-color" content="#FAF8F5">
-<meta name="theme-color" content="#16130F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#16130F">
 <link rel="stylesheet" href="../assets/css/tokens.css?v=20261218b">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <script>
-  /* Apply the saved theme before first paint, exactly as every other page does. */
-  try {
-    /* Three states: a saved 'light'/'dark' pins the theme, nothing saved
-       means "follow the device" — same rule as the rest of the site. */
-    var saved = null;
-    try { saved = localStorage.getItem('cp_theme'); } catch (e2) {}
-    var dark = saved === 'dark' ||
-      (saved !== 'light' && window.matchMedia &&
-       window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.setAttribute('data-theme-mode',
-      (saved === 'light' || saved === 'dark') ? saved : 'system');
-    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
-    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-    var m = document.querySelectorAll('meta[name="theme-color"]');
-    var c = dark ? '#16130F' : '#FAF8F5';
-    for (var i = 0; i < m.length; i++) m[i].setAttribute('content', c);
-  } catch (e) {}
+  /* Apply the saved theme before first paint. Two themes, dark by default:
+     nothing saved means the warm near-black, and only an explicit 'light'
+     switches to ivory. The device preference is never consulted, so a phone
+     set to light still opens the desk dark. */
+  var saved = null;
+  try { saved = localStorage.getItem('cp_theme'); } catch (e) {}
+  var theme = saved === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
+  /* One theme-color meta, rewritten to the canvas of the theme showing, so the
+     browser chrome always matches the page. */
+  var m = document.querySelectorAll('meta[name="theme-color"]');
+  var c = theme === 'dark' ? '#16130F' : '#FAF8F5';
+  for (var i = 0; i < m.length; i++) m[i].setAttribute('content', c);
 </script>
 <style>
   /* The cube speaks the site's tokens instead of carrying a second palette.

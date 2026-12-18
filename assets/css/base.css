@@ -558,21 +558,8 @@ body {
   display: block;
 }
 
-/* Three-state switch: the trigger shows the *mode*. In "system" it wears a
-   half-filled disc, so the third state is visible before the menu opens. */
-.theme-icon-auto {
-  display: none;
-}
-
-:root[data-theme-mode="system"] .theme-icon-auto {
-  display: block;
-}
-
-:root[data-theme-mode="system"] .theme-icon-moon,
-:root[data-theme-mode="system"] .theme-icon-sun {
-  display: none;
-}
-
+/* Two themes, so the trigger shows the resolved one: the moon on dark (the
+   default), the sun on light. There is no third "system" glyph. */
 .theme-switch {
   position: relative;
   display: inline-flex;
