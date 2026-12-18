@@ -297,14 +297,23 @@ body.page-about {
   min-width: 0;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: #fff;
+  /* Label colour comes from the fill's own pair token: in dark mode the
+     fills lift, so white here used to fall to 2.9:1 */
+  color: var(--ink-on-accent);
   white-space: nowrap;
   overflow: hidden;
   transition: flex-grow var(--dur-3) var(--ease-out);
 }
 
-.marks-seg--mains { background: var(--st-mains-solid); }
-.marks-seg--interview { background: var(--st-optional-solid); }
+.marks-seg--mains {
+  background: var(--st-mains-solid);
+  color: var(--st-mains-on-solid);
+}
+
+.marks-seg--interview {
+  background: var(--st-optional-solid);
+  color: var(--st-optional-on-solid);
+}
 
 .marks-legend {
   display: flex;
@@ -776,7 +785,9 @@ body.page-about {
   justify-content: center;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: #fff;
+  /* The fill is set inline per segment from a --chart-*-bg token; its label
+     follows the matching --chart-*-fg pair so it flips with the theme. */
+  color: var(--seg-fg, var(--ink-on-accent));
   overflow: hidden;
   white-space: nowrap;
 }

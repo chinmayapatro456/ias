@@ -198,6 +198,9 @@
 .neg-toggle {
   display: inline-flex;
   align-items: center;
+  /* The label is the touch target: a 44px row means the 22px box is easy to
+     hit on a phone without inflating the control itself. */
+  min-height: 44px;
   gap: var(--space-2);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
@@ -206,8 +209,8 @@
 }
 
 .neg-toggle input {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   accent-color: var(--accent);
   flex-shrink: 0;
 }
@@ -1215,9 +1218,9 @@
 }
 
 .option-btn.is-correct .option-key {
-  background-color: var(--success-ink);
-  border-color: var(--success-ink);
-  color: #fff;
+  background-color: var(--success-solid);
+  border-color: var(--success-solid);
+  color: var(--success-on-solid);
 }
 
 .option-btn.is-wrong {
@@ -1226,9 +1229,9 @@
 }
 
 .option-btn.is-wrong .option-key {
-  background-color: var(--danger-ink);
-  border-color: var(--danger-ink);
-  color: #fff;
+  background-color: var(--danger-solid);
+  border-color: var(--danger-solid);
+  color: var(--danger-on-solid);
 }
 
 .q-feedback {

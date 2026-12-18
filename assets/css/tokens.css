@@ -64,6 +64,27 @@
   --sage-border: #C9DCCD;
   --sage-ink: #2C5541;         /* >= 4.5:1 contrast on sage-bg and white */
 
+  /* Solid fills that carry a label. The fill and its label are always a pair:
+     dark mode lifts these fills so they stay visible on near-black, and white
+     text on a lifted fill drops to 1.7:1. Anything painted with a *-solid
+     token therefore takes its text from the matching *-on-solid token. */
+  --sage-solid: #2C5541;
+  --sage-on-solid: #FFFFFF;
+  --ink-muted-solid: #6B6A64;
+  --ink-muted-on-solid: #FFFFFF;
+
+  /* Chart series — same idea, one letter per series. Used by the About page
+     service bar and any bar that carries its value inside the bar. */
+  --chart-a-bg: #3A444C;  --chart-a-fg: #FFFFFF;   /* 9.6:1 */
+  --chart-b-bg: #2F5F8A;  --chart-b-fg: #FFFFFF;   /* 6.6:1 */
+  --chart-c-bg: #B8563A;  --chart-c-fg: #FFFFFF;   /* 4.7:1 */
+  --chart-d-bg: #2C5541;  --chart-d-fg: #FFFFFF;   /* 9.1:1 */
+  --chart-e-bg: #6B6A64;  --chart-e-fg: #FFFFFF;   /* 5.1:1 */
+
+  /* Tooltips read as ink on paper, never as paper on ink */
+  --tooltip-bg: #141413;
+  --tooltip-ink: #FFFFFF;
+
   /* Data visualisation — muted slate so charts sit under the terracotta accent */
 
   /* Palette — Geography / Optional (sky job) */
@@ -75,10 +96,14 @@
   --success-bg: #EBF4EE;
   --success-border: #BBDAC5;
   --success-ink: #22543D;
+  --success-solid: #22543D;
+  --success-on-solid: #FFFFFF;
 
   --danger-bg: #FCEEEB;
   --danger-border: #F0C2B9;
   --danger-ink: #9E2F23;
+  --danger-solid: #9E2F23;
+  --danger-on-solid: #FFFFFF;
 
   --warning-bg: #FBF4E4;
   --warning-border: #E8D2A0;
@@ -361,6 +386,23 @@ body.page-optional {
   --sage-border: rgba(159, 208, 178, 0.28);
   --sage-ink: #A2D3B5;
 
+  /* Solid fills that carry a label — lifted, so the label flips to deep ink */
+  --sage-solid: #A2D3B5;
+  --sage-on-solid: #0E1A14;
+  --ink-muted-solid: #A79C8D;
+  --ink-muted-on-solid: #14110D;
+
+  /* Chart series — lifted fills, deep labels */
+  --chart-a-bg: #7C8B98;  --chart-a-fg: #12161A;   /* 5.7:1 */
+  --chart-b-bg: #6E9BC4;  --chart-b-fg: #101820;   /* 6.2:1 */
+  --chart-c-bg: #B75C3D;  --chart-c-fg: #FFFFFF;   /* 4.55:1 */
+  --chart-d-bg: #A2D3B5;  --chart-d-fg: #0E1A14;   /* 10.9:1 */
+  --chart-e-bg: #A79C8D;  --chart-e-fg: #14110D;   /* 7.9:1 */
+
+  /* Tooltips stay a step off the canvas instead of becoming a white slab */
+  --tooltip-bg: #2E2822;
+  --tooltip-ink: #F6F1E9;
+
   /* Geography / Optional */
   --sky-bg: #18222C;
   --sky-border: rgba(169, 199, 230, 0.26);
@@ -372,9 +414,13 @@ body.page-optional {
   --success-bg: #16241C;
   --success-border: rgba(162, 211, 181, 0.28);
   --success-ink: #A2D3B5;
+  --success-solid: #A2D3B5;
+  --success-on-solid: #0E1A14;
   --danger-bg: #2A1A17;
   --danger-border: rgba(240, 160, 140, 0.30);
   --danger-ink: #F2A793;
+  --danger-solid: #F2A793;
+  --danger-on-solid: #2A1210;
   --warning-bg: #2A2114;
   --warning-border: rgba(232, 210, 160, 0.28);
   --warning-ink: #EFCE92;

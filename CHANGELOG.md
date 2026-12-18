@@ -1,3 +1,52 @@
+## Visual pass — a three-state theme, paired fills, and controls you can hit (18 Dec 2026)
+
+Scope: `assets/css/tokens.css`, `assets/css/base.css`, `assets/css/about.css`,
+`assets/css/prelims.css`, `assets/css/syllabus.css`, `assets/css/optional.css`,
+`assets/js/theme.js`, `assets/js/nav.js`, `assets/js/about.js`, the theme
+toggle markup and head script in all twelve pages, `UI-AUDIT-2026-12-18.md`
+(new), this file, and the cache stamp, now `20261218a`. No data file, no
+storage key, no question text, no syllabus text, no epigram and no hero image
+changed. The cube page's markup is untouched; it only inherits the new theme
+resolution in its head script.
+
+Findings and measurements are in `UI-AUDIT-2026-12-18.md`; this entry is the
+list of changes and the reason for each.
+
+- **Dark theme is no longer a trap for white text.** Six pairs failed AA and
+  four more failed in states a crawler does not reach — all of them white text
+  on a fill that lifts to a pale colour in dark mode (worst: 1.08:1, the
+  Optional map tooltip). The fix is a pair per fill (`--sage-solid` /
+  `--sage-on-solid`, `--success-solid` / `--success-on-solid`,
+  `--danger-solid` / `--danger-on-solid`, `--ink-muted-solid` /
+  `--ink-muted-on-solid`, `--chart-a…e-bg` / `-fg`, `--tooltip-bg` /
+  `--tooltip-ink`), and every consumer now takes its label from the pair
+  instead of hard-coding `#fff`. Re-crawl: **0 failures** over 11 pages × 3
+  widths × 2 themes.
+- **The theme switch has three states and follows the device by default.**
+  `System` / `Light` / `Dark` in a small menu on the existing button: click,
+  arrow keys, Home/End, Escape, outside click and focus-out all work, and the
+  trigger wears a half-disc while it is following the device. `cp_theme` still
+  stores `light` or `dark`; no key means "system", which is exactly what an
+  older visit looks like, so nothing migrates and no progress key is touched.
+  The inline head script in each page resolves the same rule before first
+  paint, so there is still no flash of the wrong theme.
+- **Tap targets.** Footer links 20×44 → 44 tall with a negative margin so the
+  row looks identical; the theme button 40 → 44 px; the syllabus checkbox
+  20 → 24 px and the Prelims checkboxes 18 → 24 px, each inside a 44 px label
+  row. The About page's eleven focusable chart rects (20 px wide, under the
+  24 px WCAG 2.2 floor) are no longer focus stops — the same figures are in
+  the "numbers as a table" disclosure that already sat under the chart.
+- **"CA" is spelled out.** "Current Affairs" in the header strip, the drawer
+  and the footer. At 1240 px the strip still ends 62 px short of the theme
+  button, so the longer label costs nothing.
+- **Tab strips.** At ≤479 px the three Syllabus stage tabs now fit 360 px
+  (393 → 326 px of content, no clipped "Optional (Geograph…"). A strip that
+  genuinely overflows — the four Prelims tabs — fades its right edge instead
+  of cutting a word in half; the fade is a CSS mask, so it cannot swallow a tap.
+- **Button system completed.** `.btn-danger` (destructive only),
+  `.btn-icon` (square, for labelled icon buttons) and `.btn.is-loading`
+  (spinner in place of the icon, label kept for assistive tech).
+
 ## The map hand-off points at bharatmap.ai.studio (18 Dec 2026)
 
 Scope: `map/index.html`, `README.md`, this file. No other page, script, style,

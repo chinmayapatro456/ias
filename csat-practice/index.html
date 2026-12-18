@@ -31,7 +31,16 @@
   <script>
     /* Apply the saved theme before first paint. Light is the default. */
     try {
-      var dark = localStorage.getItem('cp_theme') === 'dark';
+      /* Three states: a saved 'light'/'dark' pins the theme, no saved value
+         means "follow the device". Kept readable by older versions of the
+         site, which only ever look for the string 'dark'. */
+      var saved = null;
+      try { saved = localStorage.getItem('cp_theme'); } catch (e) {}
+      var dark = saved === 'dark' ||
+        (saved !== 'light' && window.matchMedia &&
+         window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme-mode',
+        (saved === 'light' || saved === 'dark') ? saved : 'system');
       if (dark) document.documentElement.setAttribute('data-theme', 'dark');
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
       /* Both metas are written from the resolved theme, so the browser chrome
@@ -42,12 +51,12 @@
       for (var i = 0; i < m.length; i++) m[i].setAttribute('content', c);
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261216d">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261216d">
-  <link rel="stylesheet" href="../assets/css/base.css?v=20261216d">
-  <link rel="stylesheet" href="../assets/css/prelims.css?v=20261216d">
-  <link rel="stylesheet" href="../assets/css/csat.css?v=20261216d">
-  <link rel="stylesheet" href="../assets/css/print.css?v=20261216d" media="print">
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261218a">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261218a">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261218a">
+  <link rel="stylesheet" href="../assets/css/prelims.css?v=20261218a">
+  <link rel="stylesheet" href="../assets/css/csat.css?v=20261218a">
+  <link rel="stylesheet" href="../assets/css/print.css?v=20261218a" media="print">
 </head>
 <body class="page-prelims">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -73,7 +82,7 @@
           <li><a class="nav-link" href="../mains-pyqs/index.html">Mains</a></li>
           <li><a class="nav-link" href="../optional-pyqs/index.html">Optional</a></li>
           <li><a class="nav-link" href="../prelims-practice/index.html">Prelims</a></li>
-          <li><a class="nav-link" href="../ca-quiz/index.html">CA</a></li>
+          <li><a class="nav-link" href="../ca-quiz/index.html">Current Affairs</a></li>
           <li><a class="nav-link" href="./index.html" aria-current="page">CSAT</a></li>
           <li><a class="nav-link" href="../policy-blog/index.html">Policy</a></li>
           <li><a class="nav-link" href="../map/index.html">Map</a></li>
@@ -81,14 +90,17 @@
       </nav>
 
       <div class="nav-actions">
-        <button
-          type="button"
-          class="theme-toggle"
-          data-theme-toggle
-          aria-pressed="false"
-          aria-label="Switch to dark theme"
-          title="Switch to dark theme"
-        >
+        <div class="theme-switch" data-theme-switch>
+          <button
+            type="button"
+            class="theme-toggle"
+            data-theme-toggle
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="theme-menu"
+            aria-label="Colour theme: system, following your device. Opens the theme menu."
+            title="Colour theme: system, following your device"
+          >
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
           </svg>
@@ -96,7 +108,23 @@
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"></path>
           </svg>
-        </button>
+          <svg class="theme-icon theme-icon-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8"></circle>
+            <path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" stroke="none"></path>
+          </svg>
+          </button>
+          <div class="theme-menu" id="theme-menu" role="menu" aria-label="Colour theme" data-theme-menu hidden>
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="true" data-theme-set="system">
+              <span class="theme-option-text">System<span class="theme-option-hint">Follows your device</span></span>
+            </button>
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-set="light">
+              <span class="theme-option-text">Light<span class="theme-option-hint">Ivory paper</span></span>
+            </button>
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-set="dark">
+              <span class="theme-option-text">Dark<span class="theme-option-hint">Warm near-black</span></span>
+            </button>
+          </div>
+        </div>
 
         <button
           type="button"
@@ -138,7 +166,7 @@
       <li><a class="nav-link" href="../mains-pyqs/index.html">Mains</a></li>
       <li><a class="nav-link" href="../optional-pyqs/index.html">Optional</a></li>
       <li><a class="nav-link" href="../prelims-practice/index.html">Prelims</a></li>
-      <li><a class="nav-link" href="../ca-quiz/index.html">CA</a></li>
+      <li><a class="nav-link" href="../ca-quiz/index.html">Current Affairs</a></li>
       <li><a class="nav-link" href="./index.html" aria-current="page">CSAT</a></li>
       <li><a class="nav-link" href="../policy-blog/index.html">Policy</a></li>
       <li><a class="nav-link" href="../map/index.html">Map</a></li>
@@ -381,7 +409,7 @@
           <li><a href="../mains-pyqs/index.html">Mains</a></li>
           <li><a href="../optional-pyqs/index.html">Optional</a></li>
           <li><a href="../prelims-practice/index.html">Prelims</a></li>
-          <li><a href="../ca-quiz/index.html">CA</a></li>
+          <li><a href="../ca-quiz/index.html">Current Affairs</a></li>
           <li><a href="./index.html">CSAT</a></li>
           <li><a href="../policy-blog/index.html">Policy</a></li>
           <li><a href="../map/index.html">Map</a></li>
@@ -397,11 +425,11 @@
     </div>
   </footer>
 
-  <script src="../data/csat-data.js?v=20261216d" defer></script>
-  <script src="../assets/js/storage.js?v=20261216d" defer></script>
-  <script src="../assets/js/theme.js?v=20261216d" defer></script>
-  <script src="../assets/js/nav.js?v=20261216d" defer></script>
-  <script src="../assets/js/motion.js?v=20261216d" defer></script>
-  <script src="../assets/js/csat.js?v=20261216d" defer></script>
+  <script src="../data/csat-data.js?v=20261218a" defer></script>
+  <script src="../assets/js/storage.js?v=20261218a" defer></script>
+  <script src="../assets/js/theme.js?v=20261218a" defer></script>
+  <script src="../assets/js/nav.js?v=20261218a" defer></script>
+  <script src="../assets/js/motion.js?v=20261218a" defer></script>
+  <script src="../assets/js/csat.js?v=20261218a" defer></script>
 </body>
 </html>

@@ -13,7 +13,16 @@
   <script>
     /* Apply the saved theme before first paint. Light is the default. */
     try {
-      var dark = localStorage.getItem('cp_theme') === 'dark';
+      /* Three states: a saved 'light'/'dark' pins the theme, no saved value
+         means "follow the device". Kept readable by older versions of the
+         site, which only ever look for the string 'dark'. */
+      var saved = null;
+      try { saved = localStorage.getItem('cp_theme'); } catch (e) {}
+      var dark = saved === 'dark' ||
+        (saved !== 'light' && window.matchMedia &&
+         window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme-mode',
+        (saved === 'light' || saved === 'dark') ? saved : 'system');
       if (dark) document.documentElement.setAttribute('data-theme', 'dark');
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
       /* Both metas are written from the resolved theme, so the browser chrome
@@ -24,10 +33,10 @@
       for (var i = 0; i < m.length; i++) m[i].setAttribute('content', c);
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="./assets/css/fonts.css?v=20261216d">
-  <link rel="stylesheet" href="./assets/css/tokens.css?v=20261216d">
-  <link rel="stylesheet" href="./assets/css/base.css?v=20261216d">
-  <link rel="stylesheet" href="./assets/css/print.css?v=20261216d" media="print">
+  <link rel="stylesheet" href="./assets/css/fonts.css?v=20261218a">
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=20261218a">
+  <link rel="stylesheet" href="./assets/css/base.css?v=20261218a">
+  <link rel="stylesheet" href="./assets/css/print.css?v=20261218a" media="print">
   <style>
     /* The only page-local rule left: the India-outline watermark. Everything
        else on this page now comes from assets/css/base.css, so the 404 cannot
@@ -93,7 +102,7 @@
         <a class="nf-btn nf-btn--secondary" data-root-link="optional-pyqs/index.html" href="./optional-pyqs/index.html">Optional</a>
         <a class="nf-btn nf-btn--secondary" data-root-link="prelims-practice/index.html" href="./prelims-practice/index.html">Prelims practice</a>
         <a class="nf-btn nf-btn--secondary" data-root-link="csat-practice/index.html" href="./csat-practice/index.html">CSAT practice</a>
-        <a class="nf-btn nf-btn--secondary" data-root-link="ca-quiz/index.html" href="./ca-quiz/index.html">CA</a>
+        <a class="nf-btn nf-btn--secondary" data-root-link="ca-quiz/index.html" href="./ca-quiz/index.html">Current Affairs</a>
       </div>
     </section>
   </main>

@@ -585,8 +585,9 @@
   z-index: 3;
   padding: 0.25rem 0.5rem;
   border-radius: 6px;
-  background: var(--ink-primary);
-  color: #fff;
+  /* ink-primary turns near-white in dark mode; the tooltip keeps its own pair */
+  background: var(--tooltip-bg);
+  color: var(--tooltip-ink);
   font-family: var(--font-sans);
   font-size: var(--text-2xs);
   font-weight: 600;
