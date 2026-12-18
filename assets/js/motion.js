@@ -47,7 +47,9 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+      /* -10% bottom margin: a block starts revealing just before it is fully
+         in view, so it never sits faint at the fold. */
+      { threshold: 0.01, rootMargin: '0px 0px -10% 0px' }
     );
 
     nodes.forEach(function (el) {
@@ -112,7 +114,9 @@
       return;
     }
 
-    var duration = 700;
+    /* Capped at 300ms: a count-up is a flourish, not a readout. Anything
+       longer leaves a wrong number legible on a factual statistic. */
+    var duration = 300;
     var startTime = null;
 
     function tick(now) {

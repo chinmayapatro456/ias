@@ -296,7 +296,9 @@
   --dur-fast: var(--dur-1);
   --dur-med: var(--dur-2);
   --dur-slow: var(--dur-3);
-  --dur-reveal: var(--dur-3);
+  /* Reveals sit in the 200-300ms band: long enough to read as motion, short
+     enough that a section is never caught half-faded while scrolling. */
+  --dur-reveal: 240ms;
 
   /* Z-Index Layers */
   --z-sticky: 20;

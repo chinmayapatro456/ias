@@ -1,3 +1,74 @@
+## Visual pass 2 — one button, one badge, no clipped corners (18 Dec 2026)
+
+Scope: `assets/css/{tokens,base,home,about,syllabus,mains,optional,prelims}.css`,
+`assets/js/{motion,home,prelims,csat,ca-quiz,optional}.js`, and the markup of
+every page (nav markers, companion strips, quiz controls, tab labels). No data
+file, no storage key, no question text and no scoring logic changed; the cube's
+content and the hero plate are untouched, as before. Cache stamp `20261218b`.
+
+Worked from the second brief (`code.md`). Measured after the pass: **0 contrast
+failures** over 11 pages × 3 widths × 2 themes, **no horizontal scroll** at 390px
+on any page, **no console errors**, and every flow below exercised end to end.
+
+**Global**
+- Reveals are 240ms (was 320) and fire at `-10%` bottom margin, so a section is
+  never caught half-faded at the fold. Stagger is capped at 120ms in CSS
+  (`min(var(--rd), 120ms)`), so no child waits behind a long chain of delays.
+- Count-ups are capped at 300ms (was 700): a factual statistic never shows a
+  wrong intermediate number long enough to read.
+- One primary button everywhere: the terracotta gradient, inset highlight and
+  deep shadow are gone, leaving a flat fill, crisp border and a 1px hover lift
+  on Optional, Prelims, CSAT, CA, Mains and Home alike.
+- Every `<select>` gets `appearance: none`, a 16px inline chevron 14px from the
+  right edge and matching `padding-right`, in both themes.
+- The coloured top stripe on the home inventory cards, the home stage cards, the
+  About stage cards and the Syllabus paper rings is now an **inset box-shadow**
+  instead of an absolutely positioned bar: a 4px bar cannot follow a 14px
+  corner, which is what left the notch at each end.
+- Counter pills read neutral grey while they are zero (`data-zero` set by the
+  page scripts); red/amber now means "there is something to clear", green means
+  progress. Applies to Prelims, CA, CSAT and Optional.
+- Policy and Map carry a small outbound `↗` in the nav (they hand off to their
+  own sites), and Optional, CA and CSAT share one `.companion-strip` pattern.
+
+**Page by page**
+- **Home** — the streak is no longer printed twice on the Prelims inventory card;
+  hero secondary links are underlined at rest with more room between them; the
+  portrait gets a warm matte (multiply wash + slight desaturation) so the cool
+  studio backdrop sits in the ivory palette; the LBSNAA pill is aligned to the
+  page container instead of the image corner; the timeline connector stops at
+  the Interview dot and the step reads "275 marks"; each stage badge takes its
+  own card's colour (terracotta / slate / blue); the Tropic of Cancer labels
+  carry a 6px halo and Kanyakumari matches the other city labels; the cube face
+  chips get room around "Environment".
+- **About** — the watermark pin is anchored to the heading block (top-aligned,
+  a step inside the container edge) instead of floating mid-header.
+- **Syllabus** — the status filters and the expand/collapse actions sit in one
+  left-aligned cluster with a hairline between them, and Expand/Collapse are
+  text buttons; the header progress reads as one line (count + quiet percent);
+  the sticky bar is 96% opaque with a stronger blur so dark buttons cannot
+  smear through it.
+- **Mains** — question cards are flex columns with `margin-top: auto` on the
+  action row, so buttons line up across a two-column row whatever the question
+  length; the keyword field gets the spare width and a shorter placeholder; the
+  redundant "Hide filters" button is gone (the Filters toggle already does it).
+- **Optional** — the topic-frequency chart gains a column caption
+  ("1986–2026 trend") over the sparklines, and Notes carries the same outbound
+  marker as Solutions.
+- **Prelims** — the Answer Key note is full container width; the quiz view has a
+  `scroll-margin-top` so the note cannot peek under the sticky nav; Exit is
+  separated from Submit by a border and air (and turns danger-red on hover);
+  Clear answer is a bordered pill like Flag and Bookmark; the flag is a drawn
+  SVG icon whose label still updates; the palette's "current" cell is a single
+  ring rather than a ring inside a gap inside a halo.
+- **Current Affairs** — the compilations card moved out of the header and became
+  a compact strip below the setup card, so Full paper / Subject drill / Random
+  drill are above the fold; the Marking note now matches the card width.
+
+**Not done, on purpose** — the sibling sites named in the brief (Policy Corner
+at `/policy/`, BharatMap Pro) live in other repositories, so their contrast and
+badge work is out of scope for this one.
+
 ## Visual pass — a three-state theme, paired fills, and controls you can hit (18 Dec 2026)
 
 Scope: `assets/css/tokens.css`, `assets/css/base.css`, `assets/css/about.css`,
