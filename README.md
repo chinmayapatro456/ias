@@ -16,6 +16,32 @@ A static, distraction-free personal study workspace for UPSC Civil Services prep
 - **Policy (`policy-blog/`)** — The study desk’s first outbound section. Tapping it in the nav, the mobile drawer or the footer opens a small hand-off page that redirects to my separate policy writing site at <https://chinmayapatro456.github.io/policy/>. The page carries a manual button and a way back, so it still works when a browser blocks the automatic redirect.
 - **Map (`map/`)** — The study desk's second outbound section. Tapping it in the nav, the mobile drawer or the footer opens a hand-off page that redirects to my separate interactive atlas of India at <https://bharatmap.ai.studio/explore> — 36 states and union territories, district drill-down, rivers, capitals and revision notes. The page carries a manual button and a way back, so it still works when a browser blocks the automatic redirect.
 
+## Smoothness
+
+The desk is a set of separate HTML files, but it moves like one app:
+
+- **Cross-document View Transitions** (`assets/css/smooth.css`) — the page body
+  cross-fades and rises while the header is snapshotted on its own and holds
+  still, so a section change reads as new content in the same shell rather than
+  as a white flash and a fresh page.
+- **Prefetch** — every content page carries a `<script type="speculationrules">`
+  block, so the page under the pointer or finger is fetched at `moderate`
+  eagerness before the tap lands. Browsers without the Speculation Rules API
+  fall back to `<link rel="prefetch">` on `pointerover` / `touchstart` /
+  `focusin` (capped at 16 per page, skipped under Save-Data). External links,
+  `target="_blank"` and anything marked `data-no-prefetch` are never prefetched;
+  the two redirect stubs and `404.html` carry no rules at all.
+- **Navigation progress bar** (`assets/js/smooth.js`) — a 2 px line at the top
+  edge on the same tick as the tap, finishing on the next page's `pageshow`.
+- **Mobile drawer** — drag to close, with the panel following the finger, and a
+  24 ms cascade as the rows arrive.
+- **Stability** — `scrollbar-gutter: stable`, `scroll-margin-top` on `:target`,
+  and one IntersectionObserver on a sentinel for the header shadow (never a
+  scroll listener). Every animation is off under `prefers-reduced-motion`.
+
+Home reads its four desk totals from `data/desk-counts.js` (about 1 KB) instead
+of loading the question banks; see the table below.
+
 ## Updating Data Later
 
 All content lives in `/data/` as plain browser globals—you never need to edit HTML, CSS, or page JS to add new questions or years:
@@ -26,6 +52,7 @@ All content lives in `/data/` as plain browser globals—you never need to edit 
 | `data/mains-data.js` | `window.PYQ_METADATA`, `window.UPSC_MAINS_PYQS` | Mains (2013–2026) |
 | `data/optional-data.js` | `window.PYQ_DATA` | Geography Optional (1986–2026) & topic order |
 | `data/prelims-data.js` | `window.PRELIMS_DATA` | Prelims MCQ bank, 1995–2026 (3,976 questions; `incomplete` hidden; `no_key` & `source_marks_cancelled` unscored) |
+| `data/desk-counts.js` | `window.DESK_COUNTS` | Precomputed Home totals — regenerate with `node scripts/build-desk-counts.js` after any data change |
 | `data/about-data.js` | `window.ABOUT_DATA` | Cut-off series (2015–2025), category cut-offs, year-wise vacancies and the CSE 2025 service split for the About page |
 | `data/csat-data.js` | `window.CSAT_DATA` | CSAT Paper II bank, 2011–2026 (1,270 questions, figures in `assets/img/csat/`; no-key items unscored) |
 | `data/ca-quiz-data.js` | `window.CA_QUIZ_DATA` | Current-affairs banks — Monthly Editorial Quiz, Current Affairs MCQ, Daily MCQs and INSIGHTS quiz, May–October 2026 (28 papers, 4,720 questions, answer keys only, no explanations) |
@@ -44,7 +71,7 @@ Then open <http://localhost:8000/>. Opening the HTML files straight from the fil
 
 - Hosted on **GitHub Pages** from the `main` branch, repository root, no build step. Pushing to `main` redeploys within a minute or two.
 - `404.html` is served automatically for any missing path (`custom_404` is enabled on the Pages site). Its links are rewritten at runtime so they keep working from deep URLs.
-- Cache-busting: every stylesheet and script is loaded with `?v=<stamp>` (`20261216c`). Bump that stamp in the HTML files whenever you change a CSS or JS file so returning visitors do not get a stale copy.
+- Cache-busting: every stylesheet and script is loaded with `?v=<stamp>` (`20261218d` on the smoothness layer; older assets keep their own stamp). Bump that stamp in the HTML files whenever you change a CSS or JS file so returning visitors do not get a stale copy.
 - `manifest.webmanifest` plus `assets/img/icon-192.png` / `icon-512.png` let Android Chrome (and desktop Chrome/Edge) install the desk as a standalone app from the browser menu. The icons are rasterised from `assets/img/favicon.svg`.
 - Fonts are self-hosted in `assets/fonts/` (Inter and Newsreader, SIL Open Font License 1.1) and are declared in `assets/css/fonts.css`; there are no third-party requests anywhere on the site.
 

@@ -1,0 +1,268 @@
+/* ==========================================================================
+   Smoothness layer — Chinmaya Patro UPSC Study Desk
+   Loaded on every page, after base.css / refresh.css. Nothing here changes
+   the look of the desk; it changes how it feels to move around it.
+
+   1. Cross-document View Transitions — the header holds still like an app
+      shell while the page body fades and rises, instead of a white flash.
+   2. Navigation progress bar — instant feedback on every tap, even before
+      the next page has painted.
+   3. Press states — controls settle under the finger on touch screens.
+   4. Sticky header condensation — a hairline shadow appears once you scroll.
+   5. Drawer drag — the mobile menu follows the finger and can be flicked shut.
+   6. Layout-shift guards — no sideways jump between a short page and a long one.
+
+   Everything degrades to the previous behaviour when a feature is missing,
+   and every animation is off under prefers-reduced-motion.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Cross-document View Transitions
+   Chrome/Edge 126+, Safari 18.2+. Elsewhere the pages behave exactly as
+   before — this block simply does nothing.
+   -------------------------------------------------------------------------- */
+@view-transition {
+  navigation: auto;
+}
+
+/* The header is the app shell: named, so it is snapshotted on its own and
+   does not fade with the page. It looks identical across pages, so holding it
+   still reads as "the same app, new content" rather than "a new website". */
+header.site-nav {
+  view-transition-name: site-nav;
+}
+
+/* No animation on the shell: identical on both sides, so any animation would
+   only be a flicker. The active-link underline swaps instantly, like a tab. */
+::view-transition-old(site-nav),
+::view-transition-new(site-nav) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* The page body crossfades with a short upward drift. Kept to opacity and
+   transform so it runs on the compositor. */
+::view-transition-old(root) {
+  animation: vt-page-out 140ms var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-page-in 240ms var(--ease-out) both;
+}
+
+@keyframes vt-page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Back/forward gets the same treatment but quicker: a return should feel
+   like undoing, not like loading. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Navigation progress bar
+   Injected by assets/js/smooth.js. Two pixels at the very top edge, above the
+   sticky header, gone the moment the next page takes over.
+   -------------------------------------------------------------------------- */
+.nav-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: calc(var(--z-modal) + 10);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
+
+.nav-progress.is-active {
+  opacity: 1;
+}
+
+.nav-progress-bar {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-hover) 60%, var(--accent-cta) 100%);
+  box-shadow: 0 0 8px -2px var(--accent);
+}
+
+.nav-progress.is-finishing .nav-progress-bar {
+  transform: scaleX(1);
+  transition: transform 160ms var(--ease-out);
+}
+
+/* The page already carries a 2 px scroll hairline (refresh.css, painted by
+   motion.js). It sits at z-index 60, i.e. underneath the sticky header, so it
+   was never actually visible on a page with a nav. Lift it to the same layer as
+   the navigation bar, and stand it down while a navigation bar is running so
+   the two never paint over each other. */
+.scroll-progress {
+  z-index: calc(var(--z-modal) + 10);
+}
+
+html.is-navigating .scroll-progress {
+  opacity: 0;
+  transition: opacity 120ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Press states on touch
+   A finger needs an answer inside ~100 ms. Cards and rows already settle via
+   .pressable / .btn; this extends the same feel to links and chips.
+   -------------------------------------------------------------------------- */
+@media (hover: none) {
+  .nav-link,
+  .chip,
+  .tab,
+  .toc-link,
+  .footer-link,
+  .q-palette button,
+  .option-btn {
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 120ms var(--ease-out), background-color 120ms linear;
+  }
+
+  .nav-link:active,
+  .chip:active,
+  .tab:active,
+  .toc-link:active,
+  .footer-link:active,
+  .q-palette button:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link:active,
+  .chip:active,
+  .tab:active,
+  .toc-link:active,
+  .footer-link:active,
+  .q-palette button:active {
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Sticky header condensation
+   .is-scrolled is set by smooth.js from a sentinel, never from a scroll
+   listener, so nothing runs per frame.
+   -------------------------------------------------------------------------- */
+.site-nav {
+  transition: box-shadow var(--dur-med) var(--ease-out), background-color var(--dur-med) linear;
+}
+
+.site-nav.is-scrolled {
+  box-shadow: var(--shadow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   5. Mobile drawer: drag to close
+   nav.js owns open/close. smooth.js only writes an inline translateX while a
+   finger is down, and clears it on release.
+   -------------------------------------------------------------------------- */
+.nav-drawer.is-dragging {
+  transition: none;
+  will-change: transform;
+}
+
+.nav-drawer.is-dragging + .nav-backdrop,
+.nav-backdrop.is-dragging {
+  transition: none;
+}
+
+/* The rows arrive one after another, 24 ms apart — the small cascade every
+   app menu uses to say "this panel just came from somewhere". */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-drawer.is-open .nav-drawer-list > li {
+    animation: drawer-row-in 260ms var(--ease-out) both;
+  }
+
+  .nav-drawer.is-open .nav-drawer-list > li:nth-child(1) { animation-delay: 20ms; }
+  .nav-drawer.is-open .nav-drawer-list > li:nth-child(2) { animation-delay: 44ms; }
+  .nav-drawer.is-open .nav-drawer-list > li:nth-child(3) { animation-delay: 68ms; }
+  .nav-drawer.is-open .nav-drawer-list > li:nth-child(4) { animation-delay: 92ms; }
+  .nav-drawer.is-open .nav-drawer-list > li:nth-child(5) { animation-delay: 116ms; }
+  .nav-drawer.is-open .nav-drawer-list > li:nth-child(6) { animation-delay: 140ms; }
+  .nav-drawer.is-open .nav-drawer-list > li:nth-child(7) { animation-delay: 164ms; }
+  .nav-drawer.is-open .nav-drawer-list > li:nth-child(8) { animation-delay: 188ms; }
+  .nav-drawer.is-open .nav-drawer-list > li:nth-child(9) { animation-delay: 212ms; }
+  .nav-drawer.is-open .nav-drawer-list > li:nth-child(10) { animation-delay: 236ms; }
+}
+
+@keyframes drawer-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Layout-shift guards
+   -------------------------------------------------------------------------- */
+
+/* A short page and a long page both reserve the scrollbar gutter, so moving
+   between them never shifts the centred column sideways. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Anchors land below the sticky header instead of underneath it. */
+:target {
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+
+/* Panels that scroll on their own should not drag the page with them. */
+.nav-drawer,
+.filterbar,
+.tabs,
+.question-palette {
+  overscroll-behavior: contain;
+}
+
+/* Skip-link target should not sit under the sticky header either. */
+#main-content:target,
+main:focus {
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+
+/* --------------------------------------------------------------------------
+   7. Print
+   -------------------------------------------------------------------------- */
+@media print {
+  .nav-progress {
+    display: none !important;
+  }
+}

@@ -57,7 +57,29 @@
   <link rel="stylesheet" href="../assets/css/prelims.css?v=20261218b">
   <link rel="stylesheet" href="../assets/css/csat.css?v=20261218b">
   <link rel="stylesheet" href="../assets/css/refresh.css?v=20261218c">
+  <link rel="stylesheet" href="../assets/css/smooth.css?v=20261218d">
   <link rel="stylesheet" href="../assets/css/print.css?v=20261218b" media="print">
+  <!-- Prefetch the page under the pointer or finger, so a tap lands on an
+       already-warm document. Ignored by browsers without Speculation Rules. -->
+  <script type="speculationrules">
+  {
+    "prefetch": [
+      {
+        "source": "document",
+        "where": {
+          "and": [
+            { "not": { "selector_matches": "a[href^='http']" } },
+            { "not": { "selector_matches": "a[href^='mailto:']" } },
+            { "not": { "selector_matches": "a[href^='tel:']" } },
+            { "not": { "selector_matches": "a[target='_blank']" } },
+            { "not": { "selector_matches": "[data-no-prefetch] a, a[data-no-prefetch]" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="page-prelims">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -433,6 +455,7 @@
   <script src="../assets/js/storage.js?v=20261218b" defer></script>
   <script src="../assets/js/theme.js?v=20261218b" defer></script>
   <script src="../assets/js/nav.js?v=20261218b" defer></script>
+  <script src="../assets/js/smooth.js?v=20261218d" defer></script>
   <script src="../assets/js/motion.js?v=20261218b" defer></script>
   <script src="../assets/js/csat.js?v=20261218b" defer></script>
 </body>
