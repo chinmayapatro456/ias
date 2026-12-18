@@ -183,6 +183,13 @@
        call only re-syncs the controls and the meta. */
     applyTheme(readMode(), false);
 
+    /* A page cached from before the two-theme switch can still carry the old
+       "System" row in its markup. Drop it on sight, so a stale copy of the
+       page never shows a third state the switch no longer has. */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set="system"]'), function (option) {
+      if (option.parentNode) option.parentNode.removeChild(option);
+    });
+
     Array.prototype.forEach.call(document.querySelectorAll('[data-theme-switch]'), initMenu);
 
     /* Keep two open tabs in step */

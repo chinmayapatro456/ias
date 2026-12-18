@@ -34,6 +34,14 @@ pick of Light moves them to ivory.
 - **`manifest.json`** `theme_color` goes from `#FAF8F5` to `#16130F`, matching
   the default canvas for the installed-app splash.
 
+**One guard for cached pages.** GitHub Pages holds HTML for ten minutes, so a
+tab opened around the deploy keeps the old menu markup — System row and all —
+until it is reloaded. `theme.js` now removes any `[data-theme-set="system"]`
+option it finds at init, so a stale copy of the page loses that row as soon as
+the new script loads. Checked by serving the pre-change `index.html` (commit
+`473fca2`) with the new `theme.js`: the menu renders `light, dark` with no
+System row, and the page still opens dark.
+
 **Measured after the pass** in headless Chrome, `prefers-color-scheme` emulated
 to **light** and to **dark**, on `index`, `csat-practice`, `prelims-practice`
 and `cube`:
