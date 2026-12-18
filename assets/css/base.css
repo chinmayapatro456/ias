@@ -953,6 +953,85 @@ body {
   font-size: var(--text-sm);
 }
 
+/* Danger — destructive actions only (clear a saved attempt, reset a drill).
+   Never the default for anything reversible. */
+.btn-danger {
+  background-color: var(--danger-solid);
+  color: var(--danger-on-solid);
+  border-color: var(--danger-solid);
+}
+
+.btn-danger:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-warm);
+}
+
+/* Icon-only — square, never a label-less primary action. Always pairs with
+   an aria-label (the buttons that use it all carry one). */
+.btn-icon {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.btn-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.btn-icon.btn-sm {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+}
+
+/* Loading — the label stays, a spinner takes the icon slot. aria-busy on the
+   button tells assistive tech, and the press feedback is suppressed. */
+.btn.is-loading {
+  pointer-events: none;
+  position: relative;
+  color: transparent;
+}
+
+.btn.is-loading::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  color: var(--ink-on-accent);
+  animation: btn-spin 700ms linear infinite;
+}
+
+.btn-secondary.is-loading::before,
+.btn-ghost.is-loading::before {
+  color: var(--ink-secondary);
+}
+
+.btn.is-loading::after {
+  display: none;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.is-loading::before {
+    animation-duration: 2.4s;
+  }
+}
+
 /* Tags, Badges & Filter Chips (System Sans)
    ========================================================================== */
 
@@ -1167,6 +1246,20 @@ body {
   .tab-btn {
     flex: 1 0 auto;
     white-space: nowrap;
+  }
+}
+
+/* Overflowing tab strips fade at the right edge (class set by nav.js) so the
+   half-visible last tab reads as scrollable, not clipped. */
+@media (max-width: 767px) {
+  .tabs.is-scrollable {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
+  }
+
+  .tabs.is-scrollable.is-scrolled-end {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
@@ -1545,10 +1638,17 @@ body {
 }
 
 .site-footer--band .footer-links a {
+  /* 44px hit area without moving the visual baseline: the padding is paid for
+     with a matching negative margin, so the row looks identical but every
+     footer link is a comfortable touch target (was 20x44 at 360px). */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.45rem;
+  margin: 0 -0.45rem;
   color: var(--band-muted);
   text-decoration: none;
 }
-
 
 .site-footer--band .footer-links a:hover,
 .site-footer--band .footer-links a:focus-visible {

@@ -164,14 +164,38 @@
       Array.prototype.forEach.call(groups, sync);
     }
 
+    /* A tab strip that scrolls sideways (four tabs on a 360px phone) gets a
+       soft right-edge fade so the cut-off tab reads as "more to the right"
+       rather than as a broken layout. The fade is a mask, so it costs no
+       extra element and never intercepts a tap. */
+    function syncScrollHint(group) {
+      var scrollable = group.scrollWidth > group.clientWidth + 1;
+      var atEnd = group.scrollLeft + group.clientWidth >= group.scrollWidth - 2;
+      if (scrollable !== group.classList.contains('is-scrollable')) {
+        group.classList.toggle('is-scrollable', scrollable);
+      }
+      if (atEnd !== group.classList.contains('is-scrolled-end')) {
+        group.classList.toggle('is-scrolled-end', atEnd);
+      }
+    }
+
+    function syncHints() {
+      Array.prototype.forEach.call(groups, syncScrollHint);
+    }
+
     syncAll();
+    syncHints();
+
+    Array.prototype.forEach.call(groups, function (g) {
+      g.addEventListener('scroll', function () { syncScrollHint(g); }, { passive: true });
+    });
 
     if (typeof ResizeObserver !== 'undefined') {
-      var ro = new ResizeObserver(syncAll);
+      var ro = new ResizeObserver(function () { syncAll(); syncHints(); });
       Array.prototype.forEach.call(groups, function (g) { ro.observe(g); });
     }
 
-    window.addEventListener('resize', syncAll, { passive: true });
+    window.addEventListener('resize', function () { syncAll(); syncHints(); }, { passive: true });
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(syncAll).catch(function () {});

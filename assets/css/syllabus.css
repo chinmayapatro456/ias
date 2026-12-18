@@ -394,9 +394,10 @@
 }
 
 .topic-checkbox {
-  width: 20px;
-  height: 20px;
-  margin-top: 0.22rem;
+  /* 24px: the WCAG 2.2 minimum target, inside a label that is already 44px */
+  width: 24px;
+  height: 24px;
+  margin-top: 0.14rem;
   flex-shrink: 0;
   accent-color: var(--accent);
   cursor: pointer;

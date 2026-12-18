@@ -479,10 +479,13 @@
         vacBar.style.setProperty("--rd", rd);
         recBar.style.setProperty("--rd", rd);
 
+        /* Hover tooltip only. The bars are 20px wide, so making each one a
+           focus stop would create sub-24px targets (WCAG 2.2 2.5.8); keyboard
+           and screen-reader readers get the same figures from the "numbers as
+           a table" disclosure that sits under every chart. */
         var hit = svg("rect", {
           x: cx - band / 2, y: pad.t, width: band, height: ih,
-          fill: "transparent", class: "chart-hit", tabindex: 0,
-          "aria-label": "CSE " + r.year + ": " + r.final + " vacancies, " + r.recommended + " recommended"
+          fill: "transparent", class: "chart-hit"
         }, root);
         hit.addEventListener("mouseenter", enter);
         hit.addEventListener("focus", enter);
@@ -546,11 +549,11 @@
     var groups = D.services.groups;
     var total = D.services.total;
     var shades = [
-      "var(--st-mains-solid)",
-      "var(--st-optional-solid)",
-      "var(--accent-cta)",
-      "var(--sage-ink)",
-      "var(--ink-muted)"
+      { bg: "--chart-a-bg", fg: "--chart-a-fg" },
+      { bg: "--chart-b-bg", fg: "--chart-b-fg" },
+      { bg: "--chart-c-bg", fg: "--chart-c-fg" },
+      { bg: "--chart-d-bg", fg: "--chart-d-fg" },
+      { bg: "--chart-e-bg", fg: "--chart-e-fg" }
     ];
 
     var bar = el("div", "service-bar");
@@ -565,17 +568,21 @@
     var list = el("ul", "service-list");
 
     groups.forEach(function (g, i) {
+      var shade = shades[i % shades.length];
       var seg = el("div", "service-seg", g.value);
       seg.style.setProperty("--g", g.value);
       seg.style.setProperty("--rd", i * 80 + "ms");
-      seg.style.background = shades[i % shades.length];
+      /* Fill and label move together: dark mode lifts every fill, so a fixed
+         white label dropped below 4.5:1 on three of the five shades. */
+      seg.style.background = "var(" + shade.bg + ")";
+      seg.style.setProperty("--seg-fg", "var(" + shade.fg + ")");
       seg.title = g.name + ": " + g.value;
       bar.appendChild(seg);
 
       var li = el("li");
       li.style.setProperty("--rd", i * 80 + "ms");
       var sw = el("span", "swatch");
-      sw.style.background = shades[i % shades.length];
+      sw.style.background = "var(" + shade.bg + ")";
       li.appendChild(sw);
       li.appendChild(el("span", null, g.name));
       li.appendChild(el("span", "service-count", indian(g.value)));
