@@ -1,3 +1,93 @@
+## Smoothness pass — app-like navigation, and Home stops loading 3.5 MB (18 Dec 2026)
+
+Scope: two new files (`assets/css/smooth.css`, `assets/js/smooth.js`), one new
+data file (`data/desk-counts.js`), one new build script
+(`scripts/build-desk-counts.js`), `index.html` (scripts only), `assets/js/home.js`
+(count lookup only) and one `<link>` / `<script>` / speculation-rules block per
+page. No markup was restructured, no colour, type or spacing token changed, and
+no question text, storage key or scoring logic was touched. The desk looks the
+same; it moves differently.
+
+**The landing page was the slowest page on the site.** Home printed four
+numbers — 227 topics, 1,170 Mains, 1,510 Optional, 3,975 Prelims — and to get
+them it loaded `prelims-data.js` (2.2 MB), `mains-data.js` (670 KB) and
+`optional-data.js` (350 KB). The totals are now precomputed into
+`data/desk-counts.js` (~1 KB) by `scripts/build-desk-counts.js`, which derives
+them from the same `/data/*.js` rows with the same rules as
+`assets/js/data-counts.js`. `home.js` reads the baked totals first and keeps
+`StudyCounts` as the fallback, so the two can never disagree. Every other page
+still loads its real data file, unchanged.
+
+Measured on headless Chrome 158, 412x915, CPU throttled 4x, cold profile:
+
+| Home | Before | After |
+| --- | --- | --- |
+| Bytes over the wire | 4,030 KB | 704 KB |
+| DOMContentLoaded | 910 ms | 434 ms |
+| Load | 913 ms | 496 ms |
+| Desk counts rendered | 227 / 1,170 / 1,510 / 3,975 | identical |
+
+**What changed**
+
+- **Cross-document View Transitions** (`@view-transition { navigation: auto }`).
+  Chrome/Edge 126+ and Safari 18.2+ now cross-fade the page body while the
+  header is snapshotted on its own (`view-transition-name: site-nav`) and holds
+  perfectly still — the app-shell read: same chrome, new content. No white
+  flash between pages, and the active-link underline swaps in place like a tab.
+- **Speculation Rules prefetch** on all nine content pages: the page under the
+  pointer or finger is fetched on `moderate` eagerness, so a click lands on an
+  already-warm document. External links, `target="_blank"`, `mailto:`/`tel:` and
+  anything marked `data-no-prefetch` are excluded; the two redirect stubs
+  (`map/`, `policy-blog/`) and `404.html` carry no rules at all.
+- **Prefetch fallback** in `smooth.js` for browsers without the Speculation
+  Rules API: `pointerover` / `touchstart` / `focusin` append one
+  `<link rel="prefetch">` per destination, capped at 16, skipped entirely when
+  the browser reports Save-Data.
+- **Navigation progress bar**: a 2 px line at the top edge the same tick a link
+  is tapped, creeping to 0.9 and finishing on the next page's `pageshow`. It
+  never reaches 100% on its own, so a slow network cannot fake a completed load.
+  The existing scroll hairline (`refresh.css` + `motion.js`) is stood down while
+  it runs, so the two never paint over each other.
+- **The scroll hairline was invisible**: it sat at `z-index: 60`, under the
+  sticky header (`--z-nav: 100`). It now shares the navigation layer, so the
+  hairline that was built in the last pass finally shows on a scrolled page.
+- **Mobile drawer**: drag-to-close (horizontal intent is detected before the
+  panel moves, so vertical scrolling inside the menu still works), the panel
+  follows the finger, and a flick past 30% of its width or 0.5 px/ms dismisses
+  it. Rows now arrive on a 24 ms cascade when the menu opens.
+- **Touch press states** extended from `.btn` / `.pressable` to nav links,
+  chips, tabs, TOC links, footer links and the question palette, so every tap
+  answers inside ~120 ms.
+- **Sticky header condensation**: a hairline shadow appears once the page has
+  scrolled, driven by one IntersectionObserver on a sentinel — no scroll
+  listener, nothing runs per frame.
+- **Layout-shift guards**: `scrollbar-gutter: stable` (a short page and a long
+  page no longer shift the centred column 15 px sideways when you move between
+  them), `scroll-margin-top` on `:target` so anchors land below the nav, and
+  `overscroll-behavior: contain` on the drawer, filter bar, tab strips and the
+  question palette so a panel at its end does not drag the page.
+
+**Verified**
+- All 11 content pages plus `404.html`, `cube/`, `map/` and `policy-blog/`
+  loaded in headless Chrome at 412x915 with 4x CPU throttling: **0 console
+  errors, 0 exceptions** on every page.
+- View Transitions CSS supported, `view-transition-name: site-nav` resolved,
+  one speculation-rules block per page, `scrollbar-gutter: stable` applied.
+- Clicking Syllabus from Home: progress bar exists and is active in the same
+  tick (`scaleX(0.7)`), navigation lands on `/syllabus/index.html`, bar cleared.
+- Drawer opens with `aria-hidden="false"`, 10 rows, cascade animation running.
+- CLS after the pass: Home 0, About 0, Syllabus 0, CA 0.005, Prelims 0.014,
+  Mains 0.029, Optional 0.065 (font swap plus the filter bar filling in). The
+  remaining Optional shift is JS-populated filter chrome that settles inside
+  1.2 s; it is not affected by this pass and is left as a follow-up.
+- Reduced motion: every new animation — view transitions, progress bar, press
+  states, drawer cascade — is off under `prefers-reduced-motion: reduce`.
+
+**Follow-ups worth their own pass**
+- Split `ca-quiz-data.js` (3.2 MB) and `prelims-data.js` (2.2 MB) per paper and
+  fetch them on demand; that is the last real weight on the practice pages.
+- Reserve the Optional filter bar's badge row so the last 0.065 CLS goes to zero.
+
 ## Companion strip moved atop Current Affairs and highlighted (18 Dec 2026)
 
 Scope: `ca-quiz/index.html` and one new rule block in `assets/css/base.css`

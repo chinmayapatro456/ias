@@ -27,17 +27,34 @@
     }
   }
 
-  /* All four totals come from StudyCounts so Home and the section pages
-     always show the same number for the same data. */
+  /* Home no longer loads the question banks: data/desk-counts.js carries the
+     same totals precomputed (see scripts/build-desk-counts.js). StudyCounts is
+     still the fallback, so the two can never disagree when the data files are
+     present — Home just does not pay 3.5 MB to get four numbers. */
+  function baked(key) {
+    var counts = window.DESK_COUNTS;
+    if (!counts || counts[key] === null || counts[key] === undefined) return null;
+    var value = Number(counts[key]);
+    return Number.isFinite(value) ? value : null;
+  }
+
+  /* All four totals come from one source of truth — baked counts first, then
+     StudyCounts — so Home and the section pages always show the same number. */
   function countSyllabusTopics() {
+    var value = baked('syllabusTopics');
+    if (value !== null) return value;
     return window.StudyCounts ? window.StudyCounts.syllabusTopics() : null;
   }
 
   function countMainsQuestions() {
+    var value = baked('mainsQuestions');
+    if (value !== null) return value;
     return window.StudyCounts ? window.StudyCounts.mainsQuestions() : null;
   }
 
   function countMainsGroups() {
+    var bakedGroups = baked('mainsGroups');
+    if (bakedGroups !== null) return bakedGroups;
     if (window.PYQ_BY_TOPIC && typeof window.PYQ_BY_TOPIC === 'object') {
       var keys = Object.keys(window.PYQ_BY_TOPIC);
       if (keys.length) return keys.length;
@@ -54,10 +71,14 @@
   }
 
   function countOptionalQuestions() {
+    var value = baked('optionalQuestions');
+    if (value !== null) return value;
     return window.StudyCounts ? window.StudyCounts.optionalQuestions() : null;
   }
 
   function countPrelimsQuestions() {
+    var value = baked('prelimsQuestions');
+    if (value !== null) return value;
     return window.StudyCounts ? window.StudyCounts.prelimsQuestions() : null;
   }
 
