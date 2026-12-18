@@ -1,3 +1,27 @@
+## Companion strip moved atop Current Affairs and highlighted (18 Dec 2026)
+
+Scope: `ca-quiz/index.html` and one new rule block in `assets/css/base.css`
+(cache stamp `20261218d` on that page only). No data, storage key, question text
+or scoring logic touched; Optional and CSAT keep the plain strip exactly as it
+was.
+
+**What changed**
+- `ca-quiz/index.html` — the companion-site hand-off moved out of the lobby
+  footer and now opens the lobby view, above the Full paper / Subject drill /
+  Random drill tabs, so it is read before any practice control. It carries the
+  new `companion-strip--highlight` modifier, and its action is the primary
+  button instead of the secondary one.
+- `assets/css/base.css` — new `.companion-strip--highlight`: accent-soft wash
+  instead of the sand footnote, a full `--accent-border` frame with a 4px
+  `--accent` left edge, `--radius-md` corners, a soft cast shadow, an
+  accent-ink eyebrow with a leading accent dot, body copy in `--ink-primary` at
+  `--text-ui`, and a full-width button under 600px. Dark theme keeps its own
+  shadow and inherits `--accent-soft` / `--accent-ink`.
+
+**Measured after the pass:** 1440x1000 and 390x844, both themes. Strip is the
+first element of `#view-lobby`, above the tabs; 0 horizontal scroll at 390px;
+no page errors (only the `file://` font-CORS notices from a local render).
+
 ## Visual pass 3 — one shared layer, borrowed from the maths and policy desks (18 Dec 2026)
 
 Scope: one new file, `assets/css/refresh.css`, linked on every page, and a
