@@ -1,3 +1,21 @@
+## The map hand-off points at bharatmap.ai.studio (18 Dec 2026)
+
+Scope: `map/index.html`, `README.md`, this file. No other page, script, style,
+data file, storage key or asset changed, so the cache stamp stays `20261216d`.
+
+The atlas moved off GitHub Pages, so the hand-off page was still sending
+visitors to the old `chinmayapatro456.github.io/map/` URL.
+
+- **One destination, written in all four places it appears** — the `meta
+  refresh`, the `location.replace` target, the canonical link and the manual
+  "Open Bharat Map" button now all read
+  <https://bharatmap.ai.studio/explore>. The no-JavaScript path (`meta
+  refresh`) and the JavaScript path (`location.replace`, which leaves no
+  history entry) therefore cannot drift apart.
+- **Nothing else moved.** The desk's nav, drawer and footer links still point at
+  `map/index.html`; that page remains the single place the destination is
+  written, so a future move is still a one-file edit.
+
 ## The hero plate follows the theme — an ivory plate for light, the ink plate for dark (16 Dec 2026)
 
 Scope: `index.html` (the hero `<picture>` is now two, one per theme; the head
