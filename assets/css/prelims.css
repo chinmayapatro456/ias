@@ -1183,19 +1183,19 @@
   background-color: var(--bg-card);
   box-shadow: var(--shadow-xs);
   transition: border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-med) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+    background-color var(--dur-fast) var(--ease-out);
 }
 
 .option-btn:hover {
   border-color: var(--border-strong);
   background-color: var(--bg-card);
-  transform: translateY(-1px);
 }
 
+/* No transform on press: a scaled card changes its painted size and the
+   row appears to shift. State is carried by border-color, background and an
+   inset ring only. */
 .option-btn:active {
-  transform: scale(0.995);
+  border-color: var(--stage-solid);
 }
 
 .option-btn.is-selected {
@@ -1211,8 +1211,7 @@
   width: 34px;
   height: 34px;
   font-size: var(--text-ui);
-  transition: transform var(--dur-med) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out),
+  transition: background-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out);
 }
 
@@ -1220,8 +1219,8 @@
   background-color: var(--stage-solid);
   border-color: var(--stage-solid);
   color: var(--stage-on-solid);   /* 4.74:1 light / 4.55:1 dark */
-  transform: scale(1.06);
-  /* The key reads as a pressed key, not a dot that changed colour. */
+  /* The key reads as a pressed key, not a dot that changed colour — the ring
+     does that without scaling, so the badge never grows into its neighbour. */
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28), 0 0 0 1px var(--stage-solid);
 }
 

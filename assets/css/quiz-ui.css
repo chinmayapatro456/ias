@@ -1,0 +1,630 @@
+/* ==========================================================================
+   Quiz UI — "modern, clean exam UI" presentation layer
+   Chinmaya Patro · UPSC Study Desk / CSAT Maths
+
+   Presentation only. Nothing here changes quiz logic, data, answer keys or
+   scoring. Loaded last, after tokens.css / base.css / prelims.css /
+   refresh.css, so it wins on equal specificity without !important.
+
+   Contents
+     1. Variables
+     2. Scope, type and measure
+     3. Question tag and progress
+     4. Stem, statements, ask line
+     5. Option cards
+     6. Answer / explanation panel
+     7. Focus aids (trap words, A−/A+)
+     8. Responsive and reduced motion
+   ========================================================================== */
+
+/* 1 ── Variables ----------------------------------------------------------
+   The brief names its palette --text / --muted / --accent / --border /
+   --selected / --correct / --wrong. This site already owns --accent,
+   --border and friends in tokens.css, so the quiz aliases them under a --q-
+   prefix instead of overwriting global tokens. One place to retheme. */
+
+:root {
+  /* Single type switch point: swap the first family to change the whole quiz
+     UI (e.g. "Atkinson Hyperlegible"). Inter is self-hosted as a Latin-only
+     variable font, so Devanagari falls through to the next family — Noto Sans
+     Devanagari ships on Android and Windows, Mukta covers the rest. */
+  --font-ui: "Inter", "Noto Sans Devanagari", "Mukta", system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+
+  --q-text: var(--ink-primary);        /* brief: #1f2937 */
+  --q-muted: var(--ink-muted);         /* brief: #6b7280 */
+  --q-accent: var(--accent-ink);       /* brief: #c2410c — site terracotta */
+  --q-border: #E3DCD3;                 /* brief: #e5e7eb — warm neutral */
+  --q-selected: var(--accent-soft);    /* brief: #fff4ed */
+  --q-correct: var(--success-ink);     /* brief: #16a34a */
+  --q-wrong: var(--danger-ink);        /* brief: #dc2626 */
+  --q-correct-bg: var(--success-bg);
+  --q-wrong-bg: var(--danger-bg);
+
+  /* Reading scale, driven by the A− / A+ control (0.90–1.30) and stored in
+     localStorage. Every quiz size is multiplied by it. */
+  --q-scale: 1;
+
+  /* Sizes. rem + clamp so they follow the browser's own text setting. */
+  --q-stem: clamp(1.1rem, 1rem + 0.6vw, 1.3rem);
+  --q-body: 1.1rem;
+  --q-opt: 1.05rem;
+  --q-sm: 0.95rem;
+  --q-radius: 12px;
+  --q-badge: 1.7rem;
+  --q-key: 2rem;
+  --q-gap-list: 0.75rem;
+  --q-gap-opt: 0.6rem;
+
+  --q-trap: #FDE68A;                   /* soft yellow underline */
+  --q-hover-bg: #FFF8F4;
+  --q-focus: var(--accent-ink);
+}
+
+:root[data-theme="dark"] {
+  --q-hover-bg: #241E18;
+  --q-border: rgba(245, 241, 234, 0.24);
+  --q-trap: rgba(253, 230, 138, 0.30);
+}
+
+/* 2 ── Scope, type and measure -------------------------------------------- */
+
+#view-quiz,
+.quiz-display-tools {
+  font-family: var(--font-ui);
+  font-optical-sizing: auto;
+  font-feature-settings: "tnum" 1;     /* numerals line up in years and codes */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 720px of question, plus the 280px palette, centred in the page container. */
+.quiz-layout {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+.quiz-topbar,
+.quiz-timer-track {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 3 ── Question tag and progress ------------------------------------------ */
+
+/* "Q 12 · Economy" style meta line: small, uppercase, accent first tag. */
+.q-meta-row {
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.q-meta-row .tag {
+  padding: 0.15rem 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border-radius: 6px;
+}
+
+.q-meta-row .tag:first-child {
+  color: var(--q-accent);
+  background: var(--q-selected);
+  border-color: var(--q-border);
+}
+
+.quiz-progressbar {
+  height: 3px;
+}
+
+.quiz-progressbar-fill {
+  background: var(--q-accent);
+}
+
+.quiz-progress-text {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--q-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4 ── Stem, statements, ask line ----------------------------------------- */
+
+/* The stem carries the lead sentence at the top of the hierarchy. */
+.q-stem {
+  font-family: var(--font-ui);
+  font-size: calc(var(--q-stem) * var(--q-scale));
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  color: var(--q-text);
+  max-width: 100%;
+  white-space: normal;                 /* the formatter emits real blocks */
+}
+
+.q-stem > *:first-child { margin-top: 0; }
+.q-stem > *:last-child { margin-bottom: 0; }
+
+/* Any nested block (a <p> from the markdown renderer, a list item, a table
+   cell) stays on the UI face — the page's editorial serif stops at the card. */
+.q-stem p,
+.q-stem li,
+.q-stem td,
+.q-stem th {
+  font-family: var(--font-ui);
+}
+
+/* Lead paragraph and intro lines keep the stem size. */
+.q-stem .q-para {
+  margin: 0 0 0.8rem;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--q-text);
+}
+
+/* Assertion (A) / Reason (R) and Statement-I / II read as statements. */
+.q-stem .q-line {
+  margin: 0 0 0.55rem;
+  font-size: calc(var(--q-body) * var(--q-scale));
+  font-weight: 450;
+  line-height: 1.65;
+  color: var(--q-text);
+}
+
+.q-line-label {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Statement list: circular badge, 0.75rem gap, hanging indent. Flex does the
+   indent — wrapped lines sit under the text, never under the badge. */
+.q-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--q-gap-list) * var(--q-scale));
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.q-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  grid-template-columns: none;         /* neutralise the old grid layout */
+}
+
+.q-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--q-badge);
+  height: var(--q-badge);
+  margin-top: 0.12rem;                 /* optical alignment to first line */
+  border-radius: 50%;
+  background: var(--q-selected);
+  color: var(--q-accent);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.q-item-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: calc(var(--q-body) * var(--q-scale));
+  font-weight: 450;
+  line-height: 1.65;
+  color: var(--q-text);
+}
+
+/* Markers inside a pairs / match-list table sit in a cell, not a list. */
+.q-table .q-marker {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0 0.35rem 0 0;
+  font-size: 0.7rem;
+  vertical-align: -0.25em;
+}
+
+/* The closing prompt is the actual ask — heavier and clearly apart. */
+.q-ask {
+  margin: 1.5rem 0 0.6rem;
+  font-size: calc(var(--q-body) * var(--q-scale));
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--q-text);
+}
+
+.q-foot {
+  margin: 0.7rem 0 0;
+  font-size: calc(var(--q-sm) * var(--q-scale));
+  font-weight: 500;
+  color: var(--q-muted);
+}
+
+.q-code {
+  letter-spacing: 0.04em;
+}
+
+.q-table {
+  font-size: calc(var(--text-sm) * var(--q-scale));
+}
+
+.q-table th { font-weight: 600; }
+
+/* 5 ── Option cards ------------------------------------------------------- */
+
+#view-quiz .options-list {
+  gap: calc(var(--q-gap-opt) * var(--q-scale));
+}
+
+#view-quiz .option-btn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 44px;                    /* tap target floor */
+  padding: 0.85rem 1rem;               /* half the old vertical padding */
+  text-align: left;
+  background-color: var(--bg-card);
+  border: 2px solid var(--q-border);
+  border-radius: var(--q-radius);
+  box-shadow: none;
+  transform: none;                     /* no scale, no shift, ever */
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+/* Hover: accent edge plus the faintest tint. Geometry never changes. */
+#view-quiz .option-btn:hover {
+  border-color: var(--q-accent);
+  background-color: var(--q-hover-bg);
+  box-shadow: none;
+  transform: none;
+}
+
+#view-quiz .option-btn:active {
+  transform: none;
+}
+
+/* Selected: stronger tint, accent edge, 1px inset ring for weight. The inset
+   ring costs no layout, so the card cannot jump. */
+#view-quiz .option-btn.is-selected {
+  border-color: var(--q-accent);
+  background-color: var(--q-selected);
+  box-shadow: inset 0 0 0 1px var(--q-accent);
+}
+
+#view-quiz .option-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--q-key);
+  height: var(--q-key);
+  border-radius: 50%;
+  border: 1px solid var(--q-border);
+  background-color: var(--bg-subtle);
+  color: var(--q-text);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  transform: none;
+  transition: background-color 150ms ease, color 150ms ease,
+    border-color 150ms ease;
+}
+
+#view-quiz .option-btn.is-selected .option-key {
+  background-color: var(--q-accent);
+  border-color: var(--q-accent);
+  color: var(--bg-card);               /* 5.9:1 light · 7.4:1 dark */
+  transform: none;
+  box-shadow: none;
+}
+
+#view-quiz .option-text {
+  flex: 1 1 12ch;
+  min-width: 0;
+  font-family: var(--font-ui);
+  font-size: calc(var(--q-opt) * var(--q-scale));
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--q-text);
+  padding-top: 0.2rem;
+}
+
+/* Correct / wrong. Colour is never the only signal: the state also changes
+   the border weight and adds the .option-flag label ("Correct" / "Your
+   answer") injected by quiz-ui.js. */
+#view-quiz .option-btn.is-correct {
+  border-color: var(--q-correct);
+  background-color: var(--q-correct-bg);
+  box-shadow: inset 0 0 0 1px var(--q-correct);
+}
+
+#view-quiz .option-btn.is-correct .option-key {
+  background-color: var(--q-correct);
+  border-color: var(--q-correct);
+  color: var(--bg-card);
+}
+
+#view-quiz .option-btn.is-wrong {
+  border-color: var(--q-wrong);
+  background-color: var(--q-wrong-bg);
+  box-shadow: inset 0 0 0 1px var(--q-wrong);
+}
+
+#view-quiz .option-btn.is-wrong .option-key {
+  background-color: var(--q-wrong);
+  border-color: var(--q-wrong);
+  color: var(--bg-card);
+}
+
+#view-quiz .option-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#view-quiz .option-btn.is-correct .option-flag { color: var(--q-correct); }
+#view-quiz .option-btn.is-wrong .option-flag { color: var(--q-wrong); }
+
+#view-quiz .option-flag svg {
+  width: 0.9em;
+  height: 0.9em;
+  flex: 0 0 auto;
+}
+
+/* Answer-code options ("3 1 2 4") keep their lettered columns, tightened. */
+#view-quiz .option-code { gap: 0.5rem; }
+#view-quiz .option-code-head {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--q-muted);
+}
+#view-quiz .option-code-num {
+  font-family: var(--font-ui);
+  font-size: calc(1rem * var(--q-scale));
+  font-weight: 600;
+  color: var(--q-text);
+}
+
+/* 6 ── Answer / explanation panel ----------------------------------------- */
+
+/* Sits after the options: tinted, a step smaller, and ruled off from the
+   question so the two never read as one block. */
+/* display:block resets the flex row (and its dot) that refresh.css paints on
+   this element; every ::before geometry below is reset for the same reason. */
+#view-quiz .q-feedback,
+#view-results .q-feedback {
+  display: block;
+  margin: 0.35rem 0 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--q-border);
+  border-left-width: 4px;
+  border-left-style: solid;
+  border-left-color: var(--q-muted);
+  border-radius: var(--q-radius);
+  background: var(--bg-subtle);
+  font-family: var(--font-ui);
+  font-size: calc(var(--q-sm) * var(--q-scale));
+  font-weight: 450;
+  line-height: 1.6;
+  color: var(--q-text);
+}
+
+/* Label + icon, so the state never depends on colour alone. */
+#view-quiz .q-feedback::before,
+#view-results .q-feedback::before {
+  display: block;
+  width: auto;
+  height: auto;
+  flex: none;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--q-muted);
+  content: "Explanation";
+}
+
+#view-quiz .q-feedback.is-correct,
+#view-results .q-feedback.is-correct {
+  border-color: var(--q-correct);
+  border-left-color: var(--q-correct);
+  background: var(--q-correct-bg);
+  color: var(--q-text);
+}
+
+#view-quiz .q-feedback.is-correct::before,
+#view-results .q-feedback.is-correct::before {
+  background: none;
+  color: var(--q-correct);
+  content: "✓ Correct";
+}
+
+#view-quiz .q-feedback.is-wrong,
+#view-results .q-feedback.is-wrong {
+  border-color: var(--q-wrong);
+  border-left-color: var(--q-wrong);
+  background: var(--q-wrong-bg);
+  color: var(--q-text);
+}
+
+#view-quiz .q-feedback.is-wrong::before,
+#view-results .q-feedback.is-wrong::before {
+  background: none;
+  color: var(--q-wrong);
+  content: "✕ Not correct";
+}
+
+/* 7 ── Focus aids --------------------------------------------------------- */
+
+/* Trap words: a soft yellow underline that survives wrapping. */
+.q-trap {
+  background-image: linear-gradient(transparent 62%, var(--q-trap) 62%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: inherit;
+  padding-bottom: 0.06em;
+}
+
+/* Toggled off from the toolbar: keep the span, drop the paint. */
+.trap-off .q-trap {
+  background-image: none;
+  padding-bottom: 0;
+}
+
+/* A− / A+ and the trap-word switch, injected into the quiz topbar. */
+.quiz-display-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.quiz-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--q-muted);
+  background: transparent;
+  border: 1px solid var(--q-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease,
+    color 150ms ease;
+}
+
+.quiz-tool-btn:hover {
+  color: var(--q-text);
+  border-color: var(--q-accent);
+  background: var(--q-hover-bg);
+}
+
+.quiz-tool-btn.is-on {
+  color: var(--q-accent);
+  border-color: var(--q-accent);
+  background: var(--q-selected);
+}
+
+/* Live region for the A−/A+ and trap-word announcements. Hidden whether or
+   not the page defines its own .sr-only. */
+.quiz-display-tools [data-quiz-live] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.quiz-scale-value {
+  min-width: 2.9rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--q-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible keyboard focus, everywhere in the quiz. */
+.option-btn:focus-visible,
+.quiz-tool-btn:focus-visible,
+.q-nav-row .btn:focus-visible,
+.q-tools-row .btn:focus-visible,
+.palette-btn:focus-visible {
+  outline: 3px solid var(--q-focus);
+  outline-offset: 2px;
+  border-radius: var(--q-radius);
+}
+
+/* 8 ── Responsive and reduced motion -------------------------------------- */
+
+@media (max-width: 640px) {
+  /* 17px floor on phones: 1.05rem is 16.8px at a 16px root. */
+  #view-quiz .option-text {
+    font-size: calc(max(var(--q-opt), 1.0625rem) * var(--q-scale));
+  }
+
+  .q-stem {
+    font-size: calc(max(1.125rem, var(--q-stem)) * var(--q-scale));
+  }
+
+  #view-quiz .option-btn {
+    padding: 0.8rem 0.85rem;
+    gap: 0.6rem;
+  }
+
+  #view-quiz .option-key {
+    width: 1.85rem;
+    height: 1.85rem;
+    font-size: 0.85rem;
+  }
+
+  #view-quiz .option-flag {
+    margin-left: 0;
+    font-size: 0.65rem;
+  }
+
+  .quiz-display-tools {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+
+  .q-ask {
+    margin-top: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #view-quiz .option-btn,
+  #view-quiz .option-key,
+  .quiz-tool-btn,
+  .quiz-progressbar-fill {
+    transition: none;
+  }
+}
+
+/* Print: the quiz should read as a paper, not as UI. */
+@media print {
+  .quiz-display-tools,
+  .q-trap {
+    background: none;
+  }
+}
