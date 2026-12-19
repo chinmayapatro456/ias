@@ -168,6 +168,10 @@
     Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, "Liberation Mono", monospace;
+  /* Reading face — the long-form question text on Mains and Optional PYQs.
+     One switch point: point this at another family to restyle every question
+     on both pages. Falls back to the editorial serif if it fails to load. */
+  --font-reading: "Literata", var(--font-serif);
   /* Display italic — Fraunces, italic face only. Always set alongside
      font-style: italic; it is never a body or roman heading face. */
   --font-italic: "Fraunces", "Newsreader", "Iowan Old Style", Georgia, serif;
