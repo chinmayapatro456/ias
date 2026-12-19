@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Hidden QA surface: never indexed, never linked from the site. -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Hidden QA page: every question-rendering edge case, rendered by the production formatter and stylesheets.">
+  <title>QA · Question rendering — UPSC Study Desk</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+
+  <script>
+    /* Same theme boot as the site: dark unless 'light' is saved. */
+    var saved = null;
+    try { saved = localStorage.getItem('cp_theme'); } catch (e) {}
+    var theme = saved === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  </script>
+
+  <!-- The production stylesheet chain, in the production order, plus the
+       question-text layer the quiz pages load last. Nothing QA-only is mixed
+       in: what renders here is what the site renders. -->
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261219d">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=20261219d">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261219d">
+  <link rel="stylesheet" href="../assets/css/prelims.css?v=20261218b">
+  <link rel="stylesheet" href="../assets/css/csat.css?v=20261219a">
+  <link rel="stylesheet" href="../assets/css/quiz-ui.css?v=20261219a">
+  <link rel="stylesheet" href="../assets/css/question-text.css?v=20261219b">
+
+  <style>
+    /* ── QA chrome only. Nothing here is used by the site itself. ───────── */
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    .qa-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+    }
+
+    .qa-bar h1 {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .qa-bar h1 span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .qa-group {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+
+    .qa-group > span {
+      padding: 0 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .qa-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .qa-btn:hover {
+      color: var(--ink-primary);
+      background-color: var(--bg-subtle);
+    }
+
+    .qa-btn[aria-pressed="true"] {
+      color: var(--bg-card);
+      background-color: var(--accent-ink);
+      border-color: var(--accent-ink);
+    }
+
+    .qa-btn:focus-visible {
+      outline: 3px solid var(--accent-ink);
+      outline-offset: 2px;
+    }
+
+    .qa-status {
+      margin-left: auto;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .qa-status.is-bad { color: var(--danger-ink); }
+    .qa-status.is-good { color: var(--success-ink); }
+
+    /* The frame is the viewport under test: its width is the width the media
+       queries inside it see, which is why the switcher uses an iframe and not
+       a resized <div>. */
+    .qa-stage {
+      padding: 1rem;
+      overflow-x: auto;
+    }
+
+    #qa-view {
+      display: block;
+      width: 1280px;
+      max-width: none;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background-color: var(--bg-canvas);
+    }
+
+    /* ── Embed (inside the frame): the case list ────────────────────────── */
+
+    .qa-cases {
+      margin: 0 auto;
+      padding: 1rem;
+      max-width: 100%;
+    }
+
+    .qa-case {
+      margin: 0 0 2rem;
+    }
+
+    .qa-label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin: 0 0 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .qa-label .qa-num {
+      padding: 0.1rem 0.4rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .qa-label .qa-case-name { color: var(--accent-ink); }
+
+    .qa-flag {
+      padding: 0.1rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+    }
+
+    .qa-flag.is-bad { color: var(--bg-card); background-color: var(--danger-ink); }
+    .qa-flag.is-good { color: var(--bg-card); background-color: var(--success-ink); }
+
+    .qa-card {
+      padding: 1rem 1.1rem 1.2rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      background-color: var(--bg-card);
+      overflow-wrap: anywhere;
+    }
+
+    .qa-card .q-stem { margin: 0.5rem 0 0.9rem; }
+
+    .qa-card .options-list { display: flex; flex-direction: column; }
+
+    .qa-raw {
+      margin-top: 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .qa-raw > summary {
+      min-height: 32px;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .qa-raw pre {
+      margin: 0.4rem 0 0;
+      padding: 0.6rem 0.7rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      background-color: var(--bg-subtle);
+      border-radius: 8px;
+    }
+
+    .qa-note {
+      margin: 0 auto 1rem;
+      padding: 0.75rem 1rem;
+      max-width: 70ch;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      background-color: var(--bg-subtle);
+      border-left: 3px solid var(--accent-ink);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .qa-note code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+    }
+
+    /* In the frame there is no toolbar and no outer page padding. */
+    body[data-embed="1"] { background-color: var(--bg-canvas); }
+    body[data-embed="1"] .qa-bar { display: none; }
+    body[data-embed="1"] .qa-stage { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Toolbar. The frame below is the document under test. -->
+  <header class="qa-bar">
+    <h1>QA · question rendering <span>fixtures · production renderer and CSS</span></h1>
+
+    <div class="qa-group" role="group" aria-label="Theme">
+      <span>Theme</span>
+      <button type="button" class="qa-btn" data-theme-btn="light" aria-pressed="false">Light</button>
+      <button type="button" class="qa-btn" data-theme-btn="dark" aria-pressed="true">Dark</button>
+    </div>
+
+    <div class="qa-group" role="group" aria-label="Viewport width">
+      <span>Width</span>
+      <button type="button" class="qa-btn" data-width="360" aria-pressed="false">360</button>
+      <button type="button" class="qa-btn" data-width="768" aria-pressed="false">768</button>
+      <button type="button" class="qa-btn" data-width="1280" aria-pressed="true">1280</button>
+    </div>
+
+    <button type="button" class="qa-btn" id="qa-reload">Re-render</button>
+    <p class="qa-status" id="qa-status" role="status" aria-live="polite">Loading fixtures…</p>
+  </header>
+
+  <div class="qa-stage">
+    <!-- The frame is created by the shell script, never by the markup: an embed
+         document must not start loading a second copy of itself. -->
+  </div>
+
+  <!-- The embed document renders the cases; the shell above only drives it. -->
+  <main class="qa-cases" id="qa-cases" hidden></main>
+
+  <script src="../assets/js/prelims-format.js?v=20261219b"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var EMBED = /[?&]embed=1\b/.test(location.search);
+      var casesEl = document.getElementById('qa-cases');
+      var frame = null;
+      var statusEl = document.getElementById('qa-status');
+      var fmt = window.PrelimsFormat || null;
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function stemHtml(text) {
+        return fmt ? fmt.stem(text) : '<p class="q-para">' + esc(text) + '</p>';
+      }
+
+      function optionHtml(text) {
+        return fmt ? fmt.option(text) : esc(text);
+      }
+
+      function passageHtml(text) {
+        return fmt ? fmt.passage(text) : '<p class="q-passage-para">' + esc(text) + '</p>';
+      }
+
+      /* ---------------------------------------------------------- embed */
+
+      function renderPassageBlock(text, run) {
+        return (
+          '<details class="q-passage-block" open>' +
+          '<summary>Passage' +
+          (run > 1 ? '<span class="q-passage-note"> shared by ' + run + ' questions</span>' : '') +
+          '</summary>' +
+          '<div class="q-passage-body">' + passageHtml(text) + '</div>' +
+          '</details>'
+        );
+      }
+
+      function figureHtml(images) {
+        if (!images || !images.length) return '';
+        return (
+          '<figure class="q-figure" style="margin:0.75rem 0">' +
+          images
+            .map(function (name) {
+              return (
+                '<img src="../assets/img/qa/' + encodeURIComponent(name) + '" ' +
+                'alt="Fixture figure: a bar chart of five districts, 2021 to 2025 (this file is deliberately missing)">'
+              );
+            })
+            .join('') +
+          '</figure>'
+        );
+      }
+
+      function cardHtml(q, passageText, run) {
+        var answerIdx = 'abcd'.indexOf(String(q.answer || '').toLowerCase());
+        var opts = (q.options || [])
+          .map(function (text, i) {
+            var key = 'abcd'[i];
+            var cls = 'option-btn';
+            if (i === answerIdx) cls += ' is-correct';
+            return (
+              '<button type="button" class="' + cls + '" role="radio" aria-checked="' +
+              (i === answerIdx) + '">' +
+              '<span class="option-key">' + key.toUpperCase() + '</span>' +
+              '<span class="option-text">' + optionHtml(text) + '</span>' +
+              '</button>'
+            );
+          })
+          .join('');
+
+        return (
+          '<article class="qa-case" data-id="' + esc(q.id) + '" data-case="' + esc(q.case) + '">' +
+          '<p class="qa-label">' +
+          '<span class="qa-num">' + esc(q.id) + '</span>' +
+          '<span class="qa-case-name">' + esc(q.case) + '</span>' +
+          '<span class="qa-flag" data-qa-flag>checking…</span>' +
+          '</p>' +
+          '<div class="qa-card">' +
+          '<div class="q-meta-row">' +
+          '<span class="tag tag--accent">' + esc(q.subject || '—') + '</span>' +
+          '<span class="tag tag--sky">' + esc(q.lang || 'en') + '</span>' +
+          '</div>' +
+          figureHtml(q.images) +
+          (passageText ? renderPassageBlock(passageText, run) : '') +
+          '<div class="q-stem"' + (q.lang === 'hi' ? ' lang="hi"' : '') + '>' +
+          stemHtml(q.stem) +
+          '</div>' +
+          '<div class="options-list" role="radiogroup" aria-label="Answer choices">' + opts + '</div>' +
+          '<p class="q-feedback is-correct">Answer ' + String(q.answer || '').toUpperCase() +
+          '. ' + esc(q.explanation || '') + '</p>' +
+          '<details class="qa-raw"><summary>Stored text, before rendering</summary>' +
+          '<pre>' + esc(q.stem) + '</pre></details>' +
+          '</div></article>'
+        );
+      }
+
+      function renderCases(data) {
+        var list = data.questions || [];
+        var passages = data.passages || {};
+        var html = '';
+        var i;
+
+        for (i = 0; i < list.length; i++) {
+          var q = list[i];
+          var text = q.passageRef ? passages[q.passageRef] : q.passage || '';
+          var prev = i > 0 ? list[i - 1] : null;
+          var prevText = prev ? (prev.passageRef ? passages[prev.passageRef] : prev.passage || '') : '';
+          var same = Boolean(text) && text === prevText;
+
+          var run = 0;
+          if (text) {
+            for (var j = i; j < list.length; j++) {
+              var t = list[j].passageRef ? passages[list[j].passageRef] : list[j].passage || '';
+              if (t !== text) break;
+              run += 1;
+            }
+          }
+
+          html += cardHtml(q, same ? '' : text, run);
+        }
+
+        casesEl.innerHTML =
+          '<p class="qa-note">Every case below is drawn by ' +
+          '<code>assets/js/prelims-format.js</code> and styled by the site\'s own ' +
+          'stylesheets. The stored text under each card is exactly what the data file ' +
+          'holds — the rendering never edits it. Cases marked with a red flag have a ' +
+          'box wider than the viewport.</p>' +
+          '<div id="view-quiz">' + html + '</div>';
+
+        measure();
+      }
+
+      /* A card must never be wider than the viewport it sits in: that is the
+         horizontal-scroll acceptance test, run in the page itself. */
+      function measure() {
+        var cases = casesEl.querySelectorAll('.qa-case');
+        var bad = 0;
+        for (var i = 0; i < cases.length; i++) {
+          var card = cases[i].querySelector('.qa-card');
+          var flag = cases[i].querySelector('[data-qa-flag]');
+          var wide = card.scrollWidth > card.clientWidth + 1;
+          if (wide) bad += 1;
+          flag.textContent = wide ? 'overflow' : 'ok';
+          flag.className = 'qa-flag ' + (wide ? 'is-bad' : 'is-good');
+        }
+
+        var pageWide = document.documentElement.scrollWidth > window.innerWidth + 1;
+        var summary = bad + ' of ' + cases.length + ' cards overflow' +
+          (pageWide ? ' · PAGE SCROLLS SIDEWAYS' : ' · page does not scroll sideways');
+        casesEl.setAttribute('data-qa-summary', summary);
+        casesEl.setAttribute('data-qa-bad', String(bad + (pageWide ? 1 : 0)));
+        document.body.style.height = 'auto';
+      }
+
+      function fail(message) {
+        casesEl.innerHTML = '<p class="qa-note">' + esc(message) + '</p>';
+        casesEl.setAttribute('data-qa-summary', 'fixtures not loaded');
+        casesEl.setAttribute('data-qa-bad', '1');
+      }
+
+      function bootEmbed() {
+        document.body.setAttribute('data-embed', '1');
+        document.querySelector('.qa-bar').hidden = true;
+        document.querySelector('.qa-stage').hidden = true;
+        casesEl.hidden = false;
+
+        fetch('fixtures.json', { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(renderCases)
+          .catch(function (err) {
+            fail(
+              'Could not read qa/fixtures.json (' + err.message + '). Open this page ' +
+              'from a local server, e.g. "python3 -m http.server" in the repository ' +
+              'root, then visit /qa/index.html — fetch() is blocked on file:// URLs.'
+            );
+          });
+      }
+
+      /* --------------------------------------------------------- shell */
+
+      function setTheme(mode) {
+        document.documentElement.setAttribute('data-theme', mode);
+        document.documentElement.style.colorScheme = mode;
+        try { localStorage.setItem('cp_theme', mode); } catch (e) {}
+        var buttons = document.querySelectorAll('[data-theme-btn]');
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-theme-btn') === mode));
+        }
+        var doc = frame && frame.contentDocument;
+        if (doc) {
+          doc.documentElement.setAttribute('data-theme', mode);
+          doc.documentElement.style.colorScheme = mode;
+        }
+      }
+
+      function setWidth(px) {
+        if (!frame) return;
+        frame.style.width = px + 'px';
+        var buttons = document.querySelectorAll('[data-width]');
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-width') === String(px)));
+        }
+        fit();
+      }
+
+      /* The frame grows to its content, so nothing is hidden behind a
+         fixed-height box. */
+      function fit() {
+        if (!frame) return;
+        try {
+          var doc = frame.contentDocument;
+          if (doc && doc.body) {
+            frame.style.height = Math.max(600, doc.documentElement.scrollHeight + 8) + 'px';
+          }
+        } catch (e) {
+          /* cross-origin or not ready: leave the default height */
+        }
+      }
+
+      function report() {
+        if (!frame || !statusEl) return;
+        try {
+          var doc = frame.contentDocument;
+          var summary = doc && doc.querySelector('[data-qa-summary]');
+          var bad = doc && doc.querySelector('[data-qa-bad]');
+          if (!summary) {
+            statusEl.textContent = 'Rendering…';
+            return;
+          }
+          statusEl.textContent = summary.getAttribute('data-qa-summary');
+          var isBad = bad && Number(bad.getAttribute('data-qa-bad')) > 0;
+          statusEl.className = 'qa-status ' + (isBad ? 'is-bad' : 'is-good');
+        } catch (e) {
+          statusEl.textContent = 'Fixture frame not readable';
+        }
+        fit();
+      }
+
+      function bootShell() {
+        casesEl.hidden = true;
+
+        frame = document.createElement('iframe');
+        frame.id = 'qa-view';
+        frame.title = 'Fixture questions rendered at the selected width';
+        frame.src = 'index.html?embed=1';
+        document.querySelector('.qa-stage').appendChild(frame);
+
+        document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setTheme(btn.getAttribute('data-theme-btn'));
+          });
+        });
+
+        document.querySelectorAll('[data-width]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setWidth(btn.getAttribute('data-width'));
+          });
+        });
+
+        var reload = document.getElementById('qa-reload');
+        if (reload) {
+          reload.addEventListener('click', function () {
+            frame.src = 'index.html?embed=1&t=' + Date.now();
+          });
+        }
+
+        frame.addEventListener('load', function () {
+          setTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+          report();
+          window.setTimeout(report, 250);
+        });
+
+        setWidth(1280);
+        setTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+      }
+
+      if (EMBED) bootEmbed();
+      else bootShell();
+    })();
+  </script>
+</body>
+</html>

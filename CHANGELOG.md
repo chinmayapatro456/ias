@@ -1,3 +1,56 @@
+## Question text renders with its structure again — statements, pairs, passages, maths (19 Dec 2026)
+
+Scope: `assets/js/prelims-format.js`, `assets/js/csat.js`,
+`assets/css/question-text.css` (new), one `<link>` in the three quiz pages,
+`qa/` (new), `tools/` (new) and `.gitignore` (new). No data file touched: every
+stem, option, answer key, topic and score is exactly as it was.
+
+**What was wrong.** The bank stores every stem as one flat string — 9,966 stems,
+zero newlines — so the renderer has to rebuild the structure. `/csat-practice/`
+never loaded that renderer at all: it wrote the stem and the passage with
+`textContent`, which is why a 448-word CSAT passage arrived as one block. The
+code footer pattern only knew `Select the answer using the code given below`, so
+the 898 stems that print `Select the correct answer…` kept the instruction glued
+to their last statement, and a Hindi list (danda-separated) was never seen as a
+list. `.q-stem` also inherited `max-width: 100%` of the card, with no paragraph
+or statement rhythm to separate blocks.
+
+- **Newlines.** `\n\n` is a paragraph, `\n` a line break, both at render time
+  only. A stem with no newlines takes the old path unchanged: of 9,966 stems,
+  9,101 render byte-identical to before. The 865 that differ are 761 footer
+  splits, 86 pairs tables that gained `th scope="row"`, 15 maths substitutions
+  and 3 numeric cells.
+- **Passages.** `PrelimsFormat.passage()` sets "Directions…" and "Passage-I" as
+  their own lines and, where a passage carries no markers at all, breaks it into
+  paragraphs of about three sentences at sentence ends. `/csat-practice/` shows
+  the passage once per group in a `<details>` block, so the reader's collapse
+  choice survives the move to the next question of that group.
+- **Maths.** Exponents, `sqrt()`, `<=`/`>=`, `!=`, `pi`, `×` and simple fractions
+  are set the way the paper prints them — but only inside text that already
+  looks like maths, and only into already-escaped HTML, so a `<` in the source
+  can never open a tag.
+- **`assets/css/question-text.css`** is the last layer on the quiz pages: stem
+  `line-height` 1.66 (1.62 on a phone), `min(100%, 70ch)` measure, 0.9rem
+  paragraph gap, 0.62rem statement gap, a `max-content` number column so wrapped
+  lines hang under the text, sticky table headers with `tabular-nums` and
+  right-aligned numbers, `overflow-wrap: anywhere` on every text container,
+  `text-wrap: pretty`, a Devanagari font stack with `line-height: 1.8` for
+  `:lang(hi)`, and `background-color: transparent` on `.q-trap` — `<mark>` was
+  keeping its browser-default yellow block, which put cream text on yellow.
+- **`/qa/`** is a hidden page (`noindex`, not in the nav) that renders 19
+  original fixtures with the production renderer and CSS, with a light/dark
+  switch, a 360/768/1280 px width switcher driven through an iframe (so the real
+  media queries fire) and a per-card overflow check.
+- **`/tools/lint-questions.mjs`** is a dependency-free, read-only checker for
+  missing or duplicate data, unknown keys, placeholder explanations, broken
+  spacing, flattened statement lists and answer text leaking into an option.
+  `node tools/lint-questions.mjs <file>`, exit 1 on errors.
+
+Verified in headless Chromium at 360, 768 and 1280 px: 0 of 19 fixture cards
+overflow, the document never scrolls sideways, and all 80 questions of the 2011
+CSAT paper render with no page overflow. Full audit, before/after table and a
+manual checklist: `QA-QUESTION-TEXT.md`.
+
 ## Fraunces italic takes over the display-italic tier (19 Dec 2026)
 
 Scope: `assets/fonts/` (one new file), `assets/css/fonts.css`,

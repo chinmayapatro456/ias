@@ -1,0 +1,308 @@
+{
+  "meta": {
+    "title": "Question rendering — fixtures",
+    "purpose": "Every edge case the question renderer has to survive, rendered by the production formatter and the production stylesheets. Not linked from the site navigation; not indexed.",
+    "schema": "Same field names as data/csat-data.js (stem, options, answer, explanation, passage) plus three fields the QA page needs: case, lang, passageRef.",
+    "copyright": "Every question below is original text written for this test page in UPSC style. Nothing is copied from a coaching site, a published paper or a third-party dataset.",
+    "renderer": "assets/js/prelims-format.js (window.PrelimsFormat.stem / .option / .passage)",
+    "updated": "2026-12-19"
+  },
+  "passages": {
+    "p-urban-heat": "Cities are usually warmer than the countryside around them, and the gap is widest at night. Concrete, asphalt and glass absorb solar radiation through the day and give it back slowly after sunset, while the geometry of tall buildings traps the heat that would otherwise escape upwards. Air conditioners add to the problem: the waste heat they dump into a narrow street can cancel the benefit of the cooling they provide inside a single building.\n\nThe consequences are not shared equally. A neighbourhood with few trees, dark roofs and heavy traffic can be several degrees hotter than a tree-lined locality a few kilometres away, and it is usually the poorer residents who live in the hotter parts. Heat stress, dehydration and electricity bills rise together, and outdoor workers lose their most productive hours in the afternoon.\n\nThe remedies are well known and most of them are cheap. Trees, shade cloth, light-coloured roofs, permeable paving and open water all lower surface temperatures, and a street oriented to catch the prevailing breeze is cooler than one that blocks it. What these measures need is not new technology but coordination between agencies that usually plan separately: the municipal body, the electricity utility, the water board and the transport department.",
+    "p-millets-flat": "Millets were once the ordinary grain of large parts of the Deccan and the central plateau, and they are now promoted as a solution to three problems at once: water scarcity, poor nutrition and the risk that a single crop failure takes a whole district with it. The argument is easy to state and hard to act on. Procurement is organised around rice and wheat, so a farmer who switches to a millet has no assured buyer at a known price, and the processing chain for millets is thin, which means the grain often leaves the district unprocessed and returns as a packaged product at several times the price. Where a state has created a market of its own, by putting millets into school meals or into the public distribution system, the area under the crop has held steady or grown, and the effect has been strongest where the grain is bought locally rather than through a national pool."
+  },
+  "questions": [
+    {
+      "id": "fx-01",
+      "case": "statements-basic",
+      "subject": "Indian Polity",
+      "lang": "en",
+      "stem": "With reference to the Comptroller and Auditor General (CAG) of India, consider the following statements: 1. The CAG is appointed by the President and can be removed only in the same manner and on the same grounds as a judge of the Supreme Court. 2. The CAG audits the accounts of every department of the Union and the States, but not of government companies. 3. The reports of the CAG relating to the accounts of the Union are laid before each House of Parliament. Which of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": "b",
+      "explanation": "The CAG is appointed by the President and is removed in the same manner as a Supreme Court judge. Government companies are audited too, under the Companies Act, so statement 2 is wrong. Reports on the Union accounts go to Parliament under Article 151."
+    },
+    {
+      "id": "fx-02",
+      "case": "statements-wrapping",
+      "subject": "Geography",
+      "lang": "en",
+      "stem": "Consider the following statements about the withdrawal of the south-west monsoon over India: 1. The withdrawal begins over the north-western parts of the country in the first half of September and is usually complete over the peninsula only by December, the line of retreat moving from the west coast towards the east coast. 2. A cyclonic circulation over the Bay of Bengal in October or November can interrupt the retreat and bring very heavy rain to the eastern coast. 3. The retreating monsoon season is marked by a fall in humidity and a rise in day temperatures over the northern plains. Which of the statements given above are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": "d",
+      "explanation": "All three are correct. The retreat is slow and uneven, depressions in the Bay of Bengal are the source of the north-east monsoon rain, and the clear skies of October raise day temperatures over the plains."
+    },
+    {
+      "id": "fx-03",
+      "case": "pairs-table",
+      "subject": "Environment & Ecology",
+      "lang": "en",
+      "stem": "With reference to the following protected areas, consider the details given below: Sl. No. | Protected area | State | Characteristic species 1. | Bhitarkanika | Odisha | Saltwater crocodile 2. | Silent Valley | Kerala | Lion-tailed macaque 3. | Namdapha | Arunachal Pradesh | Hoolock gibbon 4. | Kuno | Madhya Pradesh | Asiatic lion In how many of the above rows are all the details correctly matched?",
+      "options": [
+        "Only one row",
+        "Only two rows",
+        "Only three rows",
+        "All four rows"
+      ],
+      "answer": "c",
+      "explanation": "Rows 1, 2 and 3 are correctly matched. Kuno was prepared for the reintroduction of the Asiatic lion but received cheetahs, and the free-ranging lion population is in Gujarat."
+    },
+    {
+      "id": "fx-04",
+      "case": "assertion-reason",
+      "subject": "Indian Polity",
+      "lang": "en",
+      "stem": "Statement-I: The Speaker of the Lok Sabha may resign from office by writing to the Deputy Speaker. Statement-II: The Constitution provides that the Speaker holds office during the pleasure of the House. Which one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "answer": "c",
+      "explanation": "A Speaker resigns by writing to the Deputy Speaker. The Constitution does not leave the office at the pleasure of the House: removal needs a resolution passed by a majority of all the then members of the House."
+    },
+    {
+      "id": "fx-05",
+      "case": "passage-with-3-questions",
+      "subject": "CSAT · Comprehension",
+      "lang": "en",
+      "passageRef": "p-urban-heat",
+      "stem": "Which one of the following best explains why an air conditioner can make the street outside warmer?",
+      "options": [
+        "It consumes electricity that is generated by burning coal in the same city",
+        "The heat it removes from a room is released into the air outside it",
+        "It lowers the humidity of the room, so the outside air feels hotter by comparison",
+        "It raises the temperature at which the building's walls release stored heat"
+      ],
+      "answer": "b",
+      "explanation": "The passage says that the waste heat dumped into a narrow street can cancel the benefit of the cooling inside the building."
+    },
+    {
+      "id": "fx-06",
+      "case": "passage-with-3-questions",
+      "subject": "CSAT · Comprehension",
+      "lang": "en",
+      "passageRef": "p-urban-heat",
+      "stem": "According to the passage, which one of the following is the most accurate description of how the cost of urban heat is distributed?",
+      "options": [
+        "It falls equally on all residents because the air is shared by the whole city",
+        "It falls most heavily on residents of neighbourhoods with the least tree cover and the darkest surfaces",
+        "It falls most heavily on the owners of tall buildings, because they trap the most heat",
+        "It falls most heavily on the electricity utility, which must supply the extra load"
+      ],
+      "answer": "b",
+      "explanation": "The second paragraph says the consequences are not shared equally, and that poorer residents usually live in the hotter parts."
+    },
+    {
+      "id": "fx-07",
+      "case": "passage-with-3-questions",
+      "subject": "CSAT · Comprehension",
+      "lang": "en",
+      "passageRef": "p-urban-heat",
+      "stem": "Which one of the following is the central argument of the passage?",
+      "options": [
+        "Urban heat is a technical problem that will be solved by cheaper air conditioning",
+        "The measures that would reduce urban heat are known and inexpensive, and the obstacle is coordination between agencies",
+        "Cities should be rebuilt around open water, since trees cannot survive in dense neighbourhoods",
+        "Heat stress is a matter for the health department rather than for town planning"
+      ],
+      "answer": "b",
+      "explanation": "The third paragraph states the argument directly: the remedies are well known and cheap, and what they need is coordination across agencies that plan separately."
+    },
+    {
+      "id": "fx-08",
+      "case": "passage-flat-paragraphise",
+      "subject": "CSAT · Comprehension",
+      "lang": "en",
+      "passageRef": "p-millets-flat",
+      "stem": "Which one of the following, if true, would most weaken the argument of the passage?",
+      "options": [
+        "Millets need less water than rice and can be grown on poorer soils",
+        "Districts that buy millets locally for school meals have kept their area under the crop",
+        "Farmers who grow millets receive a guaranteed price from a national procurement agency",
+        "Processing millets close to where they are grown raises the price of the grain"
+      ],
+      "answer": "c",
+      "explanation": "The passage's difficulty is the absence of an assured buyer at a known price; a guaranteed national price would remove exactly that obstacle."
+    },
+    {
+      "id": "fx-09",
+      "case": "data-interpretation-table",
+      "subject": "CSAT · Data Interpretation",
+      "lang": "en",
+      "stem": "Study the table below and answer the question that follows: District | Households (lakh) | Households with piped water (lakh) | Share of households with piped water (%) Aruna | 12.4 | 6.2 | 50.0 Bela | 9.8 | 4.9 | 50.0 Champa | 15.6 | 3.9 | 25.0 Dolavi | 7.2 | 5.4 | 75.0 Eran | 20.0 | 10.0 | 50.0 Which district has the smallest number of households without piped water?",
+      "options": [
+        "Aruna",
+        "Champa",
+        "Dolavi",
+        "Eran"
+      ],
+      "answer": "c",
+      "explanation": "Households without piped water: Aruna 6.2 lakh, Bela 4.9 lakh, Champa 11.7 lakh, Dolavi 1.8 lakh, Eran 10.0 lakh. Dolavi is the smallest."
+    },
+    {
+      "id": "fx-10",
+      "case": "maths-symbols",
+      "subject": "CSAT · Basic Numeracy",
+      "lang": "en",
+      "stem": "A trader buys an article for Rs. 500, marks it up by 40% & then allows a discount of 25% on the marked price. Let p be the selling price. Consider the following statements: 1. p <= 500 2. p > 500 3. p is 1/2 of the marked price Which of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "1 and 3 only",
+        "2 and 3 only"
+      ],
+      "answer": "b",
+      "explanation": "Marked price = 500 x 1.4 = 700. Selling price = 700 x 0.75 = 525, so p > 500 but p is not 500 or less, and 1/2 of the marked price is 350."
+    },
+    {
+      "id": "fx-11",
+      "case": "maths-roots-and-powers",
+      "subject": "CSAT · Geometry & Mensuration",
+      "lang": "en",
+      "stem": "Consider the following statements about a circle of radius r, where 2 <= r < 5 and r is an integer: 1. Its area, pi*r^2, is greater than 12. 2. Its circumference, 2*pi*r, is less than 25. 3. The ratio of its area to its circumference is r/2. Which of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only"
+      ],
+      "answer": "c",
+      "explanation": "r can be 2, 3 or 4. Every area exceeds 12. The circumference at r = 4 is about 25.1, so statement 2 fails. Area divided by circumference is r/2."
+    },
+    {
+      "id": "fx-12",
+      "case": "hindi-only",
+      "subject": "भूगोल",
+      "lang": "hi",
+      "stem": "निम्नलिखित कथनों पर विचार कीजिए: 1. भारत में वन क्षेत्र के विस्तार की दृष्टि से मध्य प्रदेश सबसे बड़ा राज्य है। 2. भारत की राष्ट्रीय वन नीति का लक्ष्य देश के पचास प्रतिशत भूभाग को वनाच्छादित रखना है। 3. वन क्षेत्र का द्विवार्षिक आकलन भारतीय वन सर्वेक्षण द्वारा किया जाता है। उपर्युक्त कथनों में से कौन-से सही हैं?",
+      "options": [
+        "केवल 1 और 2",
+        "केवल 1 और 3",
+        "केवल 2 और 3",
+        "1, 2 और 3"
+      ],
+      "answer": "b",
+      "explanation": "क्षेत्रफल के अनुसार मध्य प्रदेश में सबसे अधिक वन क्षेत्र है, परंतु प्रतिशत के अनुसार मिज़ोरम आगे है। राष्ट्रीय वन नीति का लक्ष्य 33 प्रतिशत है, इसलिए कथन 2 गलत है। भारतीय वन सर्वेक्षण प्रत्येक दो वर्ष में आकलन करता है।"
+    },
+    {
+      "id": "fx-13",
+      "case": "bilingual",
+      "subject": "Indian Polity",
+      "lang": "en+hi",
+      "stem": "With reference to the Right to Information Act, 2005, consider the following statements:\n1. A public authority must appoint a Public Information Officer in every office.\n2. Information that would endanger the life of a person may be disclosed within forty-eight hours.\n\nWhich of the statements given above is/are correct?\n\nसूचना का अधिकार अधिनियम, 2005 के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\n1. प्रत्येक लोक प्राधिकरण को अपने प्रत्येक कार्यालय में एक लोक सूचना अधिकारी नियुक्त करना होता है।\n2. जिस सूचना से किसी व्यक्ति के जीवन को संकट हो, वह अड़तालीस घंटे के भीतर दी जा सकती है।\n\nउपर्युक्त कथनों में से कौन-से सही हैं?",
+      "options": [
+        "1 only / केवल 1",
+        "2 only / केवल 2",
+        "Both 1 and 2 / 1 और 2 दोनों",
+        "Neither 1 nor 2 / न तो 1, न ही 2"
+      ],
+      "answer": "c",
+      "explanation": "Both are correct: every public authority designates Public Information Officers, and information concerning the life or liberty of a person is to be supplied within forty-eight hours."
+    },
+    {
+      "id": "fx-14",
+      "case": "newlines-paragraphs",
+      "subject": "CSAT · Comprehension",
+      "lang": "en",
+      "stem": "Read the extract and answer the question that follows.\n\nA constitution is not merely a list of institutions. It is also a statement of the values that those institutions are expected to serve, and a set of procedures for settling disagreement without violence.\n\nA rule that is never enforced, however, teaches citizens that the text is decoration.\n\nWhich of the following best captures the point the extract makes?",
+      "options": [
+        "Institutions matter less than the values written into a constitution",
+        "A constitution works only when its rules are both stated and enforced",
+        "Disagreement is best settled outside the framework of a constitution",
+        "A written constitution is a decoration with no practical effect"
+      ],
+      "answer": "b",
+      "explanation": "The extract pairs values with procedures and then warns that an unenforced rule turns the text into decoration, which is the same as saying that both statement and enforcement are needed."
+    },
+    {
+      "id": "fx-15",
+      "case": "long-options",
+      "subject": "Indian Economy",
+      "lang": "en",
+      "stem": "A government decides to raise the minimum support price of a cereal sharply above the cost of production, and to buy every quantity offered at that price. Which one of the following is the most likely medium-term consequence?",
+      "options": [
+        "Farmers shift area towards the cereal, procurement stocks rise beyond what the budget can hold, and the surplus is either exported at a loss or carried at a growing storage cost",
+        "Farmers shift area away from the cereal because a higher price reduces the quantity that the market is willing to buy at that price, leaving the procurement agency with no stock to buy",
+        "Consumer prices of the cereal fall immediately, because a higher support price is a subsidy paid to consumers and not to farmers",
+        "The cereal disappears from the market altogether, because a price floor above the market price makes production unprofitable for every farmer"
+      ],
+      "answer": "a",
+      "explanation": "A price floor with unlimited procurement raises the return on that crop, so area and output rise; the state then holds stocks it cannot sell at home without undercutting the floor."
+    },
+    {
+      "id": "fx-16",
+      "case": "long-unbroken-string",
+      "subject": "Governance",
+      "lang": "en",
+      "stem": "A candidate downloads the official instruction sheet from https://upsc.gov.in/sites/default/files/Instructions-for-candidates-appearing-in-the-Civil-Services-Preliminary-Examination-2026.pdf and finds a token printed as abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz. Neither the address nor the token may be broken by a hyphen. Which one of the following is the most appropriate way for the page to display them?",
+      "options": [
+        "Let the address wrap at any character, so that the column never widens beyond the card",
+        "Force the address onto one line and allow the page to scroll sideways",
+        "Remove the address from the page, since it cannot be wrapped",
+        "Print the address as an image, so that it cannot wrap at all"
+      ],
+      "answer": "a",
+      "explanation": "A long unbroken string must be allowed to break; otherwise it widens the card and the whole page scrolls sideways."
+    },
+    {
+      "id": "fx-17",
+      "case": "figure-missing-image",
+      "subject": "CSAT · Data Interpretation",
+      "lang": "en",
+      "images": [
+        "fixture-figure-not-in-repo.webp"
+      ],
+      "stem": "The chart below shows the number of households in five districts that received a water connection in each year from 2021 to 2025. Which district shows the steepest rise between 2021 and 2025?",
+      "options": [
+        "Aruna",
+        "Champa",
+        "Dolavi",
+        "Eran"
+      ],
+      "answer": "b",
+      "explanation": "This fixture deliberately points at a file that is not in the repository, so the QA page shows what a broken figure path looks like."
+    },
+    {
+      "id": "fx-18",
+      "case": "straight-quotes",
+      "subject": "Environment & Ecology",
+      "lang": "en",
+      "stem": "The committee's report, titled \"State of the Forest\", says that the state's own figures don't match the survey's estimates. Which one of the following is the committee's finding?",
+      "options": [
+        "The state's figures and the survey's estimates agree",
+        "The state's figures don't match the survey's estimates",
+        "The survey has no estimates for the state",
+        "The committee's report doesn't discuss the state"
+      ],
+      "answer": "b",
+      "explanation": "Straight quotes and apostrophes are kept exactly as stored; the renderer escapes them and never lets them break the markup."
+    },
+    {
+      "id": "fx-19",
+      "case": "single-line-stem",
+      "subject": "Geography",
+      "lang": "en",
+      "stem": "Which one of the following states is the largest producer of coffee in India?",
+      "options": [
+        "Karnataka",
+        "Kerala",
+        "Tamil Nadu",
+        "Andhra Pradesh"
+      ],
+      "answer": "a",
+      "explanation": "Karnataka grows the largest share of India's coffee, most of it in Kodagu, Chikkamagaluru and Hassan."
+    }
+  ]
+}

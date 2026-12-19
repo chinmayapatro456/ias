@@ -54,6 +54,10 @@
   <!-- Quiz UI: presentation layer only. Loaded last so it wins over
        prelims.css / refresh.css without !important. -->
   <link rel="stylesheet" href="../assets/css/quiz-ui.css?v=20261219a">
+  <!-- Question text: measure, leading, number column, tables, passages,
+       maths and the Devanagari fallback. Loaded after quiz-ui.css so it
+       settles the values prelims.css and quiz-ui.css both set. -->
+  <link rel="stylesheet" href="../assets/css/question-text.css?v=20261219b">
   <link rel="stylesheet" href="../assets/css/print.css?v=20261218b" media="print">
   <!-- Prefetch the page under the pointer or finger, so a tap lands on an
        already-warm document. Ignored by browsers without Speculation Rules. -->
@@ -473,7 +477,7 @@
   <script src="../assets/js/nav.js?v=20261218b" defer></script>
   <script src="../assets/js/smooth.js?v=20261218d" defer></script>
   <script src="../assets/js/motion.js?v=20261218b" defer></script>
-  <script src="../assets/js/prelims-format.js?v=20261218b" defer></script>
+  <script src="../assets/js/prelims-format.js?v=20261219b" defer></script>
   <script src="../assets/js/prelims.js?v=20261218b" defer></script>
   <script src="../assets/js/quiz-ui.js?v=20261219a" defer></script>
 </body>

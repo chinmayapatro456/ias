@@ -34,6 +34,12 @@
   var reviewFilter = 'wrong';
   var timerId = null;
 
+  /* The passage showing in the question card, and the number of questions in
+     its group. A passage is stored once and shared, so it is built once per
+     group: moving to the next question of the same group leaves the same
+     element — and the reader's expanded or collapsed choice — as it was. */
+  var passageKey = null;
+
   /* ---------------------------------------------------------------- utils */
   function $(id) {
     return document.getElementById(id);
@@ -45,6 +51,53 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  /* Presentation helpers. A CSAT stem is stored as one flat string, exactly
+     like a Prelims one, so it goes through the same presentation module
+     (assets/js/prelims-format.js): statements become a list, a code footer
+     leaves the last statement, Statement-I / II get their own lines and a
+     passage becomes paragraphs. The module only reads; the data is untouched.
+     If it is not on the page (an older cached HTML), everything falls back to
+     escaped plain text and the page still works. */
+  function fmt() {
+    return window.PrelimsFormat || null;
+  }
+
+  function stemHtml(text) {
+    var f = fmt();
+    if (f && typeof f.stem === 'function') {
+      try {
+        return f.stem(text);
+      } catch (e) {
+        /* fall through to plain text */
+      }
+    }
+    return escapeHtml(text);
+  }
+
+  function optionHtml(text) {
+    var f = fmt();
+    if (f && typeof f.option === 'function') {
+      try {
+        return f.option(text);
+      } catch (e) {
+        /* fall through to plain text */
+      }
+    }
+    return escapeHtml(text);
+  }
+
+  function passageHtml(text) {
+    var f = fmt();
+    if (f && typeof f.passage === 'function') {
+      try {
+        return f.passage(text);
+      } catch (e) {
+        /* fall through to plain text */
+      }
+    }
+    return '<p class="q-passage-para">' + escapeHtml(text) + '</p>';
   }
 
   function round2(n) {
@@ -322,6 +375,7 @@
       remainingSec: isCountdown ? FULL_DURATION_SEC : 0,
       elapsedSec: 0
     };
+    passageKey = null;
 
     var modeEl = $('csat-mode-label');
     if (modeEl) modeEl.textContent = label;
@@ -383,6 +437,52 @@
     }, 1000);
   }
 
+  /* ------------------------------------------------------------- passage */
+
+  /* How many questions in a row share this passage (the stored string is the
+     group key, exactly as the data models it). */
+  function passageRun(index) {
+    var list = session.questions;
+    var key = list[index].passage;
+    var n = 1;
+    var i;
+    for (i = index - 1; i >= 0 && list[i].passage === key; i--) n += 1;
+    for (i = index + 1; i < list.length && list[i].passage === key; i++) n += 1;
+    return n;
+  }
+
+  /* Builds the passage block once per group. It is a <details> element, so it
+     can be collapsed and expanded with the keyboard or a tap, and because the
+     element is left alone for the rest of the group the reader's choice
+     survives the move to the next question. */
+  function renderPassage(q, index) {
+    var el = $('csat-q-passage');
+    if (!el) return;
+
+    if (!q.passage) {
+      el.hidden = true;
+      el.innerHTML = '';
+      passageKey = null;
+      return;
+    }
+
+    el.hidden = false;
+    if (passageKey === q.passage) return;
+
+    passageKey = q.passage;
+    var n = passageRun(index);
+
+    el.innerHTML =
+      '<details class="q-passage-block" open>' +
+      '<summary>Passage' +
+      (n > 1 ? '<span class="q-passage-note"> shared by ' + n + ' questions</span>' : '') +
+      '</summary>' +
+      '<div class="q-passage-body">' +
+      passageHtml(q.passage) +
+      '</div>' +
+      '</details>';
+  }
+
   function renderQuestion() {
     if (!session) return;
     var q = session.questions[session.index];
@@ -410,16 +510,7 @@
         : 'This question has no single key in the source (Decision-Making items are graded by preference). It is shown for practice and never scored.';
     }
 
-    var passageEl = $('csat-q-passage');
-    if (passageEl) {
-      if (q.passage) {
-        passageEl.hidden = false;
-        passageEl.textContent = q.passage;
-      } else {
-        passageEl.hidden = true;
-        passageEl.textContent = '';
-      }
-    }
+    renderPassage(q, session.index);
 
     /* Charts, tables and figure matrices lifted out of the source PDF */
     var figEl = $('csat-q-figure');
@@ -441,7 +532,7 @@
     }
 
     var stemEl = $('csat-q-stem');
-    if (stemEl) stemEl.textContent = q.stem;
+    if (stemEl) stemEl.innerHTML = stemHtml(q.stem);
 
     var chosen = session.answers[q.id];
     var optsEl = $('csat-q-options');
@@ -464,7 +555,7 @@
             (chosen === key) + '">' +
             '<span class="option-key">' + key.toUpperCase() + '</span>' +
             '<span class="option-text">' +
-            (q.optionImages ? 'Figure (' + key + ')' : escapeHtml(text)) +
+            (q.optionImages ? 'Figure (' + key + ')' : optionHtml(text)) +
             '</span>' +
             '</button>'
           );
@@ -778,6 +869,17 @@
     renderReviewList();
   }
 
+  /* The same grouping rule in the review list: the passage is printed once for
+     a run of questions that share it, in a block the reader can collapse. */
+  function reviewPassageRun(items, index) {
+    var key = items[index].q.passage;
+    var n = 1;
+    var i;
+    for (i = index - 1; i >= 0 && items[i].q.passage === key; i--) n += 1;
+    for (i = index + 1; i < items.length && items[i].q.passage === key; i++) n += 1;
+    return n;
+  }
+
   function renderReviewList() {
     if (!lastReport) return;
     var listEl = $('csat-review-list');
@@ -795,7 +897,7 @@
     }
 
     listEl.innerHTML = items
-      .map(function (item) {
+      .map(function (item, idx) {
         var q = item.q;
         var badge =
           item.outcome === 'correct'
@@ -812,7 +914,7 @@
             var cls = 'review-opt';
             if (item.outcome !== 'unscored' && key === q.answer) cls += ' is-right-key';
             else if (key === item.userAns && item.outcome === 'wrong') cls += ' is-user-wrong';
-            return '<li class="' + cls + '"><strong>' + key.toUpperCase() + '.</strong> ' + (q.optionImages ? 'Figure (' + key + ')' : escapeHtml(text)) + '</li>';
+            return '<li class="' + cls + '"><strong>' + key.toUpperCase() + '.</strong> ' + (q.optionImages ? 'Figure (' + key + ')' : optionHtml(text)) + '</li>';
           })
           .join('');
 
@@ -822,7 +924,19 @@
           '<span class="tag tag--accent">' + q.year + '</span>' +
           '<span class="tag tag--sky">' + escapeHtml(q.topic) + '</span>' +
           '</div>' +
-          (q.passage ? '<p class="review-passage">' + escapeHtml(q.passage) + '</p>' : '') +
+          (q.passage && idx > 0 && items[idx - 1].q.passage === q.passage
+            ? ''
+            : q.passage
+            ? '<details class="q-passage-block review-passage" open>' +
+              '<summary>Passage' +
+              (reviewPassageRun(items, idx) > 1
+                ? '<span class="q-passage-note"> shared by ' + reviewPassageRun(items, idx) + ' questions</span>'
+                : '') +
+              '</summary>' +
+              '<div class="q-passage-body">' +
+              passageHtml(q.passage) +
+              '</div></details>'
+            : '') +
           (q.images && q.images.length
             ? '<div class="review-figure">' +
               q.images
@@ -832,7 +946,7 @@
                 .join('') +
               '</div>'
             : '') +
-          '<p class="q-stem" style="margin-top:0.75rem">' + escapeHtml(q.stem) + '</p>' +
+          '<div class="q-stem" style="margin-top:0.75rem">' + stemHtml(q.stem) + '</div>' +
           '<ul class="review-options">' + optsHtml + '</ul>' +
           (q.explanation ? '<p class="review-explanation"><strong>Why:</strong> ' + escapeHtml(q.explanation) + '</p>' : '') +
           '</article>'

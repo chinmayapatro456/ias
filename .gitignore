@@ -1,0 +1,23 @@
+# Local only — third-party question datasets and scratch files never ship.
+# Keep downloaded datasets beside the repository, not inside it (see
+# tools/README.md), or here under one of these names; either way they stay
+# untracked.
+
+datasets/
+local-data/
+*.ndjson
+*.jsonl
+*.parquet
+*.sqlite
+*.db
+
+# Lint output
+lint-report*.json
+*-report.json
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

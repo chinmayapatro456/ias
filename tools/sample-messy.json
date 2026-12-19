@@ -1,0 +1,73 @@
+[
+  {
+    "id": "sample-01",
+    "stem": "Consider the following statements about the Deccan trap: 1. It was formed by fissure eruptions in the late Cretaceous. 2. Its soil is rich in potash but poor in phosphoric acid. 3. It underlies most of the Konkan coast. Which of the statements given above are correct?",
+    "options": [
+      "1 and 2 only",
+      "2 and 3 only",
+      "1 and 3 only",
+      "1, 2 and 3"
+    ],
+    "answer": "d",
+    "explanation": "All three are correct: the traps are Deccan flood basalts, their black soil is rich in potash and lime but poor in phosphoric acid, and they underlie the Konkan."
+  },
+  {
+    "id": "sample-02",
+    "stem": "Which one of the following is the largest  producer of natural rubber in India?",
+    "options": [
+      "Kerala",
+      "Kerala",
+      "Tripura",
+      "Karnataka"
+    ],
+    "answer": "a",
+    "explanation": "Kerala."
+  },
+  {
+    "id": "sample-03",
+    "stem": "With reference to the Z iyarat system, which one of the following is correct?",
+    "options": [
+      "Only 1 and 2",
+      "1and 2",
+      "3only",
+      "Answer: 1 and 3"
+    ],
+    "answer": "e",
+    "explanation": "nan"
+  },
+  {
+    "id": "sample-04",
+    "stem": "",
+    "options": [
+      "First option",
+      "",
+      "Third option",
+      "Fourth option"
+    ],
+    "answer": "",
+    "explanation": ","
+  },
+  {
+    "id": "sample-05",
+    "stem": "The committee's report says the state's figures don't match the survey's estimates. Which one of the following is the finding?",
+    "options": [
+      "They agree",
+      "They don't match",
+      "There is no survey",
+      "The report is silent"
+    ],
+    "answer": "b",
+    "explanation": "The report says the two sets of figures don't match."
+  },
+  {
+    "id": "sample-06",
+    "stem": "Consider the following pairs: 1. Bhitarkanika : Odisha 2. Silent Valley : Kerala How many of the pairs given above are correctly matched?",
+    "options": [
+      "Only one",
+      "Only two",
+      "Both",
+      "Neither"
+    ],
+    "answer": "c"
+  }
+]

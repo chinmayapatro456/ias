@@ -17,6 +17,20 @@
      - the instruction words that decide the answer ("not", "only", "except",
        "correctly matched", "select the answer") in heavier type
 
+   Three more jobs, all render-time:
+
+     - stored line breaks. "\n\n" is a paragraph break and a single "\n" a
+       line break inside one; both become markup here. A record with no
+       newlines at all still goes through the pattern reader above, so a
+       flattened stem gets its structure back.
+     - maths. Exponents, roots, fractions, <= >= != and pi are set the way the
+       CSAT paper prints them, but only in text that already looks like maths;
+       everything is substituted into escaped HTML, so a "<" in the source can
+       never open a tag.
+     - passages. PrelimsFormat.passage() turns a stored CSAT passage into
+       paragraphs, keeping any "Passage-I" / "Directions for the following"
+       markers as their own lines.
+
    It only reads the text; the data file is untouched.
    ========================================================================== */
 
@@ -25,9 +39,16 @@
 
   var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
+  /* The Hindi closing prompt uses the same shapes; the danda is the sentence
+     stop that a marker can follow. */
   var ASK_WORDS =
     'Which|In which|In how many|How many|Select|Choose|What|Match|Identify|Arrange|' +
-    'Based on the above|Now consider|The correct|Consider the following';
+    'Based on the above|Now consider|The correct|Consider the following|' +
+    'उपर्युक्त|निम्नलिखित में से|कौन-से|कौन से|कौन|इनमें से|सही कथन';
+
+  /* A sentence stop that can open a new block. The danda (।) and the double
+     danda (॥) count, so a Hindi statement list is read as a list. */
+  var STOP = '.:;?!\u0964\u0965';
 
   var LABEL_RE =
     /(?:^|\s)(Statement\s*-?\s*(?:I{1,3}|IV|V|VI|VII|VIII)\s*:|Assertion\s*\(A\)\s*:|Reason\s*\(R\)\s*:)/g;
@@ -35,7 +56,7 @@
   /* A list marker only starts a list where a list can start: at the very
      beginning, or after a sentence terminator, a colon or a closing bracket.
      Without this, "statement I. Next sentence" would look like a marker. */
-  var ANCHOR_BEFORE = /[.:;?!)]$/;
+  var ANCHOR_BEFORE = /[.:;?!)\u0964\u0965]$/;
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -59,7 +80,38 @@
     /(^|[^\w-])(select the answer|not correctly matched|incorrectly matched|correctly matched|except|not|only)(?![\w-])/gi;
 
   function emph(str) {
-    return esc(str).replace(EMPH_RE, '$1<strong class="q-em">$2</strong>');
+    return maths(esc(str).replace(EMPH_RE, '$1<strong class="q-em">$2</strong>'));
+  }
+
+  /* Maths ----------------------------------------------------------------
+     The CSAT paper prints x2 for x squared, 3/4, √x and <, and the extracted
+     text keeps those as plain characters. A substitution only runs when the
+     line already reads as maths (a root, an exponent, a comparison or pi), so
+     prose is never rewritten. Everything below edits already-escaped text:
+     "&lt;=" becomes the ≤ character, never a tag. */
+  var MATH_HINT =
+    /[\u221a\u2264\u2265\u2260\u00b1^]|\bsqrt\s*\(|&lt;|&gt;|(?:^|[^\w])pi(?:[^\w]|$)|(?:^|[^\d.])\d{1,2}\s*\/\s*\d{1,2}(?![\d/.])/;
+
+  function maths(html) {
+    if (!MATH_HINT.test(html)) return html;
+    return html
+      .replace(/&lt;\s*=/g, '\u2264')
+      .replace(/&gt;\s*=/g, '\u2265')
+      .replace(/&lt;\s*&gt;/g, '\u2260')
+      .replace(/!=/g, '\u2260')
+      .replace(/\+\/-/g, '\u00b1')
+      .replace(/(^|[^\w])pi(?![\w])/g, '$1\u03c0')
+      .replace(/([\w)\u03c0])\s*\*\s*(?=[\w(\u03c0])/g, '$1 \u00d7 ')
+      .replace(/\bsqrt\s*\(([^()<>]{1,24})\)/g, '\u221a<span class="q-radicand">$1</span>')
+      .replace(/\u221a\(([^()<>]{1,24})\)/g, '\u221a<span class="q-radicand">$1</span>')
+      .replace(/\^\{([^{}<]{1,12})\}/g, '<sup>$1</sup>')
+      .replace(/\^(-?\d{1,2})(?![\d])/g, '<sup>$1</sup>')
+      .replace(/(^|[^\w>])([A-Za-z])([2-4])(?![\w])/g, '$1$2<sup>$3</sup>')
+      .replace(
+        /(^|[^\d/.])(\d{1,2})\s*\/\s*(\d{1,2})(?![\d/.])/g,
+        '$1<span class="q-frac"><span class="q-frac-n">$2</span>' +
+          '<span class="q-frac-d">$3</span></span>'
+      );
   }
 
   /* One flat line: the source PDF lost its newlines, so collapse runs of
@@ -79,7 +131,7 @@
   function findMarkers(text) {
     var out = [];
     /* "I. India", "1) He/She", "(A) Natrajan", "(i) Urban Micro Enterprises" */
-    var re = /(^|[\s:;])(?:\(([ivx]{1,4})\)|\(?((?:[IVX]{1,4})|(\d{1,2})|([A-H]))([.)]))\s/g;
+    var re = /(^|[\s:;\u0964\u0965])(?:\(([ivx]{1,4})\)|\(?((?:[IVX]{1,4})|(\d{1,2})|([A-H]))([.)]))\s/g;
     var m;
 
     while ((m = re.exec(text)) !== null) {
@@ -174,11 +226,18 @@
     });
   }
 
+  /* The closing instruction. The bank prints four shapes of it — "Select the
+     answer…", "Select the correct answer…", "…using the code given below" and
+     "…from the codes given below" — and the old pattern only knew the first,
+     so 898 stems kept the footer glued to their last statement. */
+  var FOOTER_RE =
+    /\b(?:Select|Choose)\s+the\s+(?:correct\s+)?answer\s+(?:using|from)\s+the\s+codes?\s+given\s+below[^?]*[:.?]?\s*$/i;
+
   /* Splits the tail of a statement list into the statement itself, the ask
      line and the code footer. */
   function splitTail(body) {
     var footer = '';
-    var fm = body.match(/\bSelect the answer using the code given below[^?]*[:?]?\s*$/i);
+    var fm = body.match(FOOTER_RE);
     if (fm) {
       footer = flat(fm[0]);
       body = body.slice(0, fm.index);
@@ -187,7 +246,7 @@
     var ask = '';
     if (/\?\s*$/.test(flat(body))) {
       /* Prefer a boundary after a sentence terminator ... */
-      var re = new RegExp('(?:[.?!:]\\s+)(?=(?:' + ASK_WORDS + '))', 'g');
+      var re = new RegExp('(?:[' + STOP + ']\\s+)(?=(?:' + ASK_WORDS + '))', 'g');
       var last = -1;
       var m;
       while ((m = re.exec(body)) !== null) {
@@ -310,7 +369,18 @@
               var marker = i === 0 && row.marker
                 ? '<span class="q-marker">' + esc(row.marker) + '</span> '
                 : '';
-              return '<td>' + marker + emph(cell) + '</td>';
+              /* A pairs table printed without column labels still gets a real
+                 header cell per row: the item itself, as th scope="row". */
+              if (i === 0 && opts.rowHeaders) {
+                return '<th scope="row">' + marker + emph(cell) + '</th>';
+              }
+              /* A cell that is nothing but a number is set on the right, so a
+                 data table's columns line up on their digits. */
+              var numeric =
+                !marker && /^[\u20b9$]?\s?[-+(]?\d[\d,.]*\s?%?\)?$/.test(flat(cell));
+              return (
+                '<td' + (numeric ? ' class="q-cell-value"' : '') + '>' + marker + emph(cell) + '</td>'
+              );
             })
             .join('');
           if (row.serial) cells = '<td class="q-cell-num">' + esc(row.serial) + '</td>' + cells;
@@ -352,7 +422,7 @@
     }
 
     var html = intro ? '<p class="q-para">' + emph(intro) + '</p>' : '';
-    html += tableHtml(headers, rows, { className: 'q-table--pairs' });
+    html += tableHtml(headers, rows, { className: 'q-table--pairs', rowHeaders: !headers });
     return html;
   }
 
@@ -481,6 +551,27 @@
     return [{ text: flat(cell), before: null, after: after }];
   }
 
+  /* The intro line of a table is glued to the first header cell ("… details
+     given below: Sl. No."). It is a lead sentence, not a column label. */
+  function splitHeaderLead(header) {
+    var m = header[0].match(/^(.*:)\s+([^:]{1,30})$/);
+    if (!m) m = header[0].match(/^(.*\.)\s+([^:]{1,30})$/);
+    if (m && m[1].split(/\s+/).length >= 5) {
+      header[0] = m[2];
+      return m[1];
+    }
+    return '';
+  }
+
+  /* A cell often carries the start of the next row ("50.0 Bela"): the number
+     belongs to this row, the label to the next. The split is only made where a
+     cell ends in a digit or a bracket and a short capitalised label follows. */
+  function splitGlued(cell) {
+    var m = cell.match(/^(.*[\d)%])\s+([A-Z][^:]{0,30})$/);
+    if (!m) return [cell];
+    return [m[1], m[2]];
+  }
+
   function pipeTableHtml(text) {
     var cells = text.split(/\s*\|\s*/);
     if (cells.length < 4) return null;
@@ -526,6 +617,7 @@
         header[0] = parts[parts.length - 1];
       }
     }
+    if (!intro) intro = splitHeaderLead(header);
 
     /* Every row must agree with the header, or the pipes were not a table. */
     var cols = data[0].cells.length;
@@ -551,6 +643,230 @@
 
     var html = intro ? '<p class="q-para">' + emph(intro) + '</p>' : '';
     html += tableHtml(headers, rows, { className: 'q-table--rows' });
+    if (tail.ask) html += '<p class="q-ask">' + emph(tail.ask) + '</p>';
+    if (tail.footer) html += '<p class="q-foot">' + emph(tail.footer) + '</p>';
+    return html;
+  }
+
+  /* Stored line breaks ---------------------------------------------------
+     HTML collapses newlines, so a stored break has to become markup. The bank
+     stores every stem as one flat string, but a hand-written or a future
+     record may keep real breaks: "\n\n" is a paragraph break, a single "\n" a
+     line break inside one. Normalising happens here, at render time, and the
+     stored string is never touched. */
+  function normalise(text) {
+    return String(text == null ? '' : text)
+      .replace(/\r\n?/g, '\n')
+      .replace(/\u00a0/g, ' ')
+      .replace(/[ \t]+\n/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
+  /* "1. ", "(i) ", "III) ", "(a) " at the start of a stored line. */
+  var LINE_MARKER = /^\s*(?:\(([ivx]{1,4})\)|\(([a-h])\)|(\d{1,2}|[IVX]{1,4}|[a-h])([.)]))\s*(?=\S)/;
+
+  function lineMarker(line) {
+    var m = String(line).match(LINE_MARKER);
+    if (!m) return null;
+    var pre = m[1] || m[2] ? '(' : '';
+    var marker = m[1] || m[2] || m[3];
+    var sep = m[4] || ')';
+    var style = /^\d+$/.test(marker)
+      ? 'num'
+      : /^[IVX]+$/.test(marker) || (pre && /^[ivx]+$/.test(marker))
+      ? 'roman'
+      : 'letter';
+    return {
+      pre: pre,
+      marker: marker,
+      sep: sep,
+      style: style,
+      value: markerValue(marker.toUpperCase(), style),
+      rest: line.slice(m[0].length).trim()
+    };
+  }
+
+  /* Consecutive stored lines that count up — "1. … 2. … 3. …" — are one list.
+     Two is the minimum: a lone "1." is a numbered sentence, not a list. */
+  function lineRun(lines, start) {
+    var first = lineMarker(lines[start]);
+    if (!first) return null;
+    var items = [first];
+    for (var i = start + 1; i < lines.length; i++) {
+      var next = lineMarker(lines[i]);
+      if (!next || next.style !== first.style) break;
+      if (next.value !== items[items.length - 1].value + 1) break;
+      items.push(next);
+    }
+    return items.length >= 2 ? { items: items } : null;
+  }
+
+  /* A line that is nothing but the closing question: "Which of the statements
+     given above is/are correct?". It sits on its own stored line, so it is the
+     ask, not a paragraph. */
+  function isAskLine(text) {
+    return (
+      /\?\s*$/.test(text) &&
+      new RegExp('^(?:' + ASK_WORDS + ')', 'i').test(text)
+    );
+  }
+
+  /* Lines that are not a list: a lead line, the ask, the code footer. A single
+     "\n" is a line break, so the lines stay on their own rows. */
+  function proseHtml(lines) {
+    var ask = '';
+    var footer = '';
+    var last = lines[lines.length - 1];
+    var tail = splitTail(last);
+    if (tail.ask || tail.footer) {
+      ask = tail.ask;
+      footer = tail.footer;
+      last = tail.head;
+    } else if (isAskLine(last)) {
+      ask = last;
+      last = '';
+    }
+    var body = lines.slice(0, -1);
+    if (last) body.push(last);
+
+    var html = body.length
+      ? '<p class="q-para">' +
+        body
+          .map(function (l) {
+            return emph(l);
+          })
+          .join('<br>') +
+        '</p>'
+      : '';
+    if (ask) html += '<p class="q-ask">' + emph(ask) + '</p>';
+    if (footer) html += '<p class="q-foot">' + emph(footer) + '</p>';
+    return html;
+  }
+
+  /* A stored line that opens a labelled statement: "Statement-I:",
+     "Assertion (A)", "Reason (R)". */
+  var LABEL_LINE =
+    /^(?:Statement\s*-?\s*(?:I{1,3}|IV|V|VI|VII|VIII)|Assertion\s*\(A\)|Reason\s*\(R\))\s*:/i;
+
+  function linesBlockHtml(rawLines) {
+    var lines = rawLines
+      .map(function (l) {
+        return l.trim();
+      })
+      .filter(Boolean);
+    if (!lines.length) return '';
+    if (lines.length === 1) return stemFlat(lines[0]);
+    /* A "|" table needs its cells on one line — the pipe reader owns it. */
+    if (
+      lines.some(function (l) {
+        return /\s\|\s/.test(l);
+      })
+    ) {
+      return stemFlat(lines.join(' '));
+    }
+    /* Assertion (A) / Reason (R) and Statement-I / II each on their own line:
+       the label reader sets them as q-line blocks with the label in heavier
+       type. */
+    if (
+      lines.filter(function (l) {
+        return LABEL_LINE.test(l);
+      }).length >= 2
+    ) {
+      return textBlockHtml(lines.join(' '));
+    }
+
+    var out = '';
+    var pending = [];
+    var i = 0;
+
+    while (i < lines.length) {
+      var run = lineRun(lines, i);
+      if (run) {
+        var items = run.items.map(function (it) {
+          return { pre: it.pre, marker: it.marker, sep: it.sep, text: it.rest };
+        });
+        var lead = pending.join(' ');
+        pending = [];
+
+        /* "Consider the following pairs:" + "Name : Place" lines is a table. */
+        var asTable =
+          /following pairs/i.test(lead) &&
+          items.every(function (it) {
+            return PAIR_SEP.test(it.text);
+          })
+            ? pairsTableHtml(lead, items)
+            : null;
+
+        if (asTable) out += asTable;
+        else {
+          if (lead) out += proseHtml([lead]);
+          out += listHtml(items);
+        }
+        i += run.items.length;
+      } else {
+        pending.push(lines[i]);
+        i += 1;
+      }
+    }
+    if (pending.length) out += proseHtml(pending);
+    return out;
+  }
+
+  /* A table printed without row numbers — "District | Households | Share" —
+     has no marker to cut it into rows, so the row width is read from the grid
+     itself: the width that makes every row the same shape, with a label in the
+     first column and at least one numeric column beside it. If no width fits,
+     the text is not a table and is left exactly as stored. */
+  function gridTableHtml(text) {
+    if (text.indexOf('|') === -1) return null;
+
+    /* The closing question rides in the last cell: take it out first. */
+    var tail = splitTail(text);
+    var core = tail.head || text;
+
+    var cells = [];
+    core.split(/\s*\|\s*/).forEach(function (c) {
+      splitGlued(flat(c)).forEach(function (piece) {
+        cells.push(piece);
+      });
+    });
+    if (cells.length < 8) return null;
+
+    var header = null;
+    var body = null;
+    for (var n = 2; n <= 8; n++) {
+      if (cells.length % n !== 0) continue;
+      var grid = [];
+      for (var i = 0; i < cells.length; i += n) grid.push(cells.slice(i, i + n));
+      if (grid.length < 3) continue;
+      var rows = grid.slice(1);
+      var labelFirst = rows.every(function (r) {
+        return r[0] && !/^[\d.,%\u20b9$]+$/.test(r[0]);
+      });
+      var numeric = rows.some(function (r) {
+        return r.slice(1).some(function (c) {
+          return /^[\d.,%]+$/.test(c);
+        });
+      });
+      if (labelFirst && numeric) {
+        header = grid[0];
+        body = rows;
+        break;
+      }
+    }
+    if (!header || !body) return null;
+
+    var intro = splitHeaderLead(header);
+
+    var html = intro ? '<p class="q-para">' + emph(intro) + '</p>' : '';
+    html += tableHtml(
+      header,
+      body.map(function (r) {
+        return { cells: r };
+      }),
+      { className: 'q-table--rows' }
+    );
     if (tail.ask) html += '<p class="q-ask">' + emph(tail.ask) + '</p>';
     if (tail.footer) html += '<p class="q-foot">' + emph(tail.footer) + '</p>';
     return html;
@@ -611,22 +927,138 @@
     return out;
   }
 
-  /* Public --------------------------------------------------------------- */
-
-  function stem(text) {
-    var t = flat(text);
-    if (!t) return '';
-
+  /* A stem with no stored newlines: one flat line, read for its patterns. */
+  function stemFlat(t) {
     var ml = matchListHtml(t);
     if (ml) return ml;
 
     var pt = pipeTableHtml(t);
     if (pt) return pt;
 
+    var gt = gridTableHtml(t);
+    if (gt) return gt;
+
     /* A stray pipe with no rows behind it ("(Indian Army Corps) |
        (Headquarters)") reads as two column labels. */
-    t = t.replace(/\s\|\s/g, ' / ');
-    return genericHtml(t);
+    return genericHtml(t.replace(/\s\|\s/g, ' / '));
+  }
+
+  /* Passages -------------------------------------------------------------
+     A CSAT passage is stored once, as one flat string, and shared by every
+     question in its group. "Directions for the following …" and "Passage-I"
+     are printed as their own lines, so each starts a paragraph; a passage
+     with no markers at all is set in paragraphs of about three sentences,
+     which is how the paper breaks it. No word is added, removed or reordered.
+     The instruction emphasis is left off here: a reading passage should not
+     have "not" and "only" picked out in bold. */
+
+  var PASSAGE_MARK =
+    /\b(?:Directions?\s+for\s+the\s+following|Passage\s*[-\u2013]?\s*(?:I{1,3}|IV|V|VI|\d))\b/gi;
+
+  var ABBREV =
+    /(?:\b(?:Mr|Mrs|Ms|Dr|Prof|Rs|No|St|vs|etc|i\.e|e\.g|viz|cf|Jr|Sr|Fig|Ltd|Co|Pvt|art|Art|Sec|sec)\.|(?:\b[A-Z]\.){2,})$/;
+
+  function sentences(text) {
+    var parts = text.match(/[^.!?]+(?:[.!?]+["')\]]*|$)\s*/g) || [text];
+    var out = [];
+    parts.forEach(function (part) {
+      var s = part.trim();
+      if (!s) return;
+      if (out.length && ABBREV.test(out[out.length - 1])) out[out.length - 1] += ' ' + s;
+      else out.push(s);
+    });
+    return out;
+  }
+
+  function paragraphise(text) {
+    var parts = sentences(text);
+    var words = text.split(/\s+/).length;
+    if (words <= 110 || parts.length < 4) return [text];
+
+    var paras = [];
+    var cur = [];
+    var count = 0;
+    parts.forEach(function (s) {
+      cur.push(s);
+      count += s.split(/\s+/).length;
+      if (cur.length >= 3 && count >= 45) {
+        paras.push(cur.join(' '));
+        cur = [];
+        count = 0;
+      }
+    });
+    if (cur.length) paras.push(cur.join(' '));
+    return paras;
+  }
+
+  function passageParagraphs(text) {
+    var src = normalise(text);
+    if (!src) return [];
+
+    var chunks = [];
+    var last = 0;
+    var m;
+    PASSAGE_MARK.lastIndex = 0;
+    while ((m = PASSAGE_MARK.exec(src)) !== null) {
+      if (m.index > last) chunks.push(src.slice(last, m.index));
+      last = m.index;
+    }
+    if (last < src.length) chunks.push(src.slice(last));
+    if (!chunks.length) chunks = [src];
+
+    var out = [];
+    chunks.forEach(function (chunk) {
+      var body = chunk.replace(/\s+/g, ' ').trim();
+      if (!body) return;
+      if (/^Directions?\s+for\s+the\s+following/i.test(body)) {
+        out.push({ text: body, kind: 'directions' });
+        return;
+      }
+      paragraphise(body).forEach(function (p) {
+        out.push({ text: p, kind: 'passage' });
+      });
+    });
+    return out;
+  }
+
+  function passage(text) {
+    return passageParagraphs(text)
+      .map(function (p) {
+        return (
+          '<p class="q-passage-para' +
+          (p.kind === 'directions' ? ' q-passage-directions' : '') +
+          '">' +
+          esc(p.text) +
+          '</p>'
+        );
+      })
+      .join('');
+  }
+
+  /* Public --------------------------------------------------------------- */
+
+  function stem(text) {
+    var src = normalise(text);
+    if (!src) return '';
+
+    var blocks = src.split(/\n[ \t]*\n+/);
+    var out = '';
+    for (var i = 0; i < blocks.length; i++) {
+      var block = blocks[i].trim();
+      if (!block) continue;
+      /* A closing question stored as its own block, after the statements: it is
+         the ask line. A stem that is nothing but one question keeps the plain
+         stem style, exactly as it renders today. */
+      if (out && block.indexOf('\n') === -1 && isAskLine(block)) {
+        out += '<p class="q-ask">' + emph(block) + '</p>';
+        continue;
+      }
+      out +=
+        block.indexOf('\n') === -1
+          ? stemFlat(flat(block))
+          : linesBlockHtml(block.split('\n'));
+    }
+    return out;
   }
 
   function option(text) {
@@ -652,5 +1084,5 @@
     return emph(t);
   }
 
-  window.PrelimsFormat = { stem: stem, option: option };
+  window.PrelimsFormat = { stem: stem, option: option, passage: passage };
 })();
