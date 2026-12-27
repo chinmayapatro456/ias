@@ -1,3 +1,17 @@
+## Mobile tab strip: the active pill stays on its tab (27 Dec 2026)
+
+Scope: `assets/js/nav.js` and `assets/css/base.css` only.
+
+On a phone the practice-mode tab strip (Topic Quiz / Year-Wise Paper / Custom
+Quiz / Revision) scrolls sideways. The sliding pill was placed with
+`getBoundingClientRect()` coordinates inside a scrolled container, so once the
+strip had scrolled the pill sat one tab to the left of the selected tab — behind
+"Custom Quiz" while "Revision" was active. The pill now adds the strip's
+`scrollLeft` / `scrollTop` to its offset, and the edge fade follows both sides:
+a left fade when the strip is scrolled away from its start, a right fade while
+more tabs remain, neither when the strip fits. Applies to every `.tabs` group in
+the site.
+
 ## Question text renders with its structure again — statements, pairs, passages, maths (19 Dec 2026)
 
 Scope: `assets/js/prelims-format.js`, `assets/js/csat.js`,
