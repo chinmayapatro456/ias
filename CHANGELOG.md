@@ -1,3 +1,28 @@
+## Mobile audit across the site: small-screen clipping fixed (27 Dec 2026)
+
+Every page was rendered at 320, 360 and 390px (touch emulation, dark theme) and
+checked for sideways scroll, elements past the viewport, text clipped by an
+overflow-hidden ancestor, undersized tap targets and tab-pill alignment.
+
+- **Home, 320px band facts.** The three-column `.band-facts` grid is narrower
+  than the mono coordinate ranges ("8°4′–37°6′ N" is 98px), so the nowrap values
+  ran into the next column — "97°25′ E3,214 km". Under 380px the three facts now
+  stack into one column. `assets/css/home.css`.
+- **Home, 320px exam timeline.** "Interview" clipped at the right edge at
+  1.12rem in its 60px column; below 360px the stage names step down to 0.9rem.
+  `assets/css/home.css`.
+- **About, phones.** The "The numbers as a table" `<summary>` was a 30px tap
+  line; it now carries a 44px target below 768px. `assets/css/about.css`.
+- **Cache busting.** `base.css`, `nav.js`, `home.css` and `about.css` move to
+  `?v=20261227a` in every page that loads them.
+
+Clean at all three widths: no page scrolls sideways, no element crosses the
+viewport, no clipped text; the tab pill stays on its active tab on every tab
+strip (prelims, csat, ca-quiz, syllabus, optional, about) at 360 and 1280.
+Left as is: the cube page's 10px mono chip labels (its own design), the 24px
+checkbox inside its 44px syllabus label, and a missing sample image on the
+hidden `/qa/` dev page.
+
 ## Mobile tab strip: the active pill stays on its tab (27 Dec 2026)
 
 Scope: `assets/js/nav.js` and `assets/css/base.css` only.

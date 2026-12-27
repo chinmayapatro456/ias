@@ -680,6 +680,14 @@ body.page-about {
   color: var(--accent-ink);
 }
 
+/* A phone taps this line to open the numbers table: give it the full 44px
+   target instead of the 30px desktop line. */
+@media (max-width: 767px) {
+  .data-details summary {
+    padding-block: 0.8rem;
+  }
+}
+
 .data-details[open] summary {
   margin-bottom: var(--space-3);
 }

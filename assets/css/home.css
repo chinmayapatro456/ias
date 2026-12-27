@@ -903,6 +903,16 @@
   }
 }
 
+/* Under 360px the three equal columns are narrower than "Interview" at
+   1.12rem, so the last stage name was clipped at the right edge. Step the
+   type down so all three names fit their column whole. */
+@media (max-width: 359px) {
+  .timeline-name {
+    font-size: 0.9rem;
+    letter-spacing: -0.02em;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cube,
   .hero-identity,
@@ -1412,6 +1422,16 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--band-muted);
+}
+
+/* Under ~380px the three equal columns are narrower than the coordinate
+   ranges ("8°4′–37°6′ N" is 98px in mono), so the nowrap values ran into the
+   next column. Stack the three facts into one column there. */
+@media (max-width: 379px) {
+  .band-facts {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
 }
 
 .band-link {
