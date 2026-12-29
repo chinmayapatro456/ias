@@ -1,3 +1,13 @@
+## Mains PYQs: Explain on Google on every question (29 Dec 2026)
+
+The same search link the practice quiz pages carry, added to the Mains question
+list. Each `pyq-item`'s action row now ends with an **Explain on Google** pill
+(`a.action-toggle.pyq-explain`) that opens a Google search for the question
+text in a new tab. Mains questions have no key, so the link is always visible
+rather than waiting for an answer. Query is the item's plain text, whitespace
+collapsed and capped at 1,200 characters. `assets/js/mains.js`,
+`assets/css/mains.css`; both move to `?v=20261229a` on the Mains page.
+
 ## Explain on Google: a search link once a question is answered (29 Dec 2026)
 
 The three practice banks carry answer keys but no explanations, so the quickest

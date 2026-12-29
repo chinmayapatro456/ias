@@ -251,6 +251,16 @@
   color: var(--accent-ink);
 }
 
+/* "Explain on Google": an anchor wearing the action-toggle pill — it opens a
+   web search for the question text in a new tab. */
+.pyq-explain {
+  text-decoration: none;
+}
+
+.pyq-explain svg {
+  flex: none;
+}
+
 .load-more-wrap {
   display: flex;
   justify-content: center;
