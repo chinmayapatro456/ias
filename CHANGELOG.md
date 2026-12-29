@@ -8,16 +8,18 @@ paper started.
 `renderQuestion()` in `assets/js/prelims.js`, `assets/js/csat.js` and
 `assets/js/ca-quiz.js` now remembers the index it last drew and, when the index
 changes (Next / Previous, the N and P keys, ArrowRight, or a palette jump),
-calls `scrollToQuestionTop()` — the quiz card's topbar back just under the
-sticky nav (nav height + 12px). Answering, clearing, flagging or bookmarking
-keeps the same index and never moves the page. Starting a paper resets the
-memory so its first question opens at the top too.
+calls `scrollToQuestionTop()` — the top of `.question-stage` back just under
+the sticky nav (nav height + 12px), so the year/topic tags and the stem are the
+first thing on screen (the topbar with the timer scrolls off above). Answering,
+clearing, flagging or bookmarking keeps the same index and never moves the
+page. Starting a paper resets the memory so its first question opens at the
+top too.
 
-- `prelims.js` → `?v=20261229b` on Prelims practice, `csat.js` → `?v=20261229b`
-  on CSAT practice, `ca-quiz.js` → `?v=20261229b` on CA quiz.
+- `prelims.js` → `?v=20261229c` on Prelims practice, `csat.js` → `?v=20261229c`
+  on CSAT practice, `ca-quiz.js` → `?v=20261229c` on CA quiz.
 - Checked headless at 1280×900 and 390×844 on all three pages: after Next,
-  Previous and the N key the topbar sits at 80px from the viewport top
-  (68px nav + 12px); selecting an option does not scroll.
+  Previous and the N key the question card's top edge sits at 80px from the
+  viewport top (68px nav + 12px); selecting an option does not scroll.
 
 ## Statement labels: the en dash and digit forms now split into their own lines (29 Dec 2026)
 

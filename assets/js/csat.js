@@ -363,16 +363,16 @@
 
   /* The stage keeps the page's scroll position when the engine swaps the
      question, so the next question would open part-way down its stem. Put the
-     top of the quiz card back just under the sticky nav, the same place the
-     first question of a paper opens at. */
+     top of the question card — its meta tags, then the stem — back just under
+     the sticky nav, so a question always opens at its first line. */
   function scrollToQuestionTop() {
-    var bar = document.querySelector('#view-quiz .quiz-topbar');
-    if (!bar) return;
+    var stage = document.querySelector('#view-quiz .question-stage');
+    if (!stage) return;
     var navH = 0;
     try {
       navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 0;
     } catch (e) {}
-    var y = bar.getBoundingClientRect().top + (window.pageYOffset || 0) - navH - 12;
+    var y = stage.getBoundingClientRect().top + (window.pageYOffset || 0) - navH - 12;
     window.scrollTo(0, Math.max(0, Math.round(y)));
   }
 
