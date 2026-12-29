@@ -573,6 +573,31 @@
   border-radius: var(--q-radius);
 }
 
+/* 7b ── Explain on Google -------------------------------------------------
+   Injected by quiz-ui.js: a link in the tools row, shown once an option is
+   picked, and one on every review card. Same button skin as the rest of the
+   row, with a search glyph in front of the label. */
+
+.quiz-explain-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.quiz-explain-btn[hidden] {
+  display: none;
+}
+
+.quiz-explain-btn svg {
+  flex: none;
+}
+
+.quiz-explain-btn--review {
+  margin-top: 0.9rem;
+}
+
 /* 8 ── Responsive and reduced motion -------------------------------------- */
 
 @media (max-width: 640px) {
@@ -626,5 +651,8 @@
   .quiz-display-tools,
   .q-trap {
     background: none;
+  }
+  .quiz-explain-btn {
+    display: none;
   }
 }

@@ -12,6 +12,8 @@
      4. Keyboard extras      — Enter submits, → goes to the next question
      5. Option state labels  — "Correct" / "Your answer", so state is never
                                carried by colour alone
+     6. Explain on Google    — once an option is picked, a link opens a
+                               Google search for the whole question text
 
    Everything is idempotent: the observers below re-run after each render and
    find nothing left to do, so nothing is ever wrapped twice.
@@ -189,6 +191,131 @@
     }
   }
 
+  /* ── 6 ── Explain on Google --------------------------------------------
+     The banks carry keys but no explanations, so the way to check one is to
+     search the question on the web. A link does exactly that: the passage,
+     stem and options are packed into one Google query and opened in a new
+     tab. It only reads the text the engine has already rendered, so keys,
+     scoring and state are untouched. */
+
+  var EXPLAIN_MAX = 1200;
+
+  var SEARCH_ICON =
+    '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.9" stroke-linecap="round" aria-hidden="true">' +
+    '<circle cx="7" cy="7" r="4.6"></circle><path d="M10.6 10.6L14 14"></path></svg>';
+
+  function flat(s) {
+    return String(s || '').replace(/\s+/g, ' ').trim();
+  }
+
+  /* innerText keeps a space where the blocks meet (statements, option lines);
+     textContent glues them together ("India:IThe Supreme Court"). */
+  function textOf(el) {
+    if (!el) return '';
+    return flat(el.innerText || el.textContent);
+  }
+
+  function optionTexts(root, selector) {
+    var out = [];
+    var list = root.querySelectorAll(selector);
+    for (var i = 0; i < list.length; i++) out.push(textOf(list[i]));
+    return out;
+  }
+
+  /* Passage + stem + options in one query. When that runs too long to be a
+     useful search, the passage goes first, then the options; the stem stays. */
+  function explainUrl(passage, stem, options) {
+    stem = flat(stem);
+    if (!stem) return '';
+    var query = [flat(passage), stem].concat(options).join(' ').replace(/\s+/g, ' ').trim();
+    if (query.length > EXPLAIN_MAX) query = [stem].concat(options).join(' ');
+    if (query.length > EXPLAIN_MAX) query = stem;
+    if (query.length > EXPLAIN_MAX) query = query.slice(0, EXPLAIN_MAX).replace(/\s+\S*$/, '');
+    return 'https://www.google.com/search?q=' + encodeURIComponent(query);
+  }
+
+  function explainLink() {
+    var a = document.createElement('a');
+    a.className = 'btn btn-secondary btn-sm quiz-explain-btn';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.title = 'Search this question on Google (opens in a new tab)';
+    a.setAttribute('data-quiz-explain', '1');
+    a.innerHTML = SEARCH_ICON + '<span>Explain on Google</span>';
+    return a;
+  }
+
+  /* CSAT passages are printed once for a run of questions, so a card further
+     down the run borrows the passage printed on the card above it. */
+  function sharedPassage(card) {
+    var own = card.querySelector('.q-passage-body');
+    if (own) return textOf(own);
+    var prev = card.previousElementSibling;
+    while (prev) {
+      if (prev.classList && prev.classList.contains('review-card')) {
+        var p = prev.querySelector('.q-passage-body');
+        if (p) return textOf(p);
+      }
+      prev = prev.previousElementSibling;
+    }
+    return '';
+  }
+
+  function enhanceExplain() {
+    /* Quiz stage: one link in the tools row, live only once an option is
+       picked, and gone again when the answer is cleared. */
+    var stage = document.querySelector('#view-quiz .question-stage');
+    if (stage) {
+      var row = stage.querySelector('.q-tools-row');
+      if (row) {
+        var link = row.querySelector('[data-quiz-explain]');
+        if (!link) {
+          link = explainLink();
+          row.insertBefore(link, row.firstChild);
+        }
+
+        var chosen = stage.querySelector('.option-btn.is-selected');
+        var stemEl = stage.querySelector('.q-stem');
+        var passageEl = stage.querySelector('.q-passage-body');
+        var url = chosen
+          ? explainUrl(
+              textOf(passageEl),
+              textOf(stemEl),
+              optionTexts(stage, '.option-text')
+            )
+          : '';
+
+        if (url) {
+          if (link.getAttribute('href') !== url) link.setAttribute('href', url);
+          if (link.hidden) link.hidden = false;
+        } else if (!link.hidden) {
+          link.hidden = true;
+          link.removeAttribute('href');
+        }
+      }
+    }
+
+    /* Review list: a link on every card. */
+    var cards = document.querySelectorAll('#view-results .review-card');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.querySelector('[data-quiz-explain]')) continue;
+      var stem = card.querySelector('.q-stem');
+      if (!stem) continue;
+      var href = explainUrl(
+        sharedPassage(card),
+        textOf(stem),
+        optionTexts(card, '.review-options li')
+      );
+      if (!href) continue;
+      var a = explainLink();
+      a.setAttribute('href', href);
+      a.className += ' quiz-explain-btn--review';
+      card.appendChild(a);
+    }
+  }
+
   /* ── enhance ----------------------------------------------------------- */
 
   var observer = null;
@@ -202,6 +329,7 @@
       tidyMarkers(stem);
     }
     labelOptions(document);
+    enhanceExplain();
   }
 
   function run() {

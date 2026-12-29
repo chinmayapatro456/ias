@@ -1,3 +1,22 @@
+## Explain on Google: a search link once a question is answered (29 Dec 2026)
+
+The three practice banks carry answer keys but no explanations, so the quickest
+way to check a question is to search it. `assets/js/quiz-ui.js` (shared by the
+Prelims, CSAT and CA quiz pages) now adds a small **Explain on Google** link.
+
+- **In the quiz.** The link sits first in the tools row of the question stage
+  and stays hidden until an option is picked; clearing the answer hides it
+  again. It opens Google in a new tab with the whole question as the query —
+  passage, stem and options, whitespace collapsed, capped at 1,200 characters
+  (the passage is dropped first, then the options, then the tail of the stem).
+- **In the review.** Every review card gets the same link under its options. A
+  CSAT card that shares the passage printed on the card above it borrows that
+  passage for its query.
+- Presentation only: the link reads the rendered question text, so keys,
+  scoring and quiz state are untouched. Styling in `assets/css/quiz-ui.css`
+  (hidden in print); `quiz-ui.css` and `quiz-ui.js` move to `?v=20261229a` on
+  all three pages.
+
 ## Mobile audit across the site: small-screen clipping fixed (27 Dec 2026)
 
 Every page was rendered at 320, 360 and 390px (touch emulation, dark theme) and
