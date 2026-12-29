@@ -877,7 +877,7 @@ window.PRELIMS_DATA = {
       question: "Who was the Provisional President of the Constituent Assembly before Dr. Rajendra Prasad took over ?",
       options: [{ key: "A", text: "C. Rajagopalachari" }, { key: "B", text: "Dr. B.R. Ambedkar" }, { key: "C", text: "T.T. Krishnamachari" }, { key: "D", text: "Dr. Sachchidananda Sinha" }] },
     { id: "upsc-2024-062", year: 2024, qno: 62, subject: "Indian Polity", topic: "Constitutional Framework & Development", answer: "A", flags: [], page: 87,
-      question: "With reference to the Government of India Act, 1935, consider the following statements : 1. Indian Provinces and Princely States. 2. Which of the statements given above is/are correct ?",
+      question: "With reference to the Government of India Act, 1935, consider the following statements : 1. It provided for the establishment of an All India Federation based on the union of the British Indian Provinces and Princely States. 2. Defence and Foreign Affairs were kept under the control of the federal legislature. Which of the statements given above is/are correct ?",
       options: [{ key: "A", text: "1 only" }, { key: "B", text: "2 only" }, { key: "C", text: "Both 1 and 2" }, { key: "D", text: "Neither 1 nor 2" }] },
     { id: "upsc-2024-063", year: 2024, qno: 63, subject: "Art & Culture", topic: "Literature & Languages", answer: "C", flags: [], page: 88,
       question: "Which one of the following is a work attributed to playwright Bhasa ?",

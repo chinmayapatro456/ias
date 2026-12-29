@@ -1,3 +1,22 @@
+## Prelims 2024 Q62: the dropped statements restored (29 Dec 2026)
+
+`upsc-2024-062` (Government of India Act, 1935) had lost both statements in the
+bank: the question read "1. Indian Provinces and Princely States. 2. Which of
+the statements given above is/are correct ?" — the second statement was the ask
+line and the first was a fragment of statement 1. The printed text is now in
+the record:
+
+1. It provided for the establishment of an All India Federation based on the
+   union of the British Indian Provinces and Princely States.
+2. Defence and Foreign Affairs were kept under the control of the federal
+   legislature.
+
+The key stays **A (1 only)**, which matches the printed answer and the
+statement analysis. Checked against several PYQ sources that agree word for
+word, and rendered through `PrelimsFormat.stem` — lead line, two numbered
+statements, ask line. `data/prelims-data.js` bumped to `?v=20261229a` on the
+Prelims practice page.
+
 ## Explain on Google: accent pill so it reads apart (29 Dec 2026)
 
 The Explain link now wears the terracotta accent instead of the neutral pill
