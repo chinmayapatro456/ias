@@ -1,3 +1,23 @@
+## Explain on Google: accent pill so it reads apart (29 Dec 2026)
+
+The Explain link now wears the terracotta accent instead of the neutral pill
+the other actions use, so it is the first thing the eye finds in a row of
+Clear / Flag / Bookmark (quiz and review) and Written / Bookmark (Mains) or
+Attempted / Bookmark (Optional):
+
+- quiz + review: `color: var(--q-accent)`, `background: var(--q-selected)`,
+  border in the accent, weight 700; the dark-theme border rule on
+  `.btn-secondary` is more specific than one class, so the dark values are
+  restated for `.quiz-explain-btn` (`assets/css/quiz-ui.css`).
+- Mains and Optional: the same treatment on `.pyq-explain` / `.opt-explain`
+  (`--accent-ink` label, `--accent-soft` fill, `--accent-ink` border).
+- Versions bumped to `?v=20261229b` for `quiz-ui.css` (three quiz pages),
+  `mains.css` and `optional.css`.
+
+Re-audited at 320, 360 and 390px: the pill is 177×48 in the quiz stage,
+175×48 on review cards, 157×44 on Mains and 159×44 on Optional; no overflow,
+no clipped text, no undersized targets.
+
 ## Mobile audit after the Explain-on-Google links (29 Dec 2026)
 
 Audited the new states at 320, 360 and 390px (touch emulation): the answered

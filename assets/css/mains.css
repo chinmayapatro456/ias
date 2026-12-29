@@ -255,6 +255,18 @@
    web search for the question text in a new tab. */
 .pyq-explain {
   text-decoration: none;
+  /* Accent pill: terracotta fill, border and label, apart from the neutral
+     Written / Bookmark toggles beside it. */
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border-color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.pyq-explain:hover {
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border-color: var(--accent-ink);
 }
 
 .pyq-explain svg {

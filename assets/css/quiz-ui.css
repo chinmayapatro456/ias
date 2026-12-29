@@ -584,6 +584,27 @@
   gap: 0.4rem;
   white-space: nowrap;
   text-decoration: none;
+  /* The one accent-tinted control in the row: terracotta fill, border and
+     label, so it reads apart from the neutral Clear / Flag / Bookmark pills.
+     Repeated for the dark theme, whose .btn-secondary border rule is more
+     specific than a lone class. */
+  color: var(--q-accent);
+  background-color: var(--q-selected);
+  border-color: var(--q-accent);
+  font-weight: 700;
+}
+
+[data-theme="dark"] .quiz-explain-btn {
+  color: var(--q-accent);
+  background-color: var(--q-selected);
+  border-color: var(--q-accent);
+}
+
+.quiz-explain-btn:hover:not(:disabled),
+[data-theme="dark"] .quiz-explain-btn:hover:not(:disabled) {
+  color: var(--q-accent);
+  background-color: var(--q-selected);
+  border-color: var(--q-accent);
 }
 
 .quiz-explain-btn[hidden] {

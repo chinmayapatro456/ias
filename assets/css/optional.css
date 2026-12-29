@@ -527,6 +527,18 @@
    web search for the question text in a new tab. */
 .opt-explain {
   text-decoration: none;
+  /* Accent pill: terracotta fill, border and label, apart from the neutral
+     Attempted / Bookmark toggles beside it. */
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border-color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.opt-explain:hover {
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border-color: var(--accent-ink);
 }
 
 .opt-explain svg {
