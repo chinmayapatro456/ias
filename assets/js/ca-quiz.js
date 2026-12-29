@@ -50,6 +50,9 @@
   var lastReport = null;
   var reviewFilter = 'wrong';
   var timerId = null;
+  /* Index of the question the stage is showing. When it changes, the view
+     goes back to the start of the new question (see scrollToQuestionTop). */
+  var lastRenderedIndex = -1;
 
   /* ---------------------------------------------------------------- utils */
   function $(id) {
@@ -336,6 +339,21 @@
     if (target) target.scrollIntoView({ block: 'start', behavior: 'auto' });
   }
 
+  /* The stage keeps the page's scroll position when the engine swaps the
+     question, so the next question would open part-way down its stem. Put the
+     top of the quiz card back just under the sticky nav, the same place the
+     first question of a paper opens at. */
+  function scrollToQuestionTop() {
+    var bar = document.querySelector('#view-quiz .quiz-topbar');
+    if (!bar) return;
+    var navH = 0;
+    try {
+      navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 0;
+    } catch (e) {}
+    var y = bar.getBoundingClientRect().top + (window.pageYOffset || 0) - navH - 12;
+    window.scrollTo(0, Math.max(0, Math.round(y)));
+  }
+
   function startQuiz(questions, label) {
     if (!questions || !questions.length) {
       toast('No questions match that choice.');
@@ -357,6 +375,7 @@
 
     showView('view-quiz');
     startTimer();
+    lastRenderedIndex = -1;
     renderQuestion();
   }
 
@@ -480,6 +499,14 @@
     if (nextBtn) nextBtn.textContent = session.index === total - 1 ? 'Finish & review →' : 'Next (N) →';
 
     renderPalette();
+
+    /* A new question opens at its first line, not wherever the last answer
+       left the page scrolled. Answering, flagging or bookmarking keeps the
+       same index, so those never move the page. */
+    if (session.index !== lastRenderedIndex) {
+      lastRenderedIndex = session.index;
+      scrollToQuestionTop();
+    }
   }
 
   function renderPalette() {
