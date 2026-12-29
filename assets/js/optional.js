@@ -51,6 +51,23 @@
     }
   }
 
+  /* No model answer is printed against an Optional question either, so the
+     quickest check is a web search for the question itself — the same
+     "Explain on Google" link the Mains list and the practice quizzes carry. */
+  var EXPLAIN_MAX = 1200;
+
+  var SEARCH_ICON =
+    '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.9" stroke-linecap="round" aria-hidden="true">' +
+    '<circle cx="7" cy="7" r="4.6"></circle><path d="M10.6 10.6L14 14"></path></svg>';
+
+  function explainHref(text) {
+    var q = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!q) return '';
+    if (q.length > EXPLAIN_MAX) q = q.slice(0, EXPLAIN_MAX).replace(/\s+\S*$/, '');
+    return 'https://www.google.com/search?q=' + encodeURIComponent(q);
+  }
+
   function normalizePaper(rawPaper) {
     var s = String(rawPaper == null ? '' : rawPaper).trim().toLowerCase();
     if (s === '1' || s === 'i' || s === 'p1' || s.indexOf('paper 1') !== -1 || s === 'paper i') {
@@ -479,6 +496,12 @@
                 'data-action="bookmark" data-id="' + escapeHtml(item.id) + '" aria-pressed="' + String(isBm) + '">' +
                 (isBm ? '★ Bookmarked' : '☆ Bookmark') +
               '</button>' +
+              (explainHref(item.text)
+                ? '<a class="action-toggle opt-explain" href="' + escapeHtml(explainHref(item.text)) + '" ' +
+                  'target="_blank" rel="noopener noreferrer" ' +
+                  'title="Search this question on Google (opens in a new tab)">' +
+                  SEARCH_ICON + '<span>Explain on Google</span></a>'
+                : '') +
             '</div>' +
           '</article>'
         );

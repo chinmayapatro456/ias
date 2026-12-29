@@ -1,3 +1,12 @@
+## Optional PYQs: Explain on Google on every question (29 Dec 2026)
+
+Same link as the Mains list and the practice quizzes. Each `opt-card`'s action
+row now ends with an **Explain on Google** pill (`a.action-toggle.opt-explain`)
+that opens a Google search for the question text in a new tab. Mapping cards
+search the full original line (directive plus place), since that is what the
+item's text holds. `assets/js/optional.js`, `assets/css/optional.css`; both
+move to `?v=20261229a` on the Optional page.
+
 ## Mains PYQs: Explain on Google on every question (29 Dec 2026)
 
 The same search link the practice quiz pages carry, added to the Mains question
