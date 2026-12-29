@@ -50,8 +50,20 @@
      danda (॥) count, so a Hindi statement list is read as a list. */
   var STOP = '.:;?!\u0964\u0965';
 
-  var LABEL_RE =
-    /(?:^|\s)(Statement\s*-?\s*(?:I{1,3}|IV|V|VI|VII|VIII)\s*:|Assertion\s*\(A\)\s*:|Reason\s*\(R\)\s*:)/g;
+  /* A labelled statement: "Statement-I", "Statement–I" (the 2023 paper prints
+     an en dash), "Statement 1" and "Statement-1" all name the same thing, and
+     the CSAT reasoning stems label their conclusions the same way. */
+  var LABEL_NUM = '(?:I{1,3}|IV|V|VI|VII|VIII|\\d)';
+  var LABEL_DASH = '[-\\u2010-\\u2015\\u2212]';
+  var LABEL_RE = new RegExp(
+    '(?:^|\\s)(' +
+      'Statement\\s*' + LABEL_DASH + '?\\s*' + LABEL_NUM + '\\s*:' +
+      '|Conclusion\\s*' + LABEL_DASH + '?\\s*' + LABEL_NUM + '\\s*:' +
+      '|Assertion\\s*\\(A\\)\\s*:' +
+      '|Reason\\s*\\(R\\)\\s*:' +
+    ')',
+    'g'
+  );
 
   /* A list marker only starts a list where a list can start: at the very
      beginning, or after a sentence terminator, a colon or a closing bracket.
@@ -746,8 +758,12 @@
 
   /* A stored line that opens a labelled statement: "Statement-I:",
      "Assertion (A)", "Reason (R)". */
-  var LABEL_LINE =
-    /^(?:Statement\s*-?\s*(?:I{1,3}|IV|V|VI|VII|VIII)|Assertion\s*\(A\)|Reason\s*\(R\))\s*:/i;
+  var LABEL_LINE = new RegExp(
+    '^(?:Statement\\s*' + LABEL_DASH + '?\\s*' + LABEL_NUM +
+      '|Conclusion\\s*' + LABEL_DASH + '?\\s*' + LABEL_NUM +
+      '|Assertion\\s*\\(A\\)|Reason\\s*\\(R\\))\\s*:',
+    'i'
+  );
 
   function linesBlockHtml(rawLines) {
     var lines = rawLines

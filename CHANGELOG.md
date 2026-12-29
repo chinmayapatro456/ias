@@ -1,3 +1,27 @@
+## Statement labels: the en dash and digit forms now split into their own lines (29 Dec 2026)
+
+`PrelimsFormat.stem()` read a statement label only as `Statement-I :` with a
+hyphen. The 2023 paper prints an en dash — `Statement–I :` — so 15 Prelims
+records (2023 Q11, 12, 21, 22, 63, 64, 75, 76, 83–88, 94) came out as one
+paragraph with both statements run together. Two other shapes missed the same
+reader:
+
+- digit labels — `Statement 1 :` (upsc-2021-097) and `Statement-1:` /
+  `Statement 2:` (21 CSAT reasoning records);
+- `Conclusion-I:` / `Conclusion-1:` / `Conclusion II:` (9 CSAT records whose
+  statements and conclusions all sat in one paragraph).
+
+`LABEL_RE` and `LABEL_LINE` in `assets/js/prelims-format.js` now take a hyphen,
+en dash, em dash or minus, and a roman or a digit numeral, and recognise a
+Conclusion label beside Statement-I / Assertion (A) / Reason (R). 41 stems
+render differently (16 Prelims, 25 CSAT); every other stem is byte-identical.
+`ins-2026-10-159` also had `1.Virtual` with no space, so its list never opened —
+the space is restored in `data/ca-quiz-data.js`.
+
+- `assets/js/prelims-format.js` → `?v=20261229a` on Prelims practice, CSAT
+  practice, CA quiz and `/qa/`; `data/ca-quiz-data.js` → `?v=20261229a` on CA quiz.
+- `qa/fixtures.json` gains `fx-20` (`statement-labels-dash`), an en-dash case.
+
 ## Prelims 2024 Q62: the dropped statements restored (29 Dec 2026)
 
 `upsc-2024-062` (Government of India Act, 1935) had lost both statements in the

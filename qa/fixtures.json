@@ -5,7 +5,7 @@
     "schema": "Same field names as data/csat-data.js (stem, options, answer, explanation, passage) plus three fields the QA page needs: case, lang, passageRef.",
     "copyright": "Every question below is original text written for this test page in UPSC style. Nothing is copied from a coaching site, a published paper or a third-party dataset.",
     "renderer": "assets/js/prelims-format.js (window.PrelimsFormat.stem / .option / .passage)",
-    "updated": "2026-12-19"
+    "updated": "2026-12-29"
   },
   "passages": {
     "p-urban-heat": "Cities are usually warmer than the countryside around them, and the gap is widest at night. Concrete, asphalt and glass absorb solar radiation through the day and give it back slowly after sunset, while the geometry of tall buildings traps the heat that would otherwise escape upwards. Air conditioners add to the problem: the waste heat they dump into a narrow street can cancel the benefit of the cooling they provide inside a single building.\n\nThe consequences are not shared equally. A neighbourhood with few trees, dark roofs and heavy traffic can be several degrees hotter than a tree-lined locality a few kilometres away, and it is usually the poorer residents who live in the hotter parts. Heat stress, dehydration and electricity bills rise together, and outdoor workers lose their most productive hours in the afternoon.\n\nThe remedies are well known and most of them are cheap. Trees, shade cloth, light-coloured roofs, permeable paving and open water all lower surface temperatures, and a street oriented to catch the prevailing breeze is cooler than one that blocks it. What these measures need is not new technology but coordination between agencies that usually plan separately: the municipal body, the electricity utility, the water board and the transport department.",
@@ -303,6 +303,21 @@
       ],
       "answer": "a",
       "explanation": "Karnataka grows the largest share of India's coffee, most of it in Kodagu, Chikkamagaluru and Hassan."
+    },
+    {
+      "id": "fx-20",
+      "case": "statement-labels-dash",
+      "subject": "Science & Technology",
+      "lang": "en",
+      "stem": "Consider the following statements about the sense of smell : Statement–I : Most people can tell two similar scents apart after a single exposure. Statement–II : A scent is remembered best when it is linked to a place. Which one of the following is correct in respect of the above statements?",
+      "options": [
+        "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I",
+        "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Statement-I is incorrect but Statement-II is correct"
+      ],
+      "answer": "b",
+      "explanation": "Both statements are correct: the pair can be told apart after one exposure, and a scent tied to a place is recalled better. Neither explains the other."
     }
   ]
 }
