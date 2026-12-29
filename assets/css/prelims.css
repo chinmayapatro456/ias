@@ -1056,6 +1056,15 @@
     min-height: 44px;
   }
 
+  /* At 320px the card is a few pixels too narrow for five 44px cells and four
+     8px gaps, which left every cell 43px wide — just under the touch target.
+     The gap tightens instead, so the cells stay a full 44px. */
+  @media (max-width: 340px) {
+    .palette-grid {
+      gap: 6px;
+    }
+  }
+
   @media (min-width: 600px) {
     .palette-grid {
       grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));

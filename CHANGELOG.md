@@ -1,3 +1,24 @@
+## Mobile audit after the Explain-on-Google links (29 Dec 2026)
+
+Audited the new states at 320, 360 and 390px (touch emulation): the answered
+question stage with the Explain link on Prelims, CSAT and CA quiz, the review
+list after submitting, and the Mains and Optional lists.
+
+- **Explain links.** 175×48 in the quiz stage and on review cards, 157×44 on
+  Mains, 159×44 on Optional — all at or above the 44px target. No sideways
+  scroll, no element past the viewport, no clipped text, no page errors at any
+  of the three widths.
+- **Fixed: 320px palette cells were 43px wide.** The 20-cell question palette
+  is five `1fr` columns with an 8px gap, which at 320px left every cell 1px
+  under the touch target (pre-existing; identical on the previous commit). The
+  gap now tightens to 6px under 340px, so the cells keep their full 44px.
+  `assets/css/prelims.css`, bumped to `?v=20261229a` on the four pages that
+  load it.
+- **Site-wide script (`scripts/audit.js`, 54 page/width rows) unchanged.** The
+  two findings it reports are pre-existing and not from these changes: the
+  home hero "Mains" link is 41px wide at 360–412px, and three cube faces sit
+  left of the viewport at 360–412px.
+
 ## Optional PYQs: Explain on Google on every question (29 Dec 2026)
 
 Same link as the Mains list and the practice quizzes. Each `opt-card`'s action
