@@ -483,7 +483,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "1. Salient aspects of Art Forms, Literature and Architecture",
- "question": "Analyze the importance of Ashokan inscriptions for reconstructing Mauryan history (150 words).",
+ "question": "Analyze the importance of Ashokan inscriptions for reconstructing Mauryan history.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ancient-history-and-art-culture",
  "origin": "drishti"
@@ -493,7 +493,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "1. Salient aspects of Art Forms, Literature and Architecture",
- "question": "Vijayanagara architecture exemplifies the amalgamation of past traditions with contemporary practices. Elucidate with examples (250 words).",
+ "question": "Vijayanagara architecture exemplifies the amalgamation of past traditions with contemporary practices. Elucidate with examples.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ancient-history-and-art-culture",
  "origin": "drishti"
@@ -503,7 +503,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "1. Salient aspects of Art Forms, Literature and Architecture",
- "question": "Discuss the salient features of the Harappan architecture. (Answer in 150 words)",
+ "question": "Discuss the salient features of the Harappan architecture.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ancient-history-and-art-culture",
  "origin": "drishti"
@@ -513,7 +513,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "1. Salient aspects of Art Forms, Literature and Architecture",
- "question": "Examine the main aspects of Akbar's religious syncretism. (Answer in 150 words)",
+ "question": "Examine the main aspects of Akbar's religious syncretism.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ancient-history-and-art-culture",
  "origin": "drishti"
@@ -523,7 +523,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "1. Salient aspects of Art Forms, Literature and Architecture",
- "question": "The sculptors filled the Chandella artform with resilient vigor and breadth of life. Elucidate. (Answer in 150 words)",
+ "question": "The sculptors filled the Chandella artform with resilient vigor and breadth of life. Elucidate.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ancient-history-and-art-culture",
  "origin": "drishti"
@@ -793,7 +793,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "2. Modern History - Significant Events, Personalities, Issues",
- "question": "Discuss the impact of Macaulay’s Minute on colonial administration and education in India (150words).",
+ "question": "Discuss the impact of Macaulay’s Minute on colonial administration and education in India.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-modern-history",
  "origin": "drishti"
@@ -803,7 +803,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "2. Modern History - Significant Events, Personalities, Issues",
- "question": "Mahatma Jotirao Phule’s writings and efforts of social reforms touched issues of almost all subaltern classes. Discuss. (150 words)",
+ "question": "Mahatma Jotirao Phule’s writings and efforts of social reforms touched issues of almost all subaltern classes. Discuss.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ancient-history-and-art-culture",
  "origin": "drishti"
@@ -1053,7 +1053,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "3. Freedom Struggle",
- "question": "The significance of the Gandhian movements lay in the masses they mobilized. Elucidate (150 words).",
+ "question": "The significance of the Gandhian movements lay in the masses they mobilized. Elucidate.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-modern-history",
  "origin": "drishti"
@@ -1183,7 +1183,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "4. Post-Independence Consolidation",
- "question": "Linguistic reorganization of Indian States was driven by popular pressure from below. Comment (250 words).",
+ "question": "Linguistic reorganization of Indian States was driven by popular pressure from below. Comment.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-post-independent-india",
  "origin": "drishti"
@@ -1193,7 +1193,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "4. Post-Independence Consolidation",
- "question": "The model of planned economy was adopted in India to address the regional imbalances left behind by colonial rule. Comment (250 words) .",
+ "question": "The model of planned economy was adopted in India to address the regional imbalances left behind by colonial rule. Comment.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-post-independent-india",
  "origin": "drishti"
@@ -1203,7 +1203,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "4. Post-Independence Consolidation",
- "question": "Trace India’s consolidation process during early phase of independence in terms of polity, economy, education and international relations. (Answer in 250 words) 15",
+ "question": "Trace India’s consolidation process during early phase of independence in terms of polity, economy, education and international relations.15",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-post-independent-india",
  "origin": "drishti"
@@ -1313,7 +1313,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "5. World History",
- "question": "The French Revolution has enduring relevance to the contemporary world. Explain. (Answer in 250 words) 15",
+ "question": "The French Revolution has enduring relevance to the contemporary world. Explain.15",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-world-history",
  "origin": "drishti"
@@ -1503,7 +1503,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "7. Salient features of Indian Society, Diversity of India",
- "question": "Unity in diversity remains the defining feature of Indian society despite the challenges from communalism and regionalism. Comment (150 words).",
+ "question": "Unity in diversity remains the defining feature of Indian society despite the challenges from communalism and regionalism. Comment.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/mains-previous-years-paper-indian-society",
  "origin": "drishti"
@@ -1513,7 +1513,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "7. Salient features of Indian Society, Diversity of India",
- "question": "Is caste disappearing in urban India? Illustrate your answer with examples (250 words).",
+ "question": "Is caste disappearing in urban India? Illustrate your answer with examples.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/mains-previous-years-paper-indian-society",
  "origin": "drishti"
@@ -1713,7 +1713,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "8. Role of Women and Women's Organizations, Population and Associated Issues, Poverty and Developmental Issues, Urbanization, Their Problems and Remedies",
- "question": "Critically examine the challenges of demographic transition in contemporary India (250 words).",
+ "question": "Critically examine the challenges of demographic transition in contemporary India.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/mains-previous-years-paper-indian-society",
  "origin": "drishti"
@@ -1723,7 +1723,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "8. Role of Women and Women's Organizations, Population and Associated Issues, Poverty and Developmental Issues, Urbanization, Their Problems and Remedies",
- "question": "How does smart city in India, address the issues of urban poverty and distributive justice? (Answer in 150 words)",
+ "question": "How does smart city in India, address the issues of urban poverty and distributive justice?",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/mains-previous-years-paper-indian-society",
  "origin": "drishti"
@@ -1733,7 +1733,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "8. Role of Women and Women's Organizations, Population and Associated Issues, Poverty and Developmental Issues, Urbanization, Their Problems and Remedies",
- "question": "Achieving sustainable growth with emphasis on environmental protection could come into conflict with poor people's needs in a country like India - Comment. 15 (Answer in 250 words)",
+ "question": "Achieving sustainable growth with emphasis on environmental protection could come into conflict with poor people's needs in a country like India - Comment. 15",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/mains-previous-years-paper-indian-society",
  "origin": "drishti"
@@ -1743,7 +1743,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "8. Role of Women and Women's Organizations, Population and Associated Issues, Poverty and Developmental Issues, Urbanization, Their Problems and Remedies",
- "question": "Does tribal development in India centre around two axes, those of displacement and of rehabilitation ? Give your opinion. 15 (Answer in 250 words)",
+ "question": "Does tribal development in India centre around two axes, those of displacement and of rehabilitation ? Give your opinion. 15",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/mains-previous-years-paper-indian-society",
  "origin": "drishti"
@@ -2043,7 +2043,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "9. Effects of Globalization on Indian Society",
- "question": "Evaluate the impact of globalization on Indian youths with reference to social, political, economic and cultural spheres (250 words).",
+ "question": "Evaluate the impact of globalization on Indian youths with reference to social, political, economic and cultural spheres.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/mains-previous-years-paper-indian-society",
  "origin": "drishti"
@@ -2053,7 +2053,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "9. Effects of Globalization on Indian Society",
- "question": "Do you think that globalization results in only an aggressive consumer culture? Justify your answer. (Answer in 150 words) 10",
+ "question": "Do you think that globalization results in only an aggressive consumer culture? Justify your answer.10",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/mains-previous-years-paper-indian-society",
  "origin": "drishti"
@@ -2063,7 +2063,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "9. Effects of Globalization on Indian Society",
- "question": "How do you account for the growing fast food industries given that there are increased health concerns in modern society? Illustrate your answer with the Indian experience. (Answer in 250 words)",
+ "question": "How do you account for the growing fast food industries given that there are increased health concerns in modern society? Illustrate your answer with the Indian experience.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/mains-previous-years-paper-indian-society",
  "origin": "drishti"
@@ -2183,7 +2183,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "10. Social Empowerment, Communalism, Regionalism & Secularism",
- "question": "How do you understand disability? Substantiate the need for inclusive policy framework in India in this regard (150 words).",
+ "question": "How do you understand disability? Substantiate the need for inclusive policy framework in India in this regard.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/mains-previous-years-paper-indian-society",
  "origin": "drishti"
@@ -2193,7 +2193,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "10. Social Empowerment, Communalism, Regionalism & Secularism",
- "question": "Do you think digital technology promotes social empowerment? Explain with examples (150 words).",
+ "question": "Do you think digital technology promotes social empowerment? Explain with examples.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/mains-previous-years-paper-indian-society",
  "origin": "drishti"
@@ -2353,7 +2353,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "11. Physical Geography",
- "question": "Tundra regions are ecologically fragile but economically important. Examine this statement critically (150 words).",
+ "question": "Tundra regions are ecologically fragile but economically important. Examine this statement critically.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -2363,7 +2363,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "11. Physical Geography",
- "question": "Discuss the role of aeolian processes in desertification and land degradation (150 words).",
+ "question": "Discuss the role of aeolian processes in desertification and land degradation.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -2373,7 +2373,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "11. Physical Geography",
- "question": "What are Tsunamis? How and where are they formed? What are their consequences? Explain with examples. (Answer in 150 words) 10",
+ "question": "What are Tsunamis? How and where are they formed? What are their consequences? Explain with examples.10",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -2383,7 +2383,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "11. Physical Geography",
- "question": "Discuss how the changes in shape and sizes of continents and ocean basins of the planet take place due to tectonic movements of the crustal masses. 15 (Answer in 250 words)",
+ "question": "Discuss how the changes in shape and sizes of continents and ocean basins of the planet take place due to tectonic movements of the crustal masses. 15",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -2523,7 +2523,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "12. Indian Geography",
- "question": "Analyze the major drivers of human-induced land-use changes in India and their geographical consequences (250 words).",
+ "question": "Analyze the major drivers of human-induced land-use changes in India and their geographical consequences.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -2533,7 +2533,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "12. Indian Geography",
- "question": "What are non-farm primary activities? How are these activities related to physiographic features in India ? Discuss with suitable examples. (Answer in 150 words)",
+ "question": "What are non-farm primary activities? How are these activities related to physiographic features in India ? Discuss with suitable examples.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -2543,7 +2543,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "12. Indian Geography",
- "question": "Discuss the distribution and density of population in the Ganga River Basin with special reference to land, soil and water resources. 15 (Answer in 250 words)",
+ "question": "Discuss the distribution and density of population in the Ganga River Basin with special reference to land, soil and water resources. 15",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -2653,7 +2653,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "13. Resources",
- "question": "Water resources are both an asset and a source of conflict in South Asia. Examine this statement giving examples (150 words).",
+ "question": "Water resources are both an asset and a source of conflict in South Asia. Examine this statement giving examples.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -2663,7 +2663,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "13. Resources",
- "question": "Explain briefly the ecological and economic benefits of solar energy generation in India with suitable examples. (Answer in 150 words) 10",
+ "question": "Explain briefly the ecological and economic benefits of solar energy generation in India with suitable examples.10",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -2673,7 +2673,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "13. Resources",
- "question": "Give a geographical explanation of the distribution of off-shore oil reserves of the world. How are they different from the on-shore occurrences of oil reserves? (Answer in 250 words) 15",
+ "question": "Give a geographical explanation of the distribution of off-shore oil reserves of the world. How are they different from the on-shore occurrences of oil reserves?15",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -2903,7 +2903,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "14. Climatology",
- "question": "What is the Fujiwhara effect? Explain its impact on the movement and intensity of tropical cyclones (150 words).",
+ "question": "What is the Fujiwhara effect? Explain its impact on the movement and intensity of tropical cyclones.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -2913,7 +2913,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "14. Climatology",
- "question": "Compare the Loo, Chinook and Foehn winds with respect to their regions of prevalence, their nature and climatic impacts (250 words).",
+ "question": "Compare the Loo, Chinook and Foehn winds with respect to their regions of prevalence, their nature and climatic impacts.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -2993,7 +2993,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "15. Agriculture",
- "question": "Analyze the role of satellite-based technologies in achieving climate-smart agriculture and food security in India (250 words).",
+ "question": "Analyze the role of satellite-based technologies in achieving climate-smart agriculture and food security in India.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -3173,7 +3173,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "18. Geophysical phenomena",
- "question": "How are climate change and the sea level rise affecting the very existence of many island nations ? Discuss with examples. (Answer in 150 words)",
+ "question": "How are climate change and the sea level rise affecting the very existence of many island nations ? Discuss with examples.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -3283,7 +3283,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper I",
  "topic": "19. Geopolitics",
- "question": "The centre of global trade is gradually shifting from the Atlantic region to the Indo-Pacific region. Examine this statement (250 words).",
+ "question": "The centre of global trade is gradually shifting from the Atlantic region to the Indo-Pacific region. Examine this statement.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -3353,7 +3353,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper I",
  "topic": "20. Miscellaneous (Geography)",
- "question": "How can Artificial Intelligence (AI) and drones be effectively used along with GIS and RS techniques in locational and aerial planning? (Answer in 250 words) 15",
+ "question": "How can Artificial Intelligence (AI) and drones be effectively used along with GIS and RS techniques in locational and aerial planning?15",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-geography",
  "origin": "drishti"
@@ -3403,7 +3403,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "1. Indian Constitution",
- "question": "Right to privacy relating to self-identity is very dear to every human being and well protected under Article 21 of the Constitution. In this context, examine the effect of the amendment in 2026, to the Transgender Persons (Protection of Rights) Act, 2019 (150 words).",
+ "question": "Right to privacy relating to self-identity is very dear to every human being and well protected under Article 21 of the Constitution. In this context, examine the effect of the amendment in 2026, to the Transgender Persons (Protection of Rights) Act, 2019.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -3413,7 +3413,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "1. Indian Constitution",
- "question": "“Constitutional morality is the fulcrum which acts as an essential check upon the high functionaries and citizens alike…” In view of the above observation of the Supreme Court, explain the concept of constitutional morality and its application to ensure balance between judicial independence and judicial accountability in India. (250 words)",
+ "question": "“Constitutional morality is the fulcrum which acts as an essential check upon the high functionaries and citizens alike…” In view of the above observation of the Supreme Court, explain the concept of constitutional morality and its application to ensure balance between judicial independence and judicial accountability in India.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -3653,7 +3653,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "2. Union and States- Federal Structure",
- "question": "Discuss the position of the Governor in the federal polity of India. What is the nature of his power while giving assent to a bill passed by the State Legislature? Is he bound by the aid and advice of his Council of Ministers in all his functions (250 words)?",
+ "question": "Discuss the position of the Governor in the federal polity of India. What is the nature of his power while giving assent to a bill passed by the State Legislature? Is he bound by the aid and advice of his Council of Ministers in all his functions?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -3663,7 +3663,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "2. Union and States- Federal Structure",
- "question": "How far has the Indian federal framework been successful in accommodating regional and cultural diversities? Highlight the role of asymmetric federalism and suggest measures to make dispute resolution mechanisms more effective (250 words).",
+ "question": "How far has the Indian federal framework been successful in accommodating regional and cultural diversities? Highlight the role of asymmetric federalism and suggest measures to make dispute resolution mechanisms more effective.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -3673,7 +3673,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "2. Union and States- Federal Structure",
- "question": "Discuss the nature of Jammu and Kashmir Legislative Assembly after the Jammu and Kashmir Reorganization Act, 2019. Briefly describe the powers and functions of the Assembly of the Union Territory of Jammu and Kashmir. (Answer in 150 words)",
+ "question": "Discuss the nature of Jammu and Kashmir Legislative Assembly after the Jammu and Kashmir Reorganization Act, 2019. Briefly describe the powers and functions of the Assembly of the Union Territory of Jammu and Kashmir.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -3683,7 +3683,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "2. Union and States- Federal Structure",
- "question": "Examine the evolving pattern of Centre-State financial relations in the context of planned development in India. How far have the recent reforms impacted the fiscal federalism in India? (250 words)",
+ "question": "Examine the evolving pattern of Centre-State financial relations in the context of planned development in India. How far have the recent reforms impacted the fiscal federalism in India?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -3693,7 +3693,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "2. Union and States- Federal Structure",
- "question": "“In contemporary development models, decision-making and problem-solving responsibilities are not located close to the source of information and execution, defeating the objectives of development.” Critically evaluate. (Answer in 250 words)",
+ "question": "“In contemporary development models, decision-making and problem-solving responsibilities are not located close to the source of information and execution, defeating the objectives of development.” Critically evaluate.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-governance",
  "origin": "drishti"
@@ -3893,7 +3893,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "3. Separation of Power",
- "question": "Examine how the separation of powers is practised in India compared to the rigid presidential model of the United States of America. In this context, compare the actual authority of the Indian Prime Minister with that of the President of the USA (250 words).",
+ "question": "Examine how the separation of powers is practised in India compared to the rigid presidential model of the United States of America. In this context, compare the actual authority of the Indian Prime Minister with that of the President of the USA.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -3953,7 +3953,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "4. Comparison of Constitution",
- "question": "Compare and contrast the President’s power to pardon in India and in the USA. Are there any limits to it in both the countries? What are ‘preemptive pardons’? (Answer in 150 words)",
+ "question": "Compare and contrast the President’s power to pardon in India and in the USA. Are there any limits to it in both the countries? What are ‘preemptive pardons’?",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -4033,7 +4033,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "5. Parliament and State legislatures",
- "question": "Examine whether the constitutional office of the Lok Sabha Speaker has become vulnerable to partisan politics under the current anti-defection regime. What institutional changes are required to ensure the neutrality of the Lok Sabha Speaker in managing a polarised House (150 words)?",
+ "question": "Examine whether the constitutional office of the Lok Sabha Speaker has become vulnerable to partisan politics under the current anti-defection regime. What institutional changes are required to ensure the neutrality of the Lok Sabha Speaker in managing a polarised House?",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -4043,7 +4043,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "5. Parliament and State legislatures",
- "question": "Indian Constitution has conferred the amending power on the ordinary legislative institutions with a few procedural hurdles. In view of this statement, examine the procedural and substantive limitations on the amending power of the Parliament to change the Constitution. (250 words)",
+ "question": "Indian Constitution has conferred the amending power on the ordinary legislative institutions with a few procedural hurdles. In view of this statement, examine the procedural and substantive limitations on the amending power of the Parliament to change the Constitution.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -4213,7 +4213,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "6. Executive and the Judiciary; pressure groups and formal/informal associations",
- "question": "What is meant by judicial legislation? In this context, discuss the verdicts of the apex court allowing “passive euthanasia” and a “living will” (250 words).",
+ "question": "What is meant by judicial legislation? In this context, discuss the verdicts of the apex court allowing “passive euthanasia” and a “living will”.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -4223,7 +4223,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "6. Executive and the Judiciary; pressure groups and formal/informal associations",
- "question": "To what extent do pressure groups, social movements and corporate lobbies deepen pluralistic democracy in India by representing excluded interests? Analyse whether the growing convergence of corporate wealth and political power poses a threat to the autonomy of formal democratic institutions (250 words).",
+ "question": "To what extent do pressure groups, social movements and corporate lobbies deepen pluralistic democracy in India by representing excluded interests? Analyse whether the growing convergence of corporate wealth and political power poses a threat to the autonomy of formal democratic institutions.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -4233,7 +4233,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "6. Executive and the Judiciary; pressure groups and formal/informal associations",
- "question": "Discuss the evolution of the collegium system in India. Critically examine the advantages and disadvantages of the system of appointment of the Judges of the Supreme Court of India and that of the USA.(250 words)",
+ "question": "Discuss the evolution of the collegium system in India. Critically examine the advantages and disadvantages of the system of appointment of the Judges of the Supreme Court of India and that of the USA.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -4413,7 +4413,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "7. Representation of People's Act",
- "question": "“Women as a class neither belong to a minority group nor are they regarded as forming a backward class.” In the light of this statement, discuss the evolution of women’s reservation from local bodies to Parliament (150 words).",
+ "question": "“Women as a class neither belong to a minority group nor are they regarded as forming a backward class.” In the light of this statement, discuss the evolution of women’s reservation from local bodies to Parliament.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -4423,7 +4423,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "7. Representation of People's Act",
- "question": "Is the right to vote a fundamental right? Discuss the position of the Election Commission of India while undertaking the revision of electoral rolls. Can it also examine the question of citizenship of voters (150 words)?",
+ "question": "Is the right to vote a fundamental right? Discuss the position of the Election Commission of India while undertaking the revision of electoral rolls. Can it also examine the question of citizenship of voters?",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -4433,7 +4433,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "7. Representation of People's Act",
- "question": "Discuss the ‘corrupt practices’ for the purpose of the Representation of the People Act, 1951. Analyze whether the increase in the assets of the legislators and/or their associates, disproportionate to their known sources of income, would constitute ‘undue influence’ and consequently a corrupt practice. (Answer in 150 words)",
+ "question": "Discuss the ‘corrupt practices’ for the purpose of the Representation of the People Act, 1951. Analyze whether the increase in the assets of the legislators and/or their associates, disproportionate to their known sources of income, would constitute ‘undue influence’ and consequently a corrupt practice.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -4503,7 +4503,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "8. Constitutional posts, Statutory, regulatory and various quasi-judicial bodies",
- "question": "Do constitutional bodies like the National Commission for Scheduled Castes (NCSC) and the National Commission for Scheduled Tribes (NCST) possess adequate enforcement powers to secure substantive social equality? Suggest measures to enhance their institutional effectiveness. (150 words)",
+ "question": "Do constitutional bodies like the National Commission for Scheduled Castes (NCSC) and the National Commission for Scheduled Tribes (NCST) possess adequate enforcement powers to secure substantive social equality? Suggest measures to enhance their institutional effectiveness.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-social-justice",
  "origin": "drishti"
@@ -4513,7 +4513,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "8. Constitutional posts, Statutory, regulatory and various quasi-judicial bodies",
- "question": "Comment on the need of administrative tribunals as compared to the court system. Assess the impact of the recent tribunal reforms through rationalization of tribunals made in 2021. (Answer in 150 words)",
+ "question": "Comment on the need of administrative tribunals as compared to the court system. Assess the impact of the recent tribunal reforms through rationalization of tribunals made in 2021.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -4523,7 +4523,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "8. Constitutional posts, Statutory, regulatory and various quasi-judicial bodies",
- "question": "The Attorney General of India plays a crucial role in guiding the legal framework of the Union Government and ensuring sound governance through legal counsel.” Discuss his responsibilities, rights and limitations in this regard. (Answer in 150 words)",
+ "question": "The Attorney General of India plays a crucial role in guiding the legal framework of the Union Government and ensuring sound governance through legal counsel.” Discuss his responsibilities, rights and limitations in this regard.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-polity",
  "origin": "drishti"
@@ -4753,7 +4753,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "9. Government policies and interventions",
- "question": "Can the constitutional mandate of rights-based welfare be effectively realised in the context of non-integrated governance and minimal public investment? Examine (250 words).",
+ "question": "Can the constitutional mandate of rights-based welfare be effectively realised in the context of non-integrated governance and minimal public investment? Examine.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-governance",
  "origin": "drishti"
@@ -4763,7 +4763,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "9. Government policies and interventions",
- "question": "The National Commission for Protection of Child Rights has to address the challenges faced by children in the digital era. Examine the existing policies and suggest measures the Commission can initiate to tackle the issue. (Answer in 250 words)",
+ "question": "The National Commission for Protection of Child Rights has to address the challenges faced by children in the digital era. Examine the existing policies and suggest measures the Commission can initiate to tackle the issue.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-social-justice",
  "origin": "drishti"
@@ -4923,7 +4923,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "10. Development processes and the development industry",
- "question": "Civil Society Organizations are often perceived as being anti-State actors than non-State actors. Do you agree? Justify. (Answer in 150 words)",
+ "question": "Civil Society Organizations are often perceived as being anti-State actors than non-State actors. Do you agree? Justify.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-governance",
  "origin": "drishti"
@@ -4933,7 +4933,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "10. Development processes and the development industry",
- "question": "What are environmental pressure groups? Discuss their role in raising awareness, influencing policies and advocating for environmental protection in India. (250 words)",
+ "question": "What are environmental pressure groups? Discuss their role in raising awareness, influencing policies and advocating for environmental protection in India.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-governance",
  "origin": "drishti"
@@ -5073,7 +5073,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "11. Welfare Schemes for Vulnerable Sections of the Population",
- "question": "Does India’s tribal development policy reflect the aspirations for a socially grounded and equity-based governance? Justify your answer (150 words).",
+ "question": "Does India’s tribal development policy reflect the aspirations for a socially grounded and equity-based governance? Justify your answer.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-governance",
  "origin": "drishti"
@@ -5083,7 +5083,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "11. Welfare Schemes for Vulnerable Sections of the Population",
- "question": "Women’s social capital complements in advancing empowerment and gender equity. Explain. (Answer in 150 words)",
+ "question": "Women’s social capital complements in advancing empowerment and gender equity. Explain.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-social-justice",
  "origin": "drishti"
@@ -5203,7 +5203,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "12. Health, Education, Human Resources",
- "question": "Should education be treated primarily as a welfare obligation of the state or as a strategic investment for building a globally competitive, knowledge-driven nation? Critically evaluate (250 words).",
+ "question": "Should education be treated primarily as a welfare obligation of the state or as a strategic investment for building a globally competitive, knowledge-driven nation? Critically evaluate.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-governance",
  "origin": "drishti"
@@ -5353,7 +5353,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "13. Issues relating to Poverty and Hunger",
- "question": "Malnutrition in India is not merely a public health concern; it is also a challenge of social equity, human development and effective welfare governance. Discuss (150 words).",
+ "question": "Malnutrition in India is not merely a public health concern; it is also a challenge of social equity, human development and effective welfare governance. Discuss.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-governance",
  "origin": "drishti"
@@ -5363,7 +5363,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "13. Issues relating to Poverty and Hunger",
- "question": "Inequality in the ownership pattern of resources is one of the major causes of poverty. Discuss in the context of 'paradox of poverty'. (Answer in 250 words)",
+ "question": "Inequality in the ownership pattern of resources is one of the major causes of poverty. Discuss in the context of 'paradox of poverty'.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-social-justice",
  "origin": "drishti"
@@ -5433,7 +5433,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "14. Governance, e-Governance",
- "question": "Transparency and accountability in governance are not about controlling corruption but about creating the trust of stakeholders in the policy process by following the Rule of Law and Participatory Governance. Comment (250 words).",
+ "question": "Transparency and accountability in governance are not about controlling corruption but about creating the trust of stakeholders in the policy process by following the Rule of Law and Participatory Governance. Comment.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-governance",
  "origin": "drishti"
@@ -5443,7 +5443,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "14. Governance, e-Governance",
- "question": "e-governance projects have a built-in bias towards technology and back-end integration than user-centric designs. Examine.(Answer in 150 words) 10",
+ "question": "e-governance projects have a built-in bias towards technology and back-end integration than user-centric designs. Examine.10",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-governance",
  "origin": "drishti"
@@ -5583,7 +5583,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "15. Role of Civil Services in a Democracy",
- "question": "Analyse the advantages and limitations of the generalist structure of the Indian Civil Services in contemporary governance (150 words).",
+ "question": "Analyse the advantages and limitations of the generalist structure of the Indian Civil Services in contemporary governance.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-governance",
  "origin": "drishti"
@@ -5643,7 +5643,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "16. India and its neighbourhood-relations",
- "question": "“China’s Belt and Road Initiative (BRI) has transformed South Asia from a regional space into a theatre of great power competition.” Analyse the strategic implications of the BRI for India’s security and regional influence in South Asia (250 words).",
+ "question": "“China’s Belt and Road Initiative (BRI) has transformed South Asia from a regional space into a theatre of great power competition.” Analyse the strategic implications of the BRI for India’s security and regional influence in South Asia.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-international-relations",
  "origin": "drishti"
@@ -5743,7 +5743,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "17. Bilateral, regional and global groupings, Effect of policies and politics of developed and developing countries",
- "question": "“IPMDA (Indo-Pacific Partnership for Maritime Domain Awareness) bridges the gap between India’s SAGAR (Security and Growth for All in the Region) vision and the Quad’s collective Indo-Pacific strategy.” Make a critical assessment of the statement focusing on IPMDA (150 words).",
+ "question": "“IPMDA (Indo-Pacific Partnership for Maritime Domain Awareness) bridges the gap between India’s SAGAR (Security and Growth for All in the Region) vision and the Quad’s collective Indo-Pacific strategy.” Make a critical assessment of the statement focusing on IPMDA.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-international-relations",
  "origin": "drishti"
@@ -5753,7 +5753,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "17. Bilateral, regional and global groupings, Effect of policies and politics of developed and developing countries",
- "question": "“BRICS acts as a powerful counterweight in global governance, actively amplifying the voice and influence of the Global South.” Explain the role of BRICS in projecting itself as an alternative to other groupings (150 words).",
+ "question": "“BRICS acts as a powerful counterweight in global governance, actively amplifying the voice and influence of the Global South.” Explain the role of BRICS in projecting itself as an alternative to other groupings.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-international-relations",
  "origin": "drishti"
@@ -5763,7 +5763,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper II",
  "topic": "17. Bilateral, regional and global groupings, Effect of policies and politics of developed and developing countries",
- "question": "“India’s global diaspora acts as a living bridge, as a critical economic factor and knowledge network in transforming cultural heritage into geopolitical influence and strategic leverage worldwide.” Critically examine this statement (250 words).",
+ "question": "“India’s global diaspora acts as a living bridge, as a critical economic factor and knowledge network in transforming cultural heritage into geopolitical influence and strategic leverage worldwide.” Critically examine this statement.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-international-relations",
  "origin": "drishti"
@@ -5773,7 +5773,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "17. Bilateral, regional and global groupings, Effect of policies and politics of developed and developing countries",
- "question": "India-Africa digital partnership is achieving mutual respect, co-development and long-term institutional partnerships. Elaborate. (Answer in 150 words)",
+ "question": "India-Africa digital partnership is achieving mutual respect, co-development and long-term institutional partnerships. Elaborate.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-international-relations",
  "origin": "drishti"
@@ -5783,7 +5783,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "17. Bilateral, regional and global groupings, Effect of policies and politics of developed and developing countries",
- "question": "“With the waning of globalization, post-Cold War world is becoming a site of sovereign nationalism.” Elucidate. (Answer in 150 words) 10",
+ "question": "“With the waning of globalization, post-Cold War world is becoming a site of sovereign nationalism.” Elucidate.10",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-international-relations",
  "origin": "drishti"
@@ -5793,7 +5793,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "17. Bilateral, regional and global groupings, Effect of policies and politics of developed and developing countries",
- "question": "“Energy security constitutes the dominant kingpin of India’s foreign policy, and is linked with India’s overarching influence in Middle Eastern countries.” How would you integrate energy security with India’s foreign policy trajectories in the coming years? (Answer in 250 words)",
+ "question": "“Energy security constitutes the dominant kingpin of India’s foreign policy, and is linked with India’s overarching influence in Middle Eastern countries.” How would you integrate energy security with India’s foreign policy trajectories in the coming years?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-international-relations",
  "origin": "drishti"
@@ -6123,7 +6123,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper II",
  "topic": "18. Important International institutions",
- "question": "“The reform process in the United Nations remains unresolved, because of the delicate imbalance of East and West and entanglement of the USA vs. Russo-Chinese alliance.” Examine and critically evaluate the East-West policy confrontations in this regard. (Answer in 250 words)",
+ "question": "“The reform process in the United Nations remains unresolved, because of the delicate imbalance of East and West and entanglement of the USA vs. Russo-Chinese alliance.” Examine and critically evaluate the East-West policy confrontations in this regard.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-international-relations",
  "origin": "drishti"
@@ -6253,7 +6253,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "1. Indian Economy",
- "question": "What do you mean by Digital Rupee ? In this context, explain the working and progress of India’s Central Bank Digital Currency (CBDC). (Answer in 150 words)",
+ "question": "What do you mean by Digital Rupee ? In this context, explain the working and progress of India’s Central Bank Digital Currency (CBDC).",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-economic-development",
  "origin": "drishti"
@@ -6263,7 +6263,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "1. Indian Economy",
- "question": "What are the challenges before the Indian economy when the world is moving away from free trade and multilateralism to protectionism and bilateralism? How can these challenges be met? (Answer in 150 words)",
+ "question": "What are the challenges before the Indian economy when the world is moving away from free trade and multilateralism to protectionism and bilateralism? How can these challenges be met?",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-economic-development",
  "origin": "drishti"
@@ -6273,7 +6273,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "1. Indian Economy",
- "question": "Explain how the Fiscal Health Index (FHI) can be used as a tool for assessing the fiscal performance of states in India. In what way would it encourage the states to adopt prudent and sustainable fiscal policies? (Answer in 250 words)",
+ "question": "Explain how the Fiscal Health Index (FHI) can be used as a tool for assessing the fiscal performance of states in India. In what way would it encourage the states to adopt prudent and sustainable fiscal policies?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-economic-development",
  "origin": "drishti"
@@ -6283,7 +6283,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "1. Indian Economy",
- "question": "Discuss the rationale of the Production Linked Incentive (PLI) scheme. What are its achievements? In what way can the functioning and outcomes of the scheme be improved? (250 words)",
+ "question": "Discuss the rationale of the Production Linked Incentive (PLI) scheme. What are its achievements? In what way can the functioning and outcomes of the scheme be improved?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-economic-development",
  "origin": "drishti"
@@ -6553,7 +6553,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "2. Inclusive Growth",
- "question": "Examine the view that financial inclusion is an integral part of social and economic inclusion in a country like India. Also throw light on the usefulness of the R.B.I.’s Financial Inclusion Index. (Answer in 150 words)",
+ "question": "Examine the view that financial inclusion is an integral part of social and economic inclusion in a country like India. Also throw light on the usefulness of the R.B.I.’s Financial Inclusion Index.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-economic-development",
  "origin": "drishti"
@@ -6563,7 +6563,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "2. Inclusive Growth",
- "question": "How are startups in India promoting entrepreneurship, innovation and employment ? Discuss the global and domestic challenges in their working and suggest suitable measures to overcome these challenges. (Answer in 250 words)",
+ "question": "How are startups in India promoting entrepreneurship, innovation and employment ? Discuss the global and domestic challenges in their working and suggest suitable measures to overcome these challenges.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-economic-development",
  "origin": "drishti"
@@ -6573,7 +6573,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "2. Inclusive Growth",
- "question": "Distinguish between the Human Development Index (HDI) and the Inequality-adjusted Human Development Index (IHDI) with special reference to India. Why is the IHDI considered a better indicator of inclusive growth? (Answer in 150 words)",
+ "question": "Distinguish between the Human Development Index (HDI) and the Inequality-adjusted Human Development Index (IHDI) with special reference to India. Why is the IHDI considered a better indicator of inclusive growth?",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-economic-development",
  "origin": "drishti"
@@ -6733,7 +6733,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "4. Agriculture and Food Security",
- "question": "Describe the various Technology Missions initiated in Indian agriculture and examine their role in food security. (Answer in 150 words)",
+ "question": "Describe the various Technology Missions initiated in Indian agriculture and examine their role in food security.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-agriculture",
  "origin": "drishti"
@@ -6743,7 +6743,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "4. Agriculture and Food Security",
- "question": "How Indian agriculture has been transformed from food scarcity to food surplus level ? Explain the various government policies implemented for diversification of Indian agriculture. (Answer in 250 words)",
+ "question": "How Indian agriculture has been transformed from food scarcity to food surplus level ? Explain the various government policies implemented for diversification of Indian agriculture.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-agriculture",
  "origin": "drishti"
@@ -6753,7 +6753,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "4. Agriculture and Food Security",
- "question": "Discuss the different types of subsidies and supports provided by the Government of India to agricultural sector. Examine the related issues pertaining to Agreement on Agriculture of World Trade Organisation (WTO). (Answer in 250 words)",
+ "question": "Discuss the different types of subsidies and supports provided by the Government of India to agricultural sector. Examine the related issues pertaining to Agreement on Agriculture of World Trade Organisation (WTO).",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-agriculture",
  "origin": "drishti"
@@ -6763,7 +6763,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "4. Agriculture and Food Security",
- "question": "Explain the factors influencing the decision of the farmers on the selection of high value crops in India. (Answer in 150 words)",
+ "question": "Explain the factors influencing the decision of the farmers on the selection of high value crops in India.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-agriculture",
  "origin": "drishti"
@@ -7113,7 +7113,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "5. Food Processing and Related Industries in India",
- "question": "Explain the factors responsible for inefficiency of agri-produce marketing. How e-commerce helps to reduce inefficiency of agri-produce marketing ? Explain. (Answer in 150 words)",
+ "question": "Explain the factors responsible for inefficiency of agri-produce marketing. How e-commerce helps to reduce inefficiency of agri-produce marketing ? Explain.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-agriculture",
  "origin": "drishti"
@@ -7123,7 +7123,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "5. Food Processing and Related Industries in India",
- "question": "Elaborate the scope and significance of supply chain management of agricultural commodities in India. (Answer in 150 words)",
+ "question": "Elaborate the scope and significance of supply chain management of agricultural commodities in India.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-agriculture",
  "origin": "drishti"
@@ -7133,7 +7133,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "5. Food Processing and Related Industries in India",
- "question": "Examine the scope of the food processing industries in India. Elaborate the measures taken by the government in the food processing industries for generating employment opportunities. (Answer in 250 words)",
+ "question": "Examine the scope of the food processing industries in India. Elaborate the measures taken by the government in the food processing industries for generating employment opportunities.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-agriculture",
  "origin": "drishti"
@@ -7273,7 +7273,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "7. Effects of Liberalization on the Economy, Industrial Policy",
- "question": "India aims to become a semiconductor manufacturing hub. What are the challenges faced by the semiconductor industry in India? Mention the salient features of the India Semiconductor Mission. (250 words)",
+ "question": "India aims to become a semiconductor manufacturing hub. What are the challenges faced by the semiconductor industry in India? Mention the salient features of the India Semiconductor Mission.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-science-technology",
  "origin": "drishti"
@@ -7343,7 +7343,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "8. Infrastructure",
- "question": "Explain the key challenges for India’s energy security. What measures do you suggest for ensuring energy security along with economic growth and sustainability ? (Answer in 250 words)",
+ "question": "Explain the key challenges for India’s energy security. What measures do you suggest for ensuring energy security along with economic growth and sustainability ?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-economic-development",
  "origin": "drishti"
@@ -7513,7 +7513,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "10. Science and Technology",
- "question": "Explain by giving two examples, how biotechnology has helped the Indian farmers in processing their perishable crops. (Answer in 150 words)",
+ "question": "Explain by giving two examples, how biotechnology has helped the Indian farmers in processing their perishable crops.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-agriculture",
  "origin": "drishti"
@@ -7523,7 +7523,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "10. Science and Technology",
- "question": "Distinguish between a Fast Breeder Reactor (FBR) and a thermal nuclear reactor. In the context of first indigenously developed prototype FBR at Kalpakkam, explain the term ‘criticality’. What are its implications for clean energy future of our country? (Answer in 150 words)",
+ "question": "Distinguish between a Fast Breeder Reactor (FBR) and a thermal nuclear reactor. In the context of first indigenously developed prototype FBR at Kalpakkam, explain the term ‘criticality’. What are its implications for clean energy future of our country?",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-science-technology",
  "origin": "drishti"
@@ -7533,7 +7533,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "10. Science and Technology",
- "question": "Mention salient features of ‘Mission Drishti’. Discuss the imaging techniques used in the satellite launched on 3rd May 2026. Why it is being considered world’s first satellite of its kind ? (Answer in 250 words)",
+ "question": "Mention salient features of ‘Mission Drishti’. Discuss the imaging techniques used in the satellite launched on 3rd May 2026. Why it is being considered world’s first satellite of its kind ?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-science-technology",
  "origin": "drishti"
@@ -7543,7 +7543,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "10. Science and Technology",
- "question": "What is agentic Artificial Intelligence (AI) ? Explain its working. Describe its applications with suitable examples. Discuss the advantages, risks and challenges associated with agentic AI systems. (Answer in 250 words)",
+ "question": "What is agentic Artificial Intelligence (AI) ? Explain its working. Describe its applications with suitable examples. Discuss the advantages, risks and challenges associated with agentic AI systems.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-science-technology",
  "origin": "drishti"
@@ -7553,7 +7553,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "10. Science and Technology",
- "question": "The fusion energy programme in India has steadily evolved over the past few decades. Mention India's contributions to the international fusion energy project International Thermonuclear Experimental Reactor (ITER). What will be the implications of the success of this project for the future of global energy? (Answer in 150 words)",
+ "question": "The fusion energy programme in India has steadily evolved over the past few decades. Mention India's contributions to the international fusion energy project International Thermonuclear Experimental Reactor (ITER). What will be the implications of the success of this project for the future of global energy?",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-science-technology",
  "origin": "drishti"
@@ -7563,7 +7563,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "10. Science and Technology",
- "question": "How can India achieve energy independence through clean technology by 2047? How can biotechnology can play a crucial role in this endeavour? (Answer in 150 words)",
+ "question": "How can India achieve energy independence through clean technology by 2047? How can biotechnology can play a crucial role in this endeavour?",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-science-technology",
  "origin": "drishti"
@@ -7573,7 +7573,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "10. Science and Technology",
- "question": "How does nanotechnology offer significant advancements in the field of agriculture? How can this technology help to uplift the socio-economic status of farmers? (Answer in 250 words)",
+ "question": "How does nanotechnology offer significant advancements in the field of agriculture? How can this technology help to uplift the socio-economic status of farmers?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-science-technology",
  "origin": "drishti"
@@ -7993,7 +7993,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "11. Environment, Climate Change, and Conservation",
- "question": "Discuss the aim and goals of Kunming-Montreal global biodiversity framework. Mention India’s commitments and initiatives to achieve the goals and targets of this framework giving suitable examples. (Answer in 150 words)",
+ "question": "Discuss the aim and goals of Kunming-Montreal global biodiversity framework. Mention India’s commitments and initiatives to achieve the goals and targets of this framework giving suitable examples.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-environment-and-ecology",
  "origin": "drishti"
@@ -8003,7 +8003,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "11. Environment, Climate Change, and Conservation",
- "question": "What are the challenges to solid waste management in India ? Discuss the governmental policy framework on solid waste management. Discuss the success/failure cases of Delhi and Indore cities highlighting the salient feature of their solid waste management initiatives. (Answer in 250 words)",
+ "question": "What are the challenges to solid waste management in India ? Discuss the governmental policy framework on solid waste management. Discuss the success/failure cases of Delhi and Indore cities highlighting the salient feature of their solid waste management initiatives.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-environment-and-ecology",
  "origin": "drishti"
@@ -8013,7 +8013,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "11. Environment, Climate Change, and Conservation",
- "question": "What is Carbon Capture, Utilization and Storage (CCUS)? What is the potential role of CCUS in tackling climate change? (150 words)",
+ "question": "What is Carbon Capture, Utilization and Storage (CCUS)? What is the potential role of CCUS in tackling climate change?",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-environment-and-ecology",
  "origin": "drishti"
@@ -8023,7 +8023,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "11. Environment, Climate Change, and Conservation",
- "question": "Seawater intrusion in the coastal aquifers is a major concern in India. What are the causes of seawater intrusion and the remedial measures to combat this hazard? (150 words)",
+ "question": "Seawater intrusion in the coastal aquifers is a major concern in India. What are the causes of seawater intrusion and the remedial measures to combat this hazard?",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-environment-and-ecology",
  "origin": "drishti"
@@ -8033,7 +8033,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "11. Environment, Climate Change, and Conservation",
- "question": "Examine the factors responsible for depleting groundwater in India. What are the steps taken by the government to mitigate such depletion of groundwater? (Answer in 250 words)",
+ "question": "Examine the factors responsible for depleting groundwater in India. What are the steps taken by the government to mitigate such depletion of groundwater?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-environment-and-ecology",
  "origin": "drishti"
@@ -8043,7 +8043,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "11. Environment, Climate Change, and Conservation",
- "question": "Mineral resources are fundamental to the country's economy and these are exploited by mining. Why is mining considered an environmental hazard? Explain the remedial measures required to reduce the environmental hazard due to mining. (Answer in 250 words)",
+ "question": "Mineral resources are fundamental to the country's economy and these are exploited by mining. Why is mining considered an environmental hazard? Explain the remedial measures required to reduce the environmental hazard due to mining.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-environment-and-ecology",
  "origin": "drishti"
@@ -8053,7 +8053,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "11. Environment, Climate Change, and Conservation",
- "question": "Write a review on India's climate commitments under the Paris Agreement (2015) and mention how these have been further strengthened in COP26 (2021). In this direction, how has the first Nationally Determined Contribution intended by India been updated in 2022? (Answer in 250 words)",
+ "question": "Write a review on India's climate commitments under the Paris Agreement (2015) and mention how these have been further strengthened in COP26 (2021). In this direction, how has the first Nationally Determined Contribution intended by India been updated in 2022?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-environment-and-ecology",
  "origin": "drishti"
@@ -8353,7 +8353,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "12. Disaster Management",
- "question": "Discuss how the contradiction between ‘rapid infrastructure development’ and ‘disaster-risk reduction’ in ecologically-sensitive areas of India can be managed, with suitable examples. (Answer in 150 words)",
+ "question": "Discuss how the contradiction between ‘rapid infrastructure development’ and ‘disaster-risk reduction’ in ecologically-sensitive areas of India can be managed, with suitable examples.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-disaster-management",
  "origin": "drishti"
@@ -8363,7 +8363,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "12. Disaster Management",
- "question": "“Community participation is the cornerstone of effective disaster management”. Analyse this statement with suitable examples from India. Also discuss the challenges to community participation and measures to strengthen it. (Answer in 250 words)",
+ "question": "“Community participation is the cornerstone of effective disaster management”. Analyse this statement with suitable examples from India. Also discuss the challenges to community participation and measures to strengthen it.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-disaster-management",
  "origin": "drishti"
@@ -8543,7 +8543,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "13. Internal Security",
- "question": "Explain how fake news and disinformation pose threat to Internal Security and Public Order in Indian context ? In this regard, discuss salient features of amendments in respect of Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules 2021. (Answer in 150 words)",
+ "question": "Explain how fake news and disinformation pose threat to Internal Security and Public Order in Indian context ? In this regard, discuss salient features of amendments in respect of Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules 2021.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-internal-security",
  "origin": "drishti"
@@ -8553,7 +8553,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "13. Internal Security",
- "question": "Ladakh is strategically located between China and Pakistan. As a measure to win hearts and minds of locals, discuss the Border Area Development Programmes (BADP) by the Central Government and civic actions by the Army. Also discuss demand of promulgation of provision of the Sixth Schedule of constitution for Ladakh. (Answer in 150 words)",
+ "question": "Ladakh is strategically located between China and Pakistan. As a measure to win hearts and minds of locals, discuss the Border Area Development Programmes (BADP) by the Central Government and civic actions by the Army. Also discuss demand of promulgation of provision of the Sixth Schedule of constitution for Ladakh.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-internal-security",
  "origin": "drishti"
@@ -8563,7 +8563,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "13. Internal Security",
- "question": "Separatist movements have been one of the major factors contributing to militancy and instability in Jammu & Kashmir (J & K). Bring out actions taken by the Government to bring J & K into national mainstream. Discuss pre and post abrogation status of Articles 370 and 35A. Also bring out positive impacts of abrogation of both articles in mainstreaming the state. (Answer in 250 words)",
+ "question": "Separatist movements have been one of the major factors contributing to militancy and instability in Jammu & Kashmir (J & K). Bring out actions taken by the Government to bring J & K into national mainstream. Discuss pre and post abrogation status of Articles 370 and 35A. Also bring out positive impacts of abrogation of both articles in mainstreaming the state.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-internal-security",
  "origin": "drishti"
@@ -8573,7 +8573,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper III",
  "topic": "13. Internal Security",
- "question": "Discuss counterfeit currency and money laundering as major sources of terror funding in India. State the actions being taken at International level to check these menaces. Highlight the role of Financial Action Task Force (FATF) and methods of compliance by its member states in preventing terror funding. (Answer in 250 words)",
+ "question": "Discuss counterfeit currency and money laundering as major sources of terror funding in India. State the actions being taken at International level to check these menaces. Highlight the role of Financial Action Task Force (FATF) and methods of compliance by its member states in preventing terror funding.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-internal-security",
  "origin": "drishti"
@@ -8583,7 +8583,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "13. Internal Security",
- "question": "Terrorism is a global scourge. How has it manifested in India? Elaborate with contemporary examples. What are the counter measures adopted by the State? Explain. (150 words)",
+ "question": "Terrorism is a global scourge. How has it manifested in India? Elaborate with contemporary examples. What are the counter measures adopted by the State? Explain.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-internal-security",
  "origin": "drishti"
@@ -8593,7 +8593,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "13. Internal Security",
- "question": "The Government of India recently stated that Left Wing Extremism (LWE) will be eliminated by 2026. What do you understand by LWE and how are the people affected by it? What measures have been taken by the government to eliminate LWE? (Answer in 150 words)",
+ "question": "The Government of India recently stated that Left Wing Extremism (LWE) will be eliminated by 2026. What do you understand by LWE and how are the people affected by it? What measures have been taken by the government to eliminate LWE?",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-internal-security",
  "origin": "drishti"
@@ -8603,7 +8603,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "13. Internal Security",
- "question": "What are the major challenges to internal security and peace process in the North-Eastern States? Map the various peace accords and agreements initiated by the government in the past decade. (Answer in 250 words)",
+ "question": "What are the major challenges to internal security and peace process in the North-Eastern States? Map the various peace accords and agreements initiated by the government in the past decade.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-internal-security",
  "origin": "drishti"
@@ -8613,7 +8613,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper III",
  "topic": "13. Internal Security",
- "question": "Why is maritime security vital to protect India's sea trade? Discuss maritime and coastal security challenges and the way forward. (250 words)",
+ "question": "Why is maritime security vital to protect India's sea trade? Discuss maritime and coastal security challenges and the way forward.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-internal-security",
  "origin": "drishti"
@@ -9143,7 +9143,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2026,
  "paper": "GS Paper IV",
  "topic": "Ethics (Theory)",
- "question": "(a) Shakespeare in Henry IV says, \"The arms are fair when the intent of bearing them is just\" . What ethical implications does this have in governance? (b) Citing the serious adverse effects of long-term medication, a doctor convinces the family of a female patient for surgery. This led the patient to reluctantly consent for the surgery, though her original choice was to opt for medication. Explain the concepts of paternalism and beneficence by analysing the doctor's action.",
+ "question": "(a) Shakespeare in Henry IV says, \"The arms are fair when the intent of bearing them is just\". What ethical implications does this have in governance? (b) Citing the serious adverse effects of long-term medication, a doctor convinces the family of a female patient for surgery. This led the patient to reluctantly consent for the surgery, though her original choice was to opt for medication. Explain the concepts of paternalism and beneficence by analysing the doctor's action.",
  "marks": "",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-i",
  "origin": "drishti"
@@ -9239,7 +9239,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper IV",
  "topic": "Ethics (Theory)",
- "question": "(a) In the present digital age, social media has revolutionised our way of communication and interaction. However, it has raised several ethical issues and challenges. Describe the key ethical dilemmas in this regard. (Answer in 150 words) (b) “Constitutional morality is not a natural sentiment but a product of civil education and maturity of sense of rule of law.” Examine this statement in the light of the role of civil servants in upholding constitutional morality, promoting good governance and ensuring accountability in public administration. (Answer in 150 words)",
+ "question": "(a) In the present digital age, social media has revolutionised our way of communication and interaction. However, it has raised several ethical issues and challenges. Describe the key ethical dilemmas in this regard.(b) “Constitutional morality is not a natural sentiment but a product of civil education and maturity of sense of rule of law.” Examine this statement in the light of the role of civil servants in upholding constitutional morality, promoting good governance and ensuring accountability in public administration.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-i",
  "origin": "drishti"
@@ -9249,7 +9249,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper IV",
  "topic": "Ethics (Theory)",
- "question": "(a) Carl von Clausewitz states that “war is the continuation of politics by other means.” Critically examine the relevance of this statement in present context of contemporary geo-political conflicts. (Answer in 150 words) (b) Considering the national security in mind, examine the ethical dilemmas related to controversial issues of compensation in case of development projects in ecologically sensitive border areas in the country. (Answer in 150 words)",
+ "question": "(a) Carl von Clausewitz states that “war is the continuation of politics by other means.” Critically examine the relevance of this statement in present context of contemporary geo-political conflicts.(b) Considering the national security in mind, examine the ethical dilemmas related to controversial issues of compensation in case of development projects in ecologically sensitive border areas in the country.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-i",
  "origin": "drishti"
@@ -9259,7 +9259,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper IV",
  "topic": "Ethics (Theory)",
- "question": "Given below are three quotations of great thinkers. What do each of these quotations convey to you in the present context? (Answer in 150 words each) (a) “Those who in trouble untroubled are, Will trouble trouble itself?” — Thiruvalluvar (b) “The greatest discovery of my generation is that a human being can alter his life by altering his attitudes of mind.” — William James (c) “The strength of a society lies not in its laudable ideals, but in the morality of its people.” — Swami Vivekananda",
+ "question": "Given below are three quotations of great thinkers. What do each of these quotations convey to you in the present context?(a) “Those who in trouble untroubled are, Will trouble trouble itself?” — Thiruvalluvar (b) “The greatest discovery of my generation is that a human being can alter his life by altering his attitudes of mind.” — William James (c) “The strength of a society lies not in its laudable ideals, but in the morality of its people.” — Swami Vivekananda",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-i",
  "origin": "drishti"
@@ -9269,7 +9269,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper IV",
  "topic": "Ethics (Theory)",
- "question": "(a) “For any kind of social re-engineering by successful implementation of a welfare scheme, a civil servant must rise above personal biases and prejudices to maintain objectivity.” Justify this statement with suitable examples. (Answer in 150 words) (b) What are the major teachings of Mahavira? Explain their relevance in the contemporary world. (Answer in 150 words)",
+ "question": "(a) “For any kind of social re-engineering by successful implementation of a welfare scheme, a civil servant must rise above personal biases and prejudices to maintain objectivity.” Justify this statement with suitable examples.(b) What are the major teachings of Mahavira? Explain their relevance in the contemporary world.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-i",
  "origin": "drishti"
@@ -9279,7 +9279,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper IV",
  "topic": "Ethics (Theory)",
- "question": "(a) “One who is devoted to one’s duty attains highest perfection in life.” Analyse this statement with reference to sense of responsibility and personal fulfilment as a civil servant. (Answer in 150 words) (b) To achieve holistic development goal, a civil servant acts as an enabler and active facilitator of growth rather than a regulator. What specific measures will you suggest to achieve this goal? (Answer in 150 words)",
+ "question": "(a) “One who is devoted to one’s duty attains highest perfection in life.” Analyse this statement with reference to sense of responsibility and personal fulfilment as a civil servant.(b) To achieve holistic development goal, a civil servant acts as an enabler and active facilitator of growth rather than a regulator. What specific measures will you suggest to achieve this goal?",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-i",
  "origin": "drishti"
@@ -9289,7 +9289,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper IV",
  "topic": "Ethics (Theory)",
- "question": "(a) It is said that for an ethical work culture, there must be code of ethics in place in every organisation. To ensure values-based work culture, what suitable measures would you adopt in your workplace? (Answer in 150 words) (b) India is an emerging economic power of the world as evident from recent trends in GDP growth rate, foreign exchange reserves and IMF projection. However, it is still a developing country. In this context, how will you justify the need of an ethical framework for sustainable economic growth of the country? Discuss in 150 words.",
+ "question": "(a) It is said that for an ethical work culture, there must be code of ethics in place in every organisation. To ensure values-based work culture, what suitable measures would you adopt in your workplace?(b) India is an emerging economic power of the world as evident from recent trends in GDP growth rate, foreign exchange reserves and IMF projection. However, it is still a developing country. In this context, how will you justify the need of an ethical framework for sustainable economic growth of the country? Discuss in 150 words.",
  "marks": "150 words · 10 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-i",
  "origin": "drishti"
@@ -9299,7 +9299,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper IV",
  "topic": "Ethics (Case Studies)",
- "question": "Vijay was Deputy Commissioner of remote district of Hilly Northern State of the country for the last two years. In the month of August heavy rains lashed the complete state followed by cloud burst in the upper reaches of the said district. The damage was very heavy in the complete state especially in the affected district. The complete road network and telecommunication were disrupted and the buildings were damaged extensively. People’s houses have been destroyed and they were forced to stay in open. More than 200 people have been killed and about 5000 were badly injured. The Civil Administration under Vijay got activated and started conducting rescue and relief operations. Temporary shelter camps and hospitals were established to provide shelter and medical facilities to the homeless and injured people. Helicopter services were pressed in, for evacuating sick and old people from remote areas. Vijay got a message from his hometown in Kerala that his mother was seriously sick. After two days Vijay received the unfortunate message that his mother has expired. Vijay has no close relative except one elder sister who was US citizen and staying there for last several years. In the meantime, the situation in the affected district deteriorated further due to resumption of heavy rains after a gap of five days. At the same time, continuous messages were coming on his mobile from his hometown to reach at the earliest for performing last rites of his mother. a) What are the options available with Vijay? b) What are the ethical dilemma being faced by Vijay? c) Critically evaluate and examine each of these options identified by Vijay. d) Which of the options, do you think, would be most appropriate for Vijay to adopt and why? (Answer in 250 words)",
+ "question": "Vijay was Deputy Commissioner of remote district of Hilly Northern State of the country for the last two years. In the month of August heavy rains lashed the complete state followed by cloud burst in the upper reaches of the said district. The damage was very heavy in the complete state especially in the affected district. The complete road network and telecommunication were disrupted and the buildings were damaged extensively. People’s houses have been destroyed and they were forced to stay in open. More than 200 people have been killed and about 5000 were badly injured. The Civil Administration under Vijay got activated and started conducting rescue and relief operations. Temporary shelter camps and hospitals were established to provide shelter and medical facilities to the homeless and injured people. Helicopter services were pressed in, for evacuating sick and old people from remote areas. Vijay got a message from his hometown in Kerala that his mother was seriously sick. After two days Vijay received the unfortunate message that his mother has expired. Vijay has no close relative except one elder sister who was US citizen and staying there for last several years. In the meantime, the situation in the affected district deteriorated further due to resumption of heavy rains after a gap of five days. At the same time, continuous messages were coming on his mobile from his hometown to reach at the earliest for performing last rites of his mother. a) What are the options available with Vijay? b) What are the ethical dilemma being faced by Vijay? c) Critically evaluate and examine each of these options identified by Vijay. d) Which of the options, do you think, would be most appropriate for Vijay to adopt and why?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-ii-case-studies",
  "origin": "drishti",
@@ -9310,7 +9310,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper IV",
  "topic": "Ethics (Case Studies)",
- "question": "In line with the Directive Principles of State Policy enshrined in the Indian Constitution, the government has a constitutional obligation to ensure basic needs – Roti, Kapda aur Makan (Food, Clothes and Shelter) – for the under-privileged. Pursuing this mandate, the district administration proposed clearing a portion of forest land to develop housing for the homeless and economically weaker sections of the society. The proposed land, however, is an ecologically sensitive zone densely populated with age-old trees, medicinal plants and vital biodiversity. Besides, these forests help to regulate micro-climate and rainfalls, provide habitat for wildlife, support soil fertility and prevent land/soil erosion and sustain livelihoods of tribal and nomadic communities. Inspite of the ecological and social costs, the administration argues in favour of the said proposal by highlighting that this very initiative addresses fundamental human rights as a critical welfare priority. Besides, it fulfils the government’s duty to uplift and empower the poor through inclusive housing development. Further, these forest areas have become unsafe due to wild-animal threats and recurring human-wildlife conflicts. Lastly, clearing forest-zones may help to curb anti-social elements allegedly using these areas as hideouts, thereby enhancing law and order. a) Can deforestation be ethically justified in the pursuit of social welfare objectives like, housing for the homeless? (b) What are the socio-economic, administrative and ethical challenges in balancing environmental conservation with human development? (c) What substantial alternatives or policy interventions can be proposed to ensure that both environmental integrity and human dignity are protected? (Answer in 250 words)",
+ "question": "In line with the Directive Principles of State Policy enshrined in the Indian Constitution, the government has a constitutional obligation to ensure basic needs – Roti, Kapda aur Makan (Food, Clothes and Shelter) – for the under-privileged. Pursuing this mandate, the district administration proposed clearing a portion of forest land to develop housing for the homeless and economically weaker sections of the society. The proposed land, however, is an ecologically sensitive zone densely populated with age-old trees, medicinal plants and vital biodiversity. Besides, these forests help to regulate micro-climate and rainfalls, provide habitat for wildlife, support soil fertility and prevent land/soil erosion and sustain livelihoods of tribal and nomadic communities. Inspite of the ecological and social costs, the administration argues in favour of the said proposal by highlighting that this very initiative addresses fundamental human rights as a critical welfare priority. Besides, it fulfils the government’s duty to uplift and empower the poor through inclusive housing development. Further, these forest areas have become unsafe due to wild-animal threats and recurring human-wildlife conflicts. Lastly, clearing forest-zones may help to curb anti-social elements allegedly using these areas as hideouts, thereby enhancing law and order. a) Can deforestation be ethically justified in the pursuit of social welfare objectives like, housing for the homeless? (b) What are the socio-economic, administrative and ethical challenges in balancing environmental conservation with human development? (c) What substantial alternatives or policy interventions can be proposed to ensure that both environmental integrity and human dignity are protected?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-ii-case-studies",
  "origin": "drishti",
@@ -9321,7 +9321,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper IV",
  "topic": "Ethics (Case Studies)",
- "question": "Subash is Secretary, PWD in the State Government. He is a senior officer, known for his competence, integrity and dedication to work. He enjoys the trust and confidence of Minister Incharge of PWD and Programme Implementation. As a part of his job profile, he is responsible for policy formulation, execution of projects relating to infrastructure initiatives in the State. Besides, he oversees the technical and administrative aspects relating to planning, designing and construction etc. Subash’s Minister is an important Minister in the state and significant growth in urban infrastructure development and road network has been registered during his tenure. He is very keen for launching of ambitious road construction project in the near future. Subash is in regular touch with the Minister and is working various modalities of road construction project. Regular meetings, interactions and presentations are made by him to the Minister before a formal public announcement of the project is made by the Minister. Subash’s only son Vikas is in real estate business. His son from his own sources is aware that a mega road project is on the anvil and announcement in this regard is expected anytime. He is very keen to know from his father the exact location of the upcoming project. He knows that there would be quantum jump in the prices of land in the vicinity. Buying land at this stage at cheaper prices would pay him rich dividends. He is pleading with him (his father) day in and day out to share him location of the proposed project. He assured him that he would handle the matter discreetly as it would not attract any adverse notice as he in the normal course, keeps on buying land as a part of his business. He feels pressurised because of constant pleadings by his son. Another significant aspect of the matter pertained to the extra/undue i+nterest in the above project by the Minister PWD. His nephew was also having big infrastructure project company. In fact, the Minister has also introduced his nephew to him and indicated to him to take care of his nephew’s business interest in the forthcoming project. The Minister encouraged him to act fast in the matter as early announcement and execution of mega road project would enhance his status in the party and public life. In the above backdrop, Subash is in a fix as to the future course of action. (a) Discuss the ethical issues involved in the case. (b) Critically examine the options available to Subash in the above situation. (c) Which of the above would be most appropriate and why? (Answer in 250 words)",
+ "question": "Subash is Secretary, PWD in the State Government. He is a senior officer, known for his competence, integrity and dedication to work. He enjoys the trust and confidence of Minister Incharge of PWD and Programme Implementation. As a part of his job profile, he is responsible for policy formulation, execution of projects relating to infrastructure initiatives in the State. Besides, he oversees the technical and administrative aspects relating to planning, designing and construction etc. Subash’s Minister is an important Minister in the state and significant growth in urban infrastructure development and road network has been registered during his tenure. He is very keen for launching of ambitious road construction project in the near future. Subash is in regular touch with the Minister and is working various modalities of road construction project. Regular meetings, interactions and presentations are made by him to the Minister before a formal public announcement of the project is made by the Minister. Subash’s only son Vikas is in real estate business. His son from his own sources is aware that a mega road project is on the anvil and announcement in this regard is expected anytime. He is very keen to know from his father the exact location of the upcoming project. He knows that there would be quantum jump in the prices of land in the vicinity. Buying land at this stage at cheaper prices would pay him rich dividends. He is pleading with him (his father) day in and day out to share him location of the proposed project. He assured him that he would handle the matter discreetly as it would not attract any adverse notice as he in the normal course, keeps on buying land as a part of his business. He feels pressurised because of constant pleadings by his son. Another significant aspect of the matter pertained to the extra/undue i+nterest in the above project by the Minister PWD. His nephew was also having big infrastructure project company. In fact, the Minister has also introduced his nephew to him and indicated to him to take care of his nephew’s business interest in the forthcoming project. The Minister encouraged him to act fast in the matter as early announcement and execution of mega road project would enhance his status in the party and public life. In the above backdrop, Subash is in a fix as to the future course of action. (a) Discuss the ethical issues involved in the case. (b) Critically examine the options available to Subash in the above situation. (c) Which of the above would be most appropriate and why?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-ii-case-studies",
  "origin": "drishti",
@@ -9332,7 +9332,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper IV",
  "topic": "Ethics (Case Studies)",
- "question": "Rajesh is a Group A officer with nine years of service. He is posted as Administrative Officer in an Oil Public Sector undertaking. As an Administrative Officer he is responsible for managing and coordinating various administrative tasks to ensure smooth functioning of office. He also manages office supplies, equipment etc. Rajesh is now sufficient senior and is expecting his next promotion in JAG (Junior Administrative Grade) in the next one or two years. He knows that promotion is based on examination of ACRs/Performance Appraisal of last five years (5 years or so) of an officer by a DPC (Departmental Promotion Committee) and an officer lacking requisite grading of ACRs may not be found fit for promotion. Consequences of losing promotion may entail financial and reputational loss and set-back for career progression. Though he also puts his best efforts in official discharge of his duties, yet he is unsure of assessment by his superior officer. He is now putting extra efforts so that he gets thumping report at the end of financial year. As Administrative Officer, Rajesh is regularly interacting with his immediate boss, who is his reporting officer for writing his ACR. One day he calls Rajesh and wants him to buy computer-related stationery on priority from a particular vendor. Rajesh instructs his office to initiate action for procuring these items. During the day, the dealing Assistant brings an estimate of Rupees Thirty Five Lakhs covering all stationery items from the same vendor. It is noticed that as per delegated financial powers, as provided in the GFR (General Financial Rules) as applicable in that Organisation, expenditure for office items exceeding Rupees Thirty Lakhs requires sanction of the next higher authority (boss in the present case). Rajesh knows that immediate superior would expect all these purchases should be done at his level and may not appreciate such lack of initiative on his part. During discussions with office, he learns that common practice of splitting of expenditure (where large order is divided into a series of smaller ones) is followed to avoid obtaining sanction from higher authority. This practice is against the rules and may come to the adverse notice of Audit. Rajesh is perturbed. He is unsure of taking decision in the matter. (a) What are the options available with Rajesh in the above situation? (b) What are the ethical issues involved in this case? (c) Which would be the most appropriate option for Rajesh and why? (Answer in 250 words)",
+ "question": "Rajesh is a Group A officer with nine years of service. He is posted as Administrative Officer in an Oil Public Sector undertaking. As an Administrative Officer he is responsible for managing and coordinating various administrative tasks to ensure smooth functioning of office. He also manages office supplies, equipment etc. Rajesh is now sufficient senior and is expecting his next promotion in JAG (Junior Administrative Grade) in the next one or two years. He knows that promotion is based on examination of ACRs/Performance Appraisal of last five years (5 years or so) of an officer by a DPC (Departmental Promotion Committee) and an officer lacking requisite grading of ACRs may not be found fit for promotion. Consequences of losing promotion may entail financial and reputational loss and set-back for career progression. Though he also puts his best efforts in official discharge of his duties, yet he is unsure of assessment by his superior officer. He is now putting extra efforts so that he gets thumping report at the end of financial year. As Administrative Officer, Rajesh is regularly interacting with his immediate boss, who is his reporting officer for writing his ACR. One day he calls Rajesh and wants him to buy computer-related stationery on priority from a particular vendor. Rajesh instructs his office to initiate action for procuring these items. During the day, the dealing Assistant brings an estimate of Rupees Thirty Five Lakhs covering all stationery items from the same vendor. It is noticed that as per delegated financial powers, as provided in the GFR (General Financial Rules) as applicable in that Organisation, expenditure for office items exceeding Rupees Thirty Lakhs requires sanction of the next higher authority (boss in the present case). Rajesh knows that immediate superior would expect all these purchases should be done at his level and may not appreciate such lack of initiative on his part. During discussions with office, he learns that common practice of splitting of expenditure (where large order is divided into a series of smaller ones) is followed to avoid obtaining sanction from higher authority. This practice is against the rules and may come to the adverse notice of Audit. Rajesh is perturbed. He is unsure of taking decision in the matter. (a) What are the options available with Rajesh in the above situation? (b) What are the ethical issues involved in this case? (c) Which would be the most appropriate option for Rajesh and why?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-ii-case-studies",
  "origin": "drishti",
@@ -9343,7 +9343,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper IV",
  "topic": "Ethics (Case Studies)",
- "question": "Mahatma Gandhi National Rural Employment Guarantee Program, MGNREGA was earlier known as National Rural Employment Guarantee Scheme, NREGA. It is an Indian Social Welfare Program that aimed at fulfilling the ‘Right to Work’ provisions made in the Constitution. MGNREGA was launched in 2006 under Rural Employment Sector by the Ministry of Rural Development. Main objective of the program is to give legal guarantee of wage employment to the adult members of rural households who are willing to do unskilled manual labour work subject to a maximum of 100 days per year for every household. Every rural household has the right to register under the scheme, job card is issued to the registered, Job Card holder can seek employment; State Government shall pay 25% of minimum wage for the first 30 days as compensatory daily unemployment allowance to the families and of wage for remaining period of the year. MGNREGA work was undertaken by various Gram Panchayats. You have been appointed as an Administrator Incharge of the District. You have been given the responsibility of monitoring MGNREGA work undertaken by various Gram Panchayats. You are also given the authority to give technical sanctions to all MGNREGA works. In one of the Panchayats in your jurisdiction, you notice that your predecessor has mismanaged the Program in terms of : (i) Money not disbursed to actual job-seekers. (ii) Muster Rolls of the Labourers not properly maintained. (iii) Mismatch between the work done and payments made. (iv) Payments made to fictitious persons. (v) Job Cards were given without looking into the need of person. (vi) Mismanagement of funds and to the extent of siphoning of funds. (vii) Approved works that never existed. (a) What is your reaction to the above situation and how do you restore the proper functioning of MGNREGA Program in this regard? (b) What actions would you initiate to solve the various issues listed above? (c) How would you deal with the above situation? (Answer in 250 words)",
+ "question": "Mahatma Gandhi National Rural Employment Guarantee Program, MGNREGA was earlier known as National Rural Employment Guarantee Scheme, NREGA. It is an Indian Social Welfare Program that aimed at fulfilling the ‘Right to Work’ provisions made in the Constitution. MGNREGA was launched in 2006 under Rural Employment Sector by the Ministry of Rural Development. Main objective of the program is to give legal guarantee of wage employment to the adult members of rural households who are willing to do unskilled manual labour work subject to a maximum of 100 days per year for every household. Every rural household has the right to register under the scheme, job card is issued to the registered, Job Card holder can seek employment; State Government shall pay 25% of minimum wage for the first 30 days as compensatory daily unemployment allowance to the families and of wage for remaining period of the year. MGNREGA work was undertaken by various Gram Panchayats. You have been appointed as an Administrator Incharge of the District. You have been given the responsibility of monitoring MGNREGA work undertaken by various Gram Panchayats. You are also given the authority to give technical sanctions to all MGNREGA works. In one of the Panchayats in your jurisdiction, you notice that your predecessor has mismanaged the Program in terms of : (i) Money not disbursed to actual job-seekers. (ii) Muster Rolls of the Labourers not properly maintained. (iii) Mismatch between the work done and payments made. (iv) Payments made to fictitious persons. (v) Job Cards were given without looking into the need of person. (vi) Mismanagement of funds and to the extent of siphoning of funds. (vii) Approved works that never existed. (a) What is your reaction to the above situation and how do you restore the proper functioning of MGNREGA Program in this regard? (b) What actions would you initiate to solve the various issues listed above? (c) How would you deal with the above situation?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-ii-case-studies",
  "origin": "drishti",
@@ -9354,7 +9354,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2025,
  "paper": "GS Paper IV",
  "topic": "Ethics (Case Studies)",
- "question": "Ashok is Divisional Commissioner of one of the border districts of the North East State. A few years back, Military has taken over the neighbouring country after overthrowing the elected civil government. Civil war situation is prevailing in the country especially in last two years. However, internal situation further deteriorated due to rebel groups taking over control of certain populated areas near own border. Due to intense fight between military and rebel groups, civilian casualties has increased manifold in recent past. In the meantime, in one night Ashok got information from the local police guarding the border check post that there are about 200-250 people mainly women and children trying to cross over to our side of the border. There are also about 10 soldiers with their weapons in military uniform part of this group who wants to cross over. Women and Children are also crying and begging for help. A few of them are injured and bleeding profusely need immediate medical care. Ashok tried to contact Home Secretary of the State but failed to do so due to poor connectivity mainly due to inclement weather. (a) What are the options available with Ashok to cope with the situation? (b) What are the ethical and legal dilemmas being faced by Ashok? (c) Which of the options, do you think would be more appropriate for Ashok to adopt and why? (d) In the present situation, what are the extra precautionary measures to be taken by the Border Guarding Police in dealing with soldiers in uniform? (Answer in 250 words)",
+ "question": "Ashok is Divisional Commissioner of one of the border districts of the North East State. A few years back, Military has taken over the neighbouring country after overthrowing the elected civil government. Civil war situation is prevailing in the country especially in last two years. However, internal situation further deteriorated due to rebel groups taking over control of certain populated areas near own border. Due to intense fight between military and rebel groups, civilian casualties has increased manifold in recent past. In the meantime, in one night Ashok got information from the local police guarding the border check post that there are about 200-250 people mainly women and children trying to cross over to our side of the border. There are also about 10 soldiers with their weapons in military uniform part of this group who wants to cross over. Women and Children are also crying and begging for help. A few of them are injured and bleeding profusely need immediate medical care. Ashok tried to contact Home Secretary of the State but failed to do so due to poor connectivity mainly due to inclement weather. (a) What are the options available with Ashok to cope with the situation? (b) What are the ethical and legal dilemmas being faced by Ashok? (c) Which of the options, do you think would be more appropriate for Ashok to adopt and why? (d) In the present situation, what are the extra precautionary measures to be taken by the Border Guarding Police in dealing with soldiers in uniform?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-ii-case-studies",
  "origin": "drishti",
@@ -10425,7 +10425,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2018,
  "paper": "GS Paper IV",
  "topic": "Ethics (Case Studies)",
- "question": "Rakesh is a responsible district level officer, who enjoys the trust of his higher officials. Knowing his honesty, the government entrusted him with the responsibility of identifying the beneficiaries under a health care scheme meant for senior citizens. The criteria to be a beneficiary are the following: (a) 60 years of age or above. (b) Belonging to a reserved community. (c) Family income of less than 1 Lakh rupees per annum. (d) Post-treatment prognosis is likely to be high to make a positive difference to the quality of life of the beneficiary. One day, an old couple visited Rakesh’s office with their application. They have been the residents of a village in his district since their birth. The old man is diagnosed with a rare condition that causes obstruction in the large intestine. As a consequence, he has severe abdominal pain frequently that prevents him from doing any physical labour. The couple has no children to support them. The expert surgeon whom they contacted is willing to do the surgery without charging any fee. However, the couple will have to bear the cost of incidental charges, such as medicines, hospitalization, etc., to the tune of rupees one lakh. The couple fulfils all the criteria except criterion ‘b’. However, any financial aid would certainly make a significant difference in their quality of life. How should Rakesh respond to the situation? (250 words)",
+ "question": "Rakesh is a responsible district level officer, who enjoys the trust of his higher officials. Knowing his honesty, the government entrusted him with the responsibility of identifying the beneficiaries under a health care scheme meant for senior citizens. The criteria to be a beneficiary are the following: (a) 60 years of age or above. (b) Belonging to a reserved community. (c) Family income of less than 1 Lakh rupees per annum. (d) Post-treatment prognosis is likely to be high to make a positive difference to the quality of life of the beneficiary. One day, an old couple visited Rakesh’s office with their application. They have been the residents of a village in his district since their birth. The old man is diagnosed with a rare condition that causes obstruction in the large intestine. As a consequence, he has severe abdominal pain frequently that prevents him from doing any physical labour. The couple has no children to support them. The expert surgeon whom they contacted is willing to do the surgery without charging any fee. However, the couple will have to bear the cost of incidental charges, such as medicines, hospitalization, etc., to the tune of rupees one lakh. The couple fulfils all the criteria except criterion ‘b’. However, any financial aid would certainly make a significant difference in their quality of life. How should Rakesh respond to the situation?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-ii-case-studies",
  "origin": "drishti",
@@ -10436,7 +10436,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2018,
  "paper": "GS Paper IV",
  "topic": "Ethics (Case Studies)",
- "question": "As a senior officer in the Ministry, you have access to important policy decisions and upcoming big announcements such as road construction projects before they are notified in the public domain. The Ministry is about to announce a mega road project for which the drawings are already in place. Sufficient care was taken by the planners to make use of the government land with the minimum land acquisition from private parties. Compensation rate for private parties was also finalized as per government rules. Care was also taken to minimize deforestation. Once the project is announced, it is expected that there will be a huge spurt in real estate prices in and around that area. Meanwhile, the Minister concerned insists that you realign the road in such a way that it comes closer to his 20 acres farmhouse. He also suggests that he would facilitate the purchase of a big plot of land in your wife name at the prevailing rate which is very nominal, in and around the proposed mega road project. He also tries to convince you by saying that there is no harm in it as he is buying the land legally. He even promises to supplement your savings in case you do not have sufficient funds to buy the land. However, by the act of realignment, a lot of agricultural lands has to be acquired, thereby causing a considerable financial burden on the government, and also the displacement of the farmers. As if this is not enough, it will involve cutting down of a large number of trees denuding the area of its green cover. Faced with this situation, what will you do? Critically examine various conflicts of interest and explain what your responsibilities are as a public servant. (250 words)",
+ "question": "As a senior officer in the Ministry, you have access to important policy decisions and upcoming big announcements such as road construction projects before they are notified in the public domain. The Ministry is about to announce a mega road project for which the drawings are already in place. Sufficient care was taken by the planners to make use of the government land with the minimum land acquisition from private parties. Compensation rate for private parties was also finalized as per government rules. Care was also taken to minimize deforestation. Once the project is announced, it is expected that there will be a huge spurt in real estate prices in and around that area. Meanwhile, the Minister concerned insists that you realign the road in such a way that it comes closer to his 20 acres farmhouse. He also suggests that he would facilitate the purchase of a big plot of land in your wife name at the prevailing rate which is very nominal, in and around the proposed mega road project. He also tries to convince you by saying that there is no harm in it as he is buying the land legally. He even promises to supplement your savings in case you do not have sufficient funds to buy the land. However, by the act of realignment, a lot of agricultural lands has to be acquired, thereby causing a considerable financial burden on the government, and also the displacement of the farmers. As if this is not enough, it will involve cutting down of a large number of trees denuding the area of its green cover. Faced with this situation, what will you do? Critically examine various conflicts of interest and explain what your responsibilities are as a public servant.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-ii-case-studies",
  "origin": "drishti",
@@ -10447,7 +10447,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2018,
  "paper": "GS Paper IV",
  "topic": "Ethics (Case Studies)",
- "question": "It is a State where prohibition is in force. You are recently appointed as the Super-intendent of Police of a district notorious for illicit distillation of liquor. The illicit liquor leads to many death, reported and unreported, and causes a major problem for the district authorities. The approach till now had been to view it as a law and order problem and tackle it accordingly. Raids, arrest, police cases, and criminal trials – all these had only limited impact. The problem remains as serious as ever. Your inspections show that the parts of the district where the distillation flourishes are economically, industrially and educationally backward. Agriculture is badly affected by poor irrigation facilities. Frequent clashes among communities gave boost to illicit distillation. No major initiatives had taken place in the past either from the government’s side or from social organizations to improve the lot of the people. Which new approach will you adopt to bring the problem under control? (250 words)",
+ "question": "It is a State where prohibition is in force. You are recently appointed as the Super-intendent of Police of a district notorious for illicit distillation of liquor. The illicit liquor leads to many death, reported and unreported, and causes a major problem for the district authorities. The approach till now had been to view it as a law and order problem and tackle it accordingly. Raids, arrest, police cases, and criminal trials – all these had only limited impact. The problem remains as serious as ever. Your inspections show that the parts of the district where the distillation flourishes are economically, industrially and educationally backward. Agriculture is badly affected by poor irrigation facilities. Frequent clashes among communities gave boost to illicit distillation. No major initiatives had taken place in the past either from the government’s side or from social organizations to improve the lot of the people. Which new approach will you adopt to bring the problem under control?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-ii-case-studies",
  "origin": "drishti",
@@ -10458,7 +10458,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2018,
  "paper": "GS Paper IV",
  "topic": "Ethics (Case Studies)",
- "question": "A big corporate house is engaged in manufacturing industrial chemicals on a large scale. It proposes to set up an additional unit. Many states rejected its proposal due to the detrimental effect on the environment. But one state government acceded to the request and permitted the unit close to a city, brushing aside all opposition. The unit was set up 10 years ago and was in full swing till recently. The pollution caused by the industrial effluents was affecting the land, water and crops in the area. It was also causing serious health problems to human beings and animals. This gave rise to a series of agitations demanding the closure of the plant. In a recent agitation thousands of people took part, creating a law and order problem necessitating stern police action. Following the public outcry, the State government ordered the closure of the factory. The closure of the factory resulted in the unemployment of not only those workers who were engaged in the factory but also those who were working in the ancillary units. It also very badly affected those industry which depended on the chemicals manufactured by it. As a senior officer entrusted with the responsibility of handling this issues, how are you going to address it? (250 words)",
+ "question": "A big corporate house is engaged in manufacturing industrial chemicals on a large scale. It proposes to set up an additional unit. Many states rejected its proposal due to the detrimental effect on the environment. But one state government acceded to the request and permitted the unit close to a city, brushing aside all opposition. The unit was set up 10 years ago and was in full swing till recently. The pollution caused by the industrial effluents was affecting the land, water and crops in the area. It was also causing serious health problems to human beings and animals. This gave rise to a series of agitations demanding the closure of the plant. In a recent agitation thousands of people took part, creating a law and order problem necessitating stern police action. Following the public outcry, the State government ordered the closure of the factory. The closure of the factory resulted in the unemployment of not only those workers who were engaged in the factory but also those who were working in the ancillary units. It also very badly affected those industry which depended on the chemicals manufactured by it. As a senior officer entrusted with the responsibility of handling this issues, how are you going to address it?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-ii-case-studies",
  "origin": "drishti",
@@ -10469,7 +10469,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2018,
  "paper": "GS Paper IV",
  "topic": "Ethics (Case Studies)",
- "question": "Dr X is a leading medical practitioner in a city. He has set up a charitable trust through which he plans to establish a super-speciality hospital in the city to cater to the medical needs of all sections of the society. Incidentally, that part of the State had been neglected over the years. The proposed hospital would be a boon for the region. You are heading the tax investigation agency of that region. During an inspection of the doctor’s clinic, your officers have found out some major irregularities. A few of them are substantial which had resulted in considerable withholding of tax that should be paid by him now. The doctor is cooperative. He undertakes to pay the tax immediately. However, there are certain other deficiencies in his tax compliance which are purely technical in nature. If these technical defaults are pursued by the agency, considerable time and energy of the doctor will be diverted to issues which are not so serious, urgent or even helpful to the tax collection process. Further, in all probability, it will hamper the prospects of the hospital coming up. There are two options before you: Taking a broader view, ensure substantial tax compliance and ignore defaults that are merely technical in nature. Pursue the matter strictly and proceed on all fronts, whether substantial or merely technical. As the head of the tax agency, which course of action will you opt and why? (250 words)",
+ "question": "Dr X is a leading medical practitioner in a city. He has set up a charitable trust through which he plans to establish a super-speciality hospital in the city to cater to the medical needs of all sections of the society. Incidentally, that part of the State had been neglected over the years. The proposed hospital would be a boon for the region. You are heading the tax investigation agency of that region. During an inspection of the doctor’s clinic, your officers have found out some major irregularities. A few of them are substantial which had resulted in considerable withholding of tax that should be paid by him now. The doctor is cooperative. He undertakes to pay the tax immediately. However, there are certain other deficiencies in his tax compliance which are purely technical in nature. If these technical defaults are pursued by the agency, considerable time and energy of the doctor will be diverted to issues which are not so serious, urgent or even helpful to the tax collection process. Further, in all probability, it will hamper the prospects of the hospital coming up. There are two options before you: Taking a broader view, ensure substantial tax compliance and ignore defaults that are merely technical in nature. Pursue the matter strictly and proceed on all fronts, whether substantial or merely technical. As the head of the tax agency, which course of action will you opt and why?",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-ii-case-studies",
  "origin": "drishti",
@@ -10480,7 +10480,7 @@ window.UPSC_MAINS_PYQS = [
  "year": 2018,
  "paper": "GS Paper IV",
  "topic": "Ethics (Case Studies)",
- "question": "Edward Snowden, a computer expert and former CIA administrator, released confidential Government documents to the press about the existence of Government surveillance programmes. According to many legal experts and the US Government, his action violated the Espionage act of 1971, which identified the leak of State secret as an act of treason. Yet, despite the fact that he broke the law, Snowden argued that he had a moral obligation to act. He gave a justification for his “whistle blowing” by stating that he had a duty “to inform the public as to that which is done in there name and that which is done against them.” According to Snowden, the Government’s violation of privacy had to be exposed regardless of legality since more substantive issues of social action and public morality were involved here. Many agreed with Snowden. Few argued that he broke the law and compromised national security, for which he should be held accountable. Do you agree that Snowden’s actions were ethically justified even if legally prohibited? Why or why not? Make an argument by weighing the competing values in this case. (250 words)",
+ "question": "Edward Snowden, a computer expert and former CIA administrator, released confidential Government documents to the press about the existence of Government surveillance programmes. According to many legal experts and the US Government, his action violated the Espionage act of 1971, which identified the leak of State secret as an act of treason. Yet, despite the fact that he broke the law, Snowden argued that he had a moral obligation to act. He gave a justification for his “whistle blowing” by stating that he had a duty “to inform the public as to that which is done in there name and that which is done against them.” According to Snowden, the Government’s violation of privacy had to be exposed regardless of legality since more substantive issues of social action and public morality were involved here. Many agreed with Snowden. Few argued that he broke the law and compromised national security, for which he should be held accountable. Do you agree that Snowden’s actions were ethically justified even if legally prohibited? Why or why not? Make an argument by weighing the competing values in this case.",
  "marks": "250 words · 15 marks",
  "sourceUrl": "https://www.drishtiias.com/mains/mains-previous-year-papers/subject-wise-papers/previous-years-paper-ethics-ii-case-studies",
  "origin": "drishti",
